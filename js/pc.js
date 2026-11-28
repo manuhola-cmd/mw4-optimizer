@@ -4,7 +4,7 @@
 //   {h:"Header"}  or  {where:"Menu path (English)", what:"what it is", set:"value", note:"why", tag:"chg"|"warn"|""}
 // Menu paths stay in English on purpose: they match an English Windows and are easy to search.
 // =====================================================================
-const PC_TABS = [["windows","Windows","Windows"],["drivers","Drivers","Drivers"],["internet","Internet","Internet"],["check","Before you play","Antes de jugar"]];
+const PC_TABS = [["windows","Windows","Windows"],["drivers","Drivers","Drivers"],["bios","BIOS","BIOS"],["internet","Internet","Internet"],["check","Before you play","Antes de jugar"]];
 
 function gameExe(){ const g=GAMES[state.game]; return g ? g.exe : t("your game","tu juego"); }
 
@@ -207,5 +207,58 @@ function internetRows(){
 function internetAlerts(){
   const A=[];
   if(state.isp==="tmobile"||state.isp==="starlink") A.push(["info",t("<b>"+ispName()+" usually shares one public IP among many customers (CGNAT).</b> You may see Moderate NAT even with everything set right. It's the provider, not your setup.","<b>"+ispName()+" normalmente comparte una IP pública entre muchos clientes (CGNAT).</b> Puede que te salga NAT Moderate aunque todo esté bien configurado. Es el proveedor, no tu equipo.")]);
+  return A;
+}
+
+// ---------- BIOS (safe settings only: no overclocking, no voltages) ----------
+function isRaptorLake(){ return /Intel Core i[579]-1[34]\d{3}/.test(state.cpu||""); }
+function biosRows(){
+  const b=parseBoard(state.board), brand=b&&b.brand, cv=cpuVendor()||(b&&b.vendor);
+  const prof = cv==="AMD" ? "EXPO" : cv==="Intel" ? "XMP" : "EXPO / XMP";
+  const nv=(state.gpu||"").startsWith("NVIDIA");
+  const R=[];
+  // How to get in
+  R.push({h:t("Before you start","Antes de empezar")},
+   {where:t("Restart the PC and tap Delete","Reinicia la PC y dale a Delete varias veces"), what:t("Enter the BIOS","Entrar al BIOS"), set:brand==="ASRock"?"Delete / F2":"Delete",
+    note:(brand==="ASUS"?t("It opens in EZ Mode; F7 switches to Advanced Mode. ","Abre en EZ Mode; F7 cambia a Advanced Mode. "):"")+t("F10 saves and restarts.","F10 guarda y reinicia.")},
+   {where:t("If the PC doesn't start after a change","Si la PC no prende después de un cambio"), what:t("Your safety net","Tu red de seguridad"), set:"Clear CMOS", tag:"warn",
+    note:t("Use the Clear CMOS button on the back (if it has one) or the jumper in the manual. It puts the BIOS back to defaults. Change one thing at a time so you know what caused it.","Usa el botón Clear CMOS de atrás (si tiene) o el jumper del manual. Pone el BIOS en default. Cambia una cosa a la vez para saber qué fue.")});
+  // RAM profile
+  const ram = {
+    ASUS:["EZ Mode → "+prof+" → Enabled  ·  Advanced (F7) → Ai Tweaker → Ai Overclock Tuner → "+prof+" I", t("If your kit is the other type (XMP on AMD or EXPO on Intel), pick DOCP.","Si tus memorias son del otro tipo (XMP en AMD o EXPO en Intel), escoge DOCP.")],
+    MSI:["EZ Mode → Memory → "+prof+" Profile 1  ·  Advanced → OC → DRAM Settings → A-XMP / EXPO → Profile 1", ""],
+    Gigabyte:["Tweaker → Extreme Memory Profile (X.M.P.) → Profile 1", t("On AMD boards it can say EXPO.","En boards AMD puede decir EXPO.")],
+    ASRock:["OC Tweaker → DRAM Configuration → Load "+prof+" Setting → Profile 1", t("EZ Mode also has it under DRAM Information.","En EZ Mode también está en DRAM Information.")]
+  }[brand] || [t("Look for "+prof+" (EZ Mode) or the memory / overclocking tab","Busca "+prof+" (EZ Mode) o la pestaña de memoria / overclocking"), t("Put your motherboard on the left to see the exact menu.","Pon tu motherboard a la izquierda para ver el menú exacto.")];
+  R.push({h:t("RAM at its rated speed","RAM a su velocidad real")},
+   {where:ram[0], what:prof+t(" profile"," (perfil de memoria)"), set:"Profile 1 / "+prof+" I", note:(ram[1]?ram[1]+" ":"")+t("Check after: Task Manager → Performance → Memory → Speed should match your kit. If the PC won't start, Clear CMOS.","Revisa después: Task Manager → Performance → Memory → Speed tiene que ser la de tus memorias. Si la PC no prende, Clear CMOS.")},
+   {where:"Task Manager → Performance → Memory → Slots used", what:t("Dual channel","Dual channel"), set:t("2 sticks in the right slots","2 memorias en los slots correctos"), note:t("With 2 sticks on a 4-slot board, they usually go in the 2nd and 4th slot from the CPU (A2/B2). Check your manual.","Con 2 memorias en una board de 4 slots, normalmente van en el 2do y 4to slot desde el CPU (A2/B2). Revisa tu manual.")});
+  // Resizable BAR
+  const rebar = {
+    ASUS:["EZ Mode → Resize BAR → On", t("If it won't turn on: Boot → Launch CSM → Disabled.","Si no se activa: Boot → Launch CSM → Disabled.")],
+    ASRock:["Boot → CSM → Disabled, then Advanced → Chipset Configuration → Above 4G Decoding → Enabled → C.A.M. → Enabled", t("ASRock calls it C.A.M. (Clever Access Memory).","ASRock le dice C.A.M. (Clever Access Memory).")],
+    MSI:["Settings → Advanced → PCI Subsystem Settings → Above 4G memory + Re-Size BAR Support → Enabled", t("CSM must be off. If you don't see it there, search the manual for 'Re-Size BAR'.","El CSM tiene que estar apagado. Si no lo ves ahí, busca 'Re-Size BAR' en el manual.")],
+    Gigabyte:["Settings → IO Ports → Above 4G Decoding + Re-Size BAR Support → Enabled", t("CSM must be off (Boot tab). If you don't see it there, search the manual for 'Re-Size BAR'.","El CSM tiene que estar apagado (pestaña Boot). Si no lo ves ahí, busca 'Re-Size BAR' en el manual.")]
+  }[brand] || [t("Turn CSM off, then Above 4G Decoding + Re-Size BAR Support → Enabled","Apaga el CSM y después Above 4G Decoding + Re-Size BAR Support → Enabled"), t("AMD calls it Smart Access Memory; ASRock, C.A.M.","AMD le dice Smart Access Memory; ASRock, C.A.M.")];
+  R.push({h:"Resizable BAR"},
+   {where:nv?"NVIDIA Control Panel → Help → System Information → Resizable BAR":"GPU-Z → Resizable BAR", what:t("Check first: maybe it's already on","Revisa primero: puede que ya esté activado"), set:t("Yes / Enabled = skip this part","Yes / Enabled = sáltate esta parte")},
+   {where:"Win+R → msinfo32 → BIOS Mode", what:t("Must say UEFI before touching CSM","Tiene que decir UEFI antes de tocar el CSM"), set:"UEFI", tag:"warn",
+    note:t("If it says Legacy, STOP: turning CSM off will make the PC not find Windows. Leave Resizable BAR alone.","Si dice Legacy, PARA: si apagas el CSM la PC no va a encontrar Windows. Deja el Resizable BAR quieto.")},
+   {where:rebar[0], what:t("Turn on Resizable BAR","Activa el Resizable BAR"), set:"On", note:rebar[1]+" "+t("Older cards (before RTX 30 / RX 6000) don't support it.","Las tarjetas viejas (antes de RTX 30 / RX 6000) no lo soportan.")});
+  // BIOS update
+  const flash = {ASUS:"Tool → ASUS EZ Flash", MSI:"M-FLASH", Gigabyte:"Q-Flash", ASRock:"Instant Flash"}[brand];
+  R.push({h:t("BIOS update","Actualizar el BIOS")},
+   {where:t("msinfo32 → BIOS Version/Date","msinfo32 → BIOS Version/Date"), what:t("When to update","Cuándo actualizar"), set:t("Older than ~1 year, or problems","Más de ~1 año, o si tienes problemas"), note: isRaptorLake() ? t("Your Intel 13th/14th gen CPU needs a BIOS with Intel's stability fix (microcode 0x12F or newer). Do this one.","Tu CPU Intel de 13ra/14ta gen necesita un BIOS con el arreglo de estabilidad de Intel (microcode 0x12F o más nuevo). Este sí hazlo.") : t("If everything works fine, you don't have to.","Si todo funciona bien, no tienes que hacerlo."), tag:isRaptorLake()?"warn":""},
+   {where:(flash?flash+t(" (in the BIOS)"," (en el BIOS)")+" · ":"")+t("download from the maker's support page for your exact model","bájalo de la página de soporte del fabricante, de tu modelo exacto"), what:t("How","Cómo"), set:t("USB drive (FAT32)","USB (FAT32)"), tag:"warn",
+    note:t("Never turn off the PC while it updates. It resets your BIOS settings, so turn EXPO/XMP and Resizable BAR on again after. Skip beta versions.","Nunca apagues la PC mientras actualiza. Te resetea los settings del BIOS, así que vuelve a activar EXPO/XMP y Resizable BAR después. No uses versiones beta.")});
+  // Leave alone
+  R.push({h:t("Leave alone","No lo toques")},
+   {where:t("Overclocking, PBO, undervolting, voltages","Overclock, PBO, undervolt, voltajes"), what:t("Not part of this guide","No es parte de esta guía"), set:"Auto", note:t("Small gains, real risk of crashes or damage. Everything above is safe; this isn't.","Ganas poco y te arriesgas a que se cuelgue o se dañe algo. Todo lo de arriba es seguro; esto no.")});
+  return R;
+}
+function biosAlerts(){
+  const A=[], b=parseBoard(state.board);
+  if(!b||!b.brand) A.push(["info",t("<b>Add your motherboard on the left</b> to see the exact menus for ASUS, MSI, Gigabyte or ASRock. Without it you get the general names.","<b>Pon tu motherboard a la izquierda</b> para ver los menús exactos de ASUS, MSI, Gigabyte o ASRock. Sin eso te salen los nombres generales.")]);
+  A.push(["info",t("Menu names change a little between BIOS versions. If something isn't where it says, search your manual for that setting's name.","Los nombres de los menús cambian un poco entre versiones del BIOS. Si algo no está donde dice, busca el nombre del setting en el manual.")]);
   return A;
 }
