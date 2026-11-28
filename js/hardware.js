@@ -4,7 +4,7 @@
 // Game modules register here (see js/games/*.js)
 const GAMES = {};
 // Games we plan to add (shown as "coming soon")
-const UPCOMING_GAMES = [["fortnite","Fortnite"],["bf6","Battlefield 6"],["arc","Arc Raiders"]];
+const UPCOMING_GAMES = [];
 
 // ---------- Data ----------
 // score ≈ avg fps at 1440p, Balanced preset, native, GPU-bound (RX 9070 XT ≈ 133, PC Gamer)
