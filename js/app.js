@@ -3,7 +3,7 @@
 // =====================================================================
 const $ = id => document.getElementById(id);
 let state = {gpu:"", cpu:"", ramGb:"", ramType:"", ramSpeed:0, res:"", hz:0, vrr:false, dual:false, fov:0, mode:"mp",
-             tab:"display", lang:"", board:"", win:"", disk:"", game:"cod", view:"pc", pctab:"windows"};
+             tab:"display", lang:"", board:"", win:"", disk:"", game:"cod", view:"pc", pctab:"windows", conn:"", isp:"", router:""};
 try{ const saved = JSON.parse(localStorage.getItem("mw4opt")||"null"); if(saved) state = Object.assign(state,saved); }catch(e){}
 function save(){ try{ localStorage.setItem("mw4opt", JSON.stringify(state)); }catch(e){} }
 if(!state.lang) state.lang = ((navigator.language||"").toLowerCase().startsWith("es")) ? "es" : "en";
@@ -21,6 +21,11 @@ if(!GAMES[state.game]) state.game="cod";
 GPUS.forEach(g=>{const o=document.createElement("option");o.textContent=g[0];$("gpu").appendChild(o);});
 { const groups={}; CPUS.forEach(c=>{ if(!groups[c[2]]){ const g=document.createElement("optgroup"); g.label=c[2]; $("cpu").appendChild(g); groups[c[2]]=g; }
     const o=document.createElement("option"); o.textContent=c[0]; groups[c[2]].appendChild(o); }); }
+function fillNet(){
+  const opt=(sel,list,blank)=>{ sel.innerHTML='<option value="">'+t("Select…","Seleccionar…")+'</option>'+list.map(([v,n])=>'<option value="'+v+'">'+(n||blank[v])+'</option>').join(""); };
+  opt($("isp"),ISPS,{other_isp:t("Other","Otro")});
+  opt($("router"),ROUTERS,{isp:t("Only my provider's gateway","Solo el gateway de mi proveedor"),other_router:t("Other","Otro")});
+}
 function fillGames(){
   const sel=$("game"); sel.innerHTML="";
   Object.entries(GAMES).forEach(([id,g])=>{ const o=document.createElement("option"); o.value=id; o.textContent=g.name; sel.appendChild(o); });
@@ -37,6 +42,7 @@ function bindUI(){
   $("res").value=state.res; $("vrr").checked=state.vrr; $("dual").checked=state.dual;
   $("win").value=state.win; $("disk").value=state.disk;
   fillGames(); $("game").value=state.game;
+  fillNet(); $("conn").value=state.conn; $("isp").value=state.isp; $("router").value=state.router;
   [...$("mode").children].forEach(b=>b.classList.toggle("on",b.dataset.v===state.mode));
   [...$("view").children].forEach(b=>b.classList.toggle("on",b.dataset.v===state.view));
   [...$("lang").children].forEach(b=>{ if(b.dataset.v) b.classList.toggle("on",b.dataset.v===state.lang); });
@@ -44,7 +50,7 @@ function bindUI(){
   $("codInputs").style.display = g && g.needs.includes("fov") ? "" : "none";
   applyStatic();
 }
-["gpu","cpu","ramGb","ramType","res","win","disk","game"].forEach(id=>$(id).addEventListener("change",e=>{state[id]=e.target.value;run();}));
+["gpu","cpu","ramGb","ramType","res","win","disk","game","conn","isp","router"].forEach(id=>$(id).addEventListener("change",e=>{state[id]=e.target.value;run();}));
 ["ramSpeed","hz","fov"].forEach(id=>$(id).addEventListener("input",e=>{state[id]=+e.target.value||0;run();}));
 $("board").addEventListener("input",e=>{state.board=e.target.value;run();});
 $("vrr").addEventListener("change",e=>{state.vrr=e.target.checked;run();});
@@ -93,13 +99,14 @@ function renderBoard(){
 
 function renderPc(){
   if(!PC_TABS.some(x=>x[0]===state.pctab)) state.pctab="windows";
-  $("pcAlerts").innerHTML=alertsHtml(pcAlerts());
+  $("pcAlerts").innerHTML=alertsHtml(pcAlerts().concat(state.pctab==="internet"?internetAlerts():[]));
   $("pcTabs").innerHTML=tabsHtml(PC_TABS,state.pctab);
-  const rows = state.pctab==="windows" ? windowsRows() : state.pctab==="drivers" ? driverRows() : checkRows();
+  const rows = state.pctab==="windows" ? windowsRows() : state.pctab==="drivers" ? driverRows() : state.pctab==="internet" ? internetRows() : checkRows();
   $("pcBody").innerHTML=rowsHtml(rows);
   $("pcFoot").textContent = state.pctab==="windows"
       ? (state.win ? "" : t("Pick Windows 10 or 11 on the left; showing Windows 11 for now. ","Escoge Windows 10 u 11 a la izquierda; por ahora sale Windows 11. "))
         + t("Menu names are in English. If your Windows is in another language, the names change a little.","Los nombres de los menús están en inglés. Si tu Windows está en español, cambian un poco.")
+    : state.pctab==="internet" ? (state.isp&&state.router&&state.conn ? "" : t("Fill in Your internet on the left to get steps for your provider and router. ","Llena Tu internet a la izquierda para ver los pasos de tu proveedor y tu router. "))+t("Router menus change with firmware updates; if something isn't where it says, search your model with that setting's name.","Los menús de los routers cambian con las actualizaciones; si algo no está donde dice, busca tu modelo con el nombre de ese setting.")
     : state.pctab==="drivers" ? t("If an option doesn't appear with that name, it may be in another menu depending on your driver version.","Si alguna opción no aparece con ese nombre, puede estar en otro menú según tu versión del driver.")
     : t("Do this once, then check Task Manager during a match.","Haz esto una vez y después revisa el Task Manager durante una partida.");
 }
@@ -164,9 +171,10 @@ $("lang").addEventListener("click",()=>setTimeout(partCheck,0));
 $("ramSpeed").addEventListener("input",partCheck);
 
 // ---------- What's new popup ----------
-const VERSION = "2026.11.28";
+const VERSION = "2026.11.28.2";
 function newsHtml(){
   const items = state.lang==="es" ? [
+    "<b>Nueva pestaña: Tu PC → Internet.</b> Escoge cómo está conectada tu PC, tu proveedor y tu router, y te da los pasos: cable vs. Wi‑Fi, cómo quitar el doble NAT (Xfinity, AT&T, Verizon, Spectrum, T-Mobile, Starlink), UPnP según tu router, QoS y la prueba de bufferbloat.",
     "<b>Nuevo nombre: Dialed In.</b> Ahora es una guía para optimizar tu PC, no solo para MW4. Hay dos partes: <b>1 · Tu PC</b> (sirve para todos los juegos) y <b>2 · Settings del juego</b>.",
     "<b>Nueva sección de Windows</b> para Windows 10 y 11: Game Mode, programación de GPU, optimizaciones para juegos en ventana, qué GPU usa el juego, modo de energía, grabaciones y apps que arrancan con Windows.",
     "<b>Drivers en Tu PC:</b> los settings globales de NVIDIA, AMD e Intel, más el driver de chipset según tu CPU y tu motherboard.",
@@ -175,6 +183,7 @@ function newsHtml(){
     "<b>Un comando para sacar todas tus specs de una vez</b> (arriba en Tu PC).",
     "<b>Selector de juego.</b> Fortnite, Battlefield 6 y Arc Raiders vienen próximamente."
   ] : [
+    "<b>New tab: Your PC → Internet.</b> Pick how your PC is connected, your provider and your router, and get the steps: cable vs. Wi‑Fi, removing double NAT (Xfinity, AT&T, Verizon, Spectrum, T-Mobile, Starlink), UPnP for your router, QoS and the bufferbloat test.",
     "<b>New name: Dialed In.</b> It's now a PC optimization guide, not just for MW4. There are two parts: <b>1 · Your PC</b> (helps every game) and <b>2 · Game settings</b>.",
     "<b>New Windows section</b> for Windows 10 and 11: Game Mode, GPU scheduling, windowed game optimizations, which GPU the game uses, power mode, recordings and startup apps.",
     "<b>Drivers in Your PC:</b> global NVIDIA, AMD and Intel settings, plus the chipset driver for your CPU and motherboard.",

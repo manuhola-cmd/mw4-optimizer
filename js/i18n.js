@@ -38,7 +38,11 @@ const STATIC_ES = {
  win3:'<b>En qué disco están tus juegos:</b> en Battle.net, Steam o Epic, abre los settings del juego y mira la carpeta de instalación. La letra del principio (C:, D:…) es el disco.',
  yourgame:"Tu juego", game:"Juego",
  v_pc:"1 · Tu PC", v_pc_s:"Windows, drivers y revisiones. Ayuda en todos los juegos.", v_game:"2 · Settings del juego",
- th_where:"Dónde"
+ th_where:"Dónde",
+ yournet:"Tu internet", conn:"PC conectada por", o_cable:"Cable (Ethernet)", isp:"Proveedor", router:"Router",
+ nethelp_t:"¿Cómo reviso esto?",
+ net1:'<b>Cable o Wi‑Fi:</b> abre el Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) → <b>Performance</b>. Si ves <b>Ethernet</b> con tráfico, estás por cable; si ves <b>Wi‑Fi</b>, no.',
+ net2:'<b>Router:</b> es la app que usas para manejar tu Wi‑Fi (eero, Google Home, Nighthawk, ASUS Router, Deco/Tether…) o la marca en el equipo. Si solo tienes el equipo que te dio el proveedor, escoge <b>Solo el gateway de mi proveedor</b>.'
 };
 function applyStatic(){
   document.documentElement.lang = state.lang;
