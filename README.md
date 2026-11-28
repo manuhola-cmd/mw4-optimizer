@@ -1,5 +1,18 @@
-# MW4 FPS Optimizer
+# PC FPS Optimizer
 
-Enter your PC specs and monitor refresh rate, and get the best-looking Call of Duty: Modern Warfare 4 settings that still hold your target FPS — plus NVIDIA/AMD driver and Windows settings.
+A free guide to get more FPS out of your PC, based on the hardware you actually have.
+
+- **1 · Your PC** (helps every game): Windows 10/11 settings, graphics and chipset drivers, and a before-you-play checklist.
+- **2 · Game settings**: the best-looking settings that still hold your FPS target. Call of Duty (MW4 / Warzone) for now; Fortnite, Battlefield 6 and Arc Raiders are next.
+
+Includes step-by-step help to find your specs (motherboard, chipset, RAM speed, Windows, disk), plus one PowerShell command that shows them all.
 
 Live: https://manuhola-cmd.github.io/mw4-optimizer/
+
+## Code layout
+- `index.html` – page and styles
+- `js/i18n.js` – English/Spanish text
+- `js/hardware.js` – GPU/CPU lists, motherboard/chipset detection, game registry
+- `js/pc.js` – "Your PC" section (Windows, drivers, checklist)
+- `js/games/cod.js` – Call of Duty module (one file per game)
+- `js/app.js` – form, rendering, "What's new"

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MW4 FPS Optimizer</title>
+<title>PC FPS Optimizer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -88,11 +88,23 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 #news ul{padding-left:18px;margin:0 0 16px}
 #news li{margin-bottom:8px;font-size:14.5px}
 #news .close{background:var(--accent);color:#111;border:0;border-radius:8px;padding:10px 16px;font:700 14px Inter,sans-serif;cursor:pointer;width:100%}
+header .wrap{flex-wrap:wrap}
+@media(max-width:480px){h1{font-size:26px}}
+.viewsw{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.viewsw button{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:12px 14px;font:700 16px Rajdhani,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:left}
+.viewsw button small{display:block;font:500 12.5px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:2px}
+.viewsw button.on{border-color:var(--accent);color:var(--accent);background:#1a2112}
+input[type=text].field{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:9px 10px;font:inherit}
+.boardout{font-size:13px;margin-top:6px}
+.where{font-weight:600}
+.what{color:var(--muted);font-size:12.5px}
+.tag.warn{background:var(--warn);color:#111}
+select option:disabled{color:#666}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>MW4 <span>FPS</span> Optimizer</h1>
+  <h1>PC <span>FPS</span> Optimizer</h1>
   <div class="lang" id="lang"><button data-v="en">EN</button><button data-v="es">ES</button><button class="news-btn" id="newsBtn" type="button">What's new</button></div>
 </div></header>
 
@@ -100,6 +112,17 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <section>
     <div class="card sticky">
       <h2 data-i18n="pc">Your PC</h2>
+      <details class="help" style="margin-top:0">
+        <summary data-i18n="allhelp_t">Get all my specs at once</summary>
+        <ol>
+          <li data-i18n="all1"><b>Open PowerShell:</b> click the <b>Start</b> button (the Windows logo), type <b>PowerShell</b> and press <kbd>Enter</kbd>.</li>
+          <li><span data-i18n="all2"><b>Copy this command</b> with the button, paste it into PowerShell with <kbd>Ctrl</kbd>+<kbd>V</kbd> (or right-click) and press <kbd>Enter</kbd>:</span>
+            <pre id="psAll">$b=Get-CimInstance Win32_BaseBoard; $bi=Get-CimInstance Win32_BIOS; $os=Get-CimInstance Win32_OperatingSystem; "Motherboard: $($b.Manufacturer) $($b.Product)"; "BIOS: $($bi.SMBIOSBIOSVersion) $(if($bi.ReleaseDate){$bi.ReleaseDate.ToString('yyyy-MM-dd')})"; "Windows: $($os.Caption)"; "CPU: $((Get-CimInstance Win32_Processor).Name)"; Get-CimInstance Win32_VideoController | ForEach-Object { "GPU: $($_.Name)" }; Get-CimInstance Win32_PhysicalMemory | ForEach-Object { "RAM stick: $([math]::Round($_.Capacity/1GB)) GB, $($_.ConfiguredClockSpeed) MT/s, $("$($_.PartNumber)".Trim())" }; Get-PhysicalDisk | ForEach-Object { "Disk: $($_.FriendlyName), $($_.MediaType), $($_.BusType), $([math]::Round($_.Size/1GB)) GB" }</pre>
+            <button type="button" class="copy small" id="copyAll" data-i18n="copycmd">Copy command</button>
+          </li>
+          <li data-i18n="all3"><b>Use what it shows</b> to fill in the fields below: <b>GPU</b>, <b>CPU</b>, one <b>RAM stick</b> line per stick (add up the GB), <b>Motherboard</b> (copy the whole line), <b>Windows</b> 10 or 11, and <b>Disk</b> (NVMe = fastest SSD, SATA SSD, or HDD = hard drive). Nothing is sent anywhere: it only runs on your PC.</li>
+        </ol>
+      </details>
       <label for="gpu" data-i18n="gpu">Graphics card (GPU)</label>
       <select id="gpu"></select>
       <label for="cpu" data-i18n="cpu">Processor (CPU)</label>
@@ -128,6 +151,33 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         </ol>
       </details>
 
+      <label for="board" data-i18n="board">Motherboard</label>
+      <input id="board" class="field" type="text" placeholder="e.g. ROG STRIX B650E-E GAMING WIFI" data-i18n-ph="ph_board" autocomplete="off">
+      <div id="boardOut" class="boardout"></div>
+      <details class="help">
+        <summary data-i18n="boardhelp_t">How do I find my motherboard and BIOS?</summary>
+        <ol>
+          <li data-i18n="board1">Press <kbd>Win</kbd>+<kbd>R</kbd>, type <b>msinfo32</b> and press <kbd>Enter</kbd>.</li>
+          <li data-i18n="board2">In <b>System Summary</b>, look for <b>BaseBoard Manufacturer</b> and <b>BaseBoard Product</b>. Copy the Product (the model) into the field above.</li>
+          <li data-i18n="board3">The <b>chipset</b> is inside the model name (for example <b>B650E</b> in <i>ROG STRIX B650E-E</i>). The app reads it for you.</li>
+          <li data-i18n="board4">In the same window, <b>BIOS Version/Date</b> tells you how old your BIOS is. If it's more than a year old, it's worth checking your maker's site for an update.</li>
+        </ol>
+      </details>
+      <div class="row">
+        <div><label for="win">Windows</label>
+          <select id="win"><option value="" data-i18n="select">Select…</option><option value="11">Windows 11</option><option value="10">Windows 10</option></select></div>
+        <div><label for="disk" data-i18n="disk">Games installed on</label>
+          <select id="disk"><option value="" data-i18n="select">Select…</option><option value="nvme">SSD NVMe</option><option value="sata">SSD SATA</option><option value="hdd" data-i18n="hdd">Hard drive (HDD)</option></select></div>
+      </div>
+      <details class="help">
+        <summary data-i18n="winhelp_t">How do I check my Windows and disk?</summary>
+        <ol>
+          <li data-i18n="win1"><b>Windows version:</b> press <kbd>Win</kbd>+<kbd>R</kbd>, type <b>winver</b> and press <kbd>Enter</kbd>. It says Windows 10 or Windows 11.</li>
+          <li data-i18n="win2"><b>Disk type:</b> open Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) → <b>Performance</b>. Each <b>Disk</b> shows its letter (C:, D:…) and its type: <b>SSD (NVMe)</b>, <b>SSD</b> or <b>HDD</b>.</li>
+          <li data-i18n="win3"><b>Which disk has your games:</b> in Battle.net, Steam or the Epic launcher, open the game's settings and look at the install folder. The letter at the start (C:, D:…) is the disk.</li>
+        </ol>
+      </details>
+
       <h2 style="margin-top:20px" data-i18n="monitor">Your monitor</h2>
       <div class="row">
         <div><label for="res" data-i18n="res">Resolution</label>
@@ -151,7 +201,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         <p style="margin:4px 0 2px" data-i18n="vrr5">If you found any of these, <b>check the box above</b>. If not, leave it unchecked.</p>
       </details>
 
-      <h2 style="margin-top:20px" data-i18n="play">How you play</h2>
+      <h2 style="margin-top:20px" data-i18n="yourgame">Your game</h2>
+      <label for="game" data-i18n="game">Game</label>
+      <select id="game"></select>
+      <div id="codInputs">
       <label for="fov" data-i18n="fov">Field of View (FOV)</label>
       <input id="fov" type="number" placeholder="60–120 (e.g. 105)" data-i18n-ph="ph_fov" min="60" max="120" step="1">
       <label data-i18n="mode">Mode</label>
@@ -159,774 +212,55 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         <button data-v="mp" class="on">Multiplayer</button>
         <button data-v="wz">Warzone / DMZ</button>
       </div>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="card" id="empty" style="display:none"><h2 data-i18n="empty_t">Almost there</h2><p class="note" style="font-size:14px;margin:0" data-i18n="empty">Fill in every field on the left (GPU, CPU, RAM, resolution, Hz and FOV) to see the settings you need to change.</p></div>
+    <div class="viewsw" id="view">
+      <button data-v="pc"><span data-i18n="v_pc">1 · Your PC</span><small data-i18n="v_pc_s">Windows, drivers and checks. Helps every game.</small></button>
+      <button data-v="game"><span data-i18n="v_game">2 · Game settings</span><small id="vGameSub"></small></button>
+    </div>
+
+    <div id="pcView">
+      <div class="alerts" id="pcAlerts"></div>
+      <div class="card">
+        <div class="tabs" id="pcTabs"></div>
+        <table>
+          <thead><tr><th>#</th><th data-i18n="th_where">Where</th><th data-i18n="th_to">Set to</th><th></th></tr></thead>
+          <tbody id="pcBody"></tbody>
+        </table>
+        <p class="foot" id="pcFoot"></p>
+      </div>
+    </div>
+
+    <div id="gameView">
+    <div class="card" id="empty" style="display:none"><h2 data-i18n="empty_t">Almost there</h2><p class="note" style="font-size:14px;margin:0" id="emptyMsg"></p></div>
     <div id="results">
     <div class="result-top">
       <div class="stat"><div class="k" data-i18n="k_fps">Estimated FPS</div><div class="v" id="estFps">–</div><div class="s" id="estSub"></div></div>
       <div class="stat"><div class="k" data-i18n="k_adj">Adjustments</div><div class="v" id="tierName">–</div><div class="s" id="tierSub"></div></div>
-      <div class="stat"><div class="k" data-i18n="k_cap">FPS limit</div><div class="v" id="capVal">–</div><div class="s">Custom Frame Rate Limit</div></div>
+      <div class="stat"><div class="k" data-i18n="k_cap">FPS limit</div><div class="v" id="capVal">–</div><div class="s" id="capSub"></div></div>
     </div>
-
     <div class="alerts" id="alerts"></div>
-
     <div class="card">
-      <div class="bar">
-        <div class="tabs" id="tabs">
-          <button data-t="display" class="on" data-i18n="t_display">Display</button>
-          <button data-t="quality" data-i18n="t_quality">Quality</button>
-          <button data-t="advanced" data-i18n="t_advanced">Advanced Quality</button>
-          <button data-t="view" data-i18n="t_view">View</button>
-          <button data-t="iface" data-i18n="t_iface">Interface</button>
-          <button data-t="driver" id="driverTab">NVIDIA App</button>
-        </div>
-      </div>
+      <div class="tabs" id="tabs"></div>
       <table>
         <thead><tr><th>#</th><th data-i18n="th_set">Setting</th><th data-i18n="th_to">Set to</th><th></th></tr></thead>
         <tbody id="tbody"></tbody>
       </table>
       <p class="foot" id="footNote"></p>
     </div>
-
+    </div>
     </div>
   </section>
 </main>
 
 <div id="news" role="dialog" aria-modal="true" aria-label="What's new"><div class="box" id="newsBox"></div></div>
-<script>
-// ---------- Data ----------
-// score ≈ avg fps at 1440p, Balanced preset, native, GPU-bound (RX 9070 XT ≈ 133, PC Gamer)
-const GPUS = [
- ["NVIDIA RTX 5090",32,215],["NVIDIA RTX 4090",24,195],["NVIDIA RTX 5080",16,165],["NVIDIA RTX 4080 Super",16,150],
- ["NVIDIA RTX 5070 Ti",16,140],["NVIDIA RTX 4070 Ti Super",16,125],["NVIDIA RTX 5070",12,112],["NVIDIA RTX 4070 Super",12,110],
- ["NVIDIA RTX 4070",12,96],["NVIDIA RTX 5060 Ti 16GB",16,86],["NVIDIA RTX 5060 Ti 8GB",8,82],["NVIDIA RTX 4060 Ti",8,74],
- ["NVIDIA RTX 5060",8,72],["NVIDIA RTX 4060",8,62],["NVIDIA RTX 3080",10,96],["NVIDIA RTX 3070",8,76],["NVIDIA RTX 3060 Ti",8,68],
- ["NVIDIA RTX 3060",12,52],["NVIDIA RTX 2070 Super",8,56],["NVIDIA RTX 2060",6,40],["NVIDIA GTX 1660 Super",6,32],
- ["AMD RX 9070 XT",16,133],["AMD RX 9070",16,122],["AMD RX 7900 XTX",24,150],["AMD RX 7900 XT",20,132],["AMD RX 7800 XT",16,104],
- ["AMD RX 7700 XT",12,88],["AMD RX 9060 XT 16GB",16,84],["AMD RX 7600",8,58],["AMD RX 6800 XT",16,100],["AMD RX 6700 XT",12,72],
- ["AMD RX 6600",8,48],["Intel Arc B580",12,70],["Intel Arc A770",16,58]
-];
-// CPU fps ceiling in heavy Warzone/DMZ scenes (Multiplayer ×1.3): [name, cap, group]
-const CPUS = [
- ["AMD Ryzen 7 9850X3D",180,"AMD Ryzen 9000"],
- ["AMD Ryzen 7 9800X3D",175,"AMD Ryzen 9000"],
- ["AMD Ryzen 9 9950X3D",172,"AMD Ryzen 9000"],
- ["AMD Ryzen 9 9900X3D",165,"AMD Ryzen 9000"],
- ["AMD Ryzen 9 9950X",145,"AMD Ryzen 9000"],
- ["AMD Ryzen 9 9900X",142,"AMD Ryzen 9000"],
- ["AMD Ryzen 7 9700X",140,"AMD Ryzen 9000"],
- ["AMD Ryzen 5 9600X",132,"AMD Ryzen 9000"],
- ["AMD Ryzen 5 9600",128,"AMD Ryzen 9000"],
- ["AMD Ryzen 7 7800X3D",160,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 9 7950X3D",158,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 9 7900X3D",150,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 5 7600X3D",150,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 9 7950X",140,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 9 7900X",137,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 9 7900",132,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 7 7700X",135,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 7 7700",132,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 5 7600X",128,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 5 7600",125,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 7 8700G",112,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 5 8600G",108,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 5 8400F",100,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 5 8500G",95,"AMD Ryzen 7000/8000"],
- ["AMD Ryzen 7 5800X3D",132,"AMD Ryzen 5000"],
- ["AMD Ryzen 7 5700X3D",124,"AMD Ryzen 5000"],
- ["AMD Ryzen 5 5600X3D",122,"AMD Ryzen 5000"],
- ["AMD Ryzen 5 5500X3D",115,"AMD Ryzen 5000"],
- ["AMD Ryzen 9 5950X",112,"AMD Ryzen 5000"],
- ["AMD Ryzen 9 5900X",110,"AMD Ryzen 5000"],
- ["AMD Ryzen 7 5800X",108,"AMD Ryzen 5000"],
- ["AMD Ryzen 7 5700X",105,"AMD Ryzen 5000"],
- ["AMD Ryzen 5 5600X",100,"AMD Ryzen 5000"],
- ["AMD Ryzen 5 5600",98,"AMD Ryzen 5000"],
- ["AMD Ryzen 7 5700G",95,"AMD Ryzen 5000"],
- ["AMD Ryzen 5 5600G",90,"AMD Ryzen 5000"],
- ["AMD Ryzen 5 5500",88,"AMD Ryzen 5000"],
- ["AMD Ryzen 9 3950X",85,"AMD Ryzen 3000"],
- ["AMD Ryzen 9 3900X",84,"AMD Ryzen 3000"],
- ["AMD Ryzen 7 3700X",80,"AMD Ryzen 3000"],
- ["AMD Ryzen 5 3600X",79,"AMD Ryzen 3000"],
- ["AMD Ryzen 5 3600",78,"AMD Ryzen 3000"],
- ["AMD Ryzen 7 2700X",70,"AMD Ryzen 2000"],
- ["AMD Ryzen 5 2600X",66,"AMD Ryzen 2000"],
- ["AMD Ryzen 5 2600",64,"AMD Ryzen 2000"],
- ["Intel Core Ultra 9 285K",145,"Intel Core Ultra 200S"],
- ["Intel Core Ultra 9 285",140,"Intel Core Ultra 200S"],
- ["Intel Core Ultra 7 265K / 265KF",140,"Intel Core Ultra 200S"],
- ["Intel Core Ultra 7 265 / 265F",135,"Intel Core Ultra 200S"],
- ["Intel Core Ultra 5 245K / 245KF",130,"Intel Core Ultra 200S"],
- ["Intel Core Ultra 5 245 / 245F",125,"Intel Core Ultra 200S"],
- ["Intel Core Ultra 5 225 / 225F",112,"Intel Core Ultra 200S"],
- ["Intel Core i9-14900KS",152,"Intel 14th Gen"],
- ["Intel Core i9-14900K / 14900KF",150,"Intel 14th Gen"],
- ["Intel Core i9-14900 / 14900F",140,"Intel 14th Gen"],
- ["Intel Core i7-14700K / 14700KF",145,"Intel 14th Gen"],
- ["Intel Core i7-14700 / 14700F",136,"Intel 14th Gen"],
- ["Intel Core i5-14600K / 14600KF",135,"Intel 14th Gen"],
- ["Intel Core i5-14600",125,"Intel 14th Gen"],
- ["Intel Core i5-14500",120,"Intel 14th Gen"],
- ["Intel Core i5-14400 / 14400F",112,"Intel 14th Gen"],
- ["Intel Core i3-14100 / 14100F",95,"Intel 14th Gen"],
- ["Intel Core i9-13900KS",150,"Intel 13th Gen"],
- ["Intel Core i9-13900K / 13900KF",148,"Intel 13th Gen"],
- ["Intel Core i9-13900 / 13900F",138,"Intel 13th Gen"],
- ["Intel Core i7-13700K / 13700KF",140,"Intel 13th Gen"],
- ["Intel Core i7-13700 / 13700F",133,"Intel 13th Gen"],
- ["Intel Core i5-13600K / 13600KF",132,"Intel 13th Gen"],
- ["Intel Core i5-13600",122,"Intel 13th Gen"],
- ["Intel Core i5-13500",118,"Intel 13th Gen"],
- ["Intel Core i5-13400 / 13400F",108,"Intel 13th Gen"],
- ["Intel Core i3-13100 / 13100F",92,"Intel 13th Gen"],
- ["Intel Core i9-12900KS",132,"Intel 12th Gen"],
- ["Intel Core i9-12900K / 12900KF",128,"Intel 12th Gen"],
- ["Intel Core i7-12700K / 12700KF",122,"Intel 12th Gen"],
- ["Intel Core i7-12700 / 12700F",118,"Intel 12th Gen"],
- ["Intel Core i5-12600K / 12600KF",118,"Intel 12th Gen"],
- ["Intel Core i5-12600",110,"Intel 12th Gen"],
- ["Intel Core i5-12500",106,"Intel 12th Gen"],
- ["Intel Core i5-12400 / 12400F",102,"Intel 12th Gen"],
- ["Intel Core i3-12100 / 12100F",88,"Intel 12th Gen"],
- ["Intel Core i9-11900K / 11900KF",100,"Intel 11th Gen"],
- ["Intel Core i7-11700K / 11700KF",96,"Intel 11th Gen"],
- ["Intel Core i5-11600K / 11600KF",92,"Intel 11th Gen"],
- ["Intel Core i5-11400 / 11400F",86,"Intel 11th Gen"],
- ["Intel Core i9-10900K / 10900KF",96,"Intel 10th Gen"],
- ["Intel Core i9-10850K",95,"Intel 10th Gen"],
- ["Intel Core i7-10700K / 10700KF",92,"Intel 10th Gen"],
- ["Intel Core i7-10700 / 10700F",90,"Intel 10th Gen"],
- ["Intel Core i5-10600K / 10600KF",86,"Intel 10th Gen"],
- ["Intel Core i5-10400 / 10400F",76,"Intel 10th Gen"],
- ["Intel Core i3-10100 / 10100F",66,"Intel 10th Gen"],
- ["Intel Core i9-9900K / 9900KF",92,"Intel 9th Gen"],
- ["Intel Core i9-9900 / 9900F",88,"Intel 9th Gen"],
- ["Intel Core i7-9700K / 9700KF",88,"Intel 9th Gen"],
- ["Intel Core i7-9700 / 9700F",84,"Intel 9th Gen"],
- ["Intel Core i5-9600K / 9600KF",80,"Intel 9th Gen"],
- ["Intel Core i5-9400 / 9400F",70,"Intel 9th Gen"],
- ["Intel Core i7-8700K",82,"Intel 8th Gen"],
- ["Intel Core i7-8700",78,"Intel 8th Gen"],
- ["Intel Core i5-8600K",74,"Intel 8th Gen"],
- ["Intel Core i5-8400",68,"Intel 8th Gen"]
-];
-const RES_F = {1080:1.42,1440:1,2160:0.55};
-const ALL_MAX = 0.80/1.04/1.02;   // everything maxed incl. reflections
-const WINDOW = 5;       // land between meta and meta+5
-// Real-world calibration: an RTX 5060 Ti 16GB + 7800X3D at 1080p (Multiplayer, GPU at 98%)
-// measured ~135 fps where the raw model said ~194. Scale every GPU estimate down to match.
-const CAL = 0.70;
-// NVIDIA DLSS Transformer model costs fps vs CNN on mid-range cards
-const TRANSFORMER_COST = 1.08;
-
-// Each knob: levels best→fastest, fps gain of each step down, visual cost of each step down
-const KNOBS = {
- up:       {lv:["aa","q","b","p","u"],             g:[1.22,1.107,1.126,1.15], c:[3,5,8,12]},
- dlssm:    {lv:["Transformer","CNN"],              g:[TRANSFORMER_COST],  c:[2]},
- vrs:      {lv:["Off","On"],                       g:[1.03],              c:[1]},
- tex_aniso:{lv:["High","Normal","Low"],            g:[1.005,1.005],       c:[2,3]},
- detail:   {lv:["High","Normal","Low"],            g:[1.04,1.02],         c:[2,4]},
- particle: {lv:["Normal","Low","Very Low"],        g:[1.015,1.01],        c:[1,1]},
- shader:   {lv:["High","Medium","Low"],            g:[1.03,1.02],         c:[3,4]},
- surface:  {lv:["High","Medium","Low"],            g:[1.01,1.01],         c:[2,3]},
- stream:   {lv:["Default","Low"],                  g:[1.015],             c:[2]},
- shadow:   {lv:["High","Normal","Low","Very Low"], g:[1.05,1.04,1.02],    c:[2,3,4]},
- sfilter:  {lv:["High","Normal","Low"],            g:[1.02,1.01],         c:[1,2]},
- sss:      {lv:["On","Off"],                       g:[1.02],              c:[1]},
- occl:     {lv:["Low","Off"],                      g:[1.04],              c:[2]},
- terrain:  {lv:["High","Medium","Low","Very Low"], g:[1.04,1.02,1.01],    c:[2,3,4]},
- volum:    {lv:["Medium","Low"],                   g:[1.03],              c:[1]},
- physics:  {lv:["Low","Off"],                      g:[1.01],              c:[1]},
- weather:  {lv:["Low","Off"],                      g:[1.015],             c:[1]},
- water:    {lv:["All","Water Caustics","Off"],     g:[1.01,1.01],         c:[1,1]},
- ssr:      {lv:["High","Low","Off"],               g:[1.04,1.02],         c:[3,2]},
- srefl:    {lv:["High","Normal","Low"],            g:[1.01,1.01],         c:[1,1]}
-};
-const KEYS = Object.keys(KNOBS);
-// Always start with everything at max (best look) and only lower what's needed
-function startLevels(){ const s={}; KEYS.forEach(k=>s[k]=0);
-  if(!(state.gpu||"").startsWith("NVIDIA")) s.dlssm=1;   // DLSS model only exists on NVIDIA
-  return s; }
-// DLSS/FSR Quality looks closer to native the higher the resolution
-function upCost(){ KNOBS.up.c[0] = {1080:4,1440:2,2160:1}[state.res]; }
-
-// ---------- Language (EN / ES) ----------
-function t(en,es){ return state.lang==="es" ? es : en; }
-const STATIC_ES = {
- pc:"Tu PC", gpu:"Tarjeta gráfica (GPU)", cpu:"Procesador (CPU)", type:"Tipo", ramspeed:"Velocidad de RAM (MT/s)",
- ramhelp_t:"¿Cómo sé la velocidad de mi RAM?",
- ram1:'<b>Velocidad actual:</b> aprieta <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> para abrir el Task Manager → pestaña <b>Performance</b> → <b>Memory</b>. Abajo dice <b>Speed</b> (ej. 4800 MT/s). Ese número va en el campo de arriba.',
- ram2:'<b>Abre PowerShell:</b> dale al botón de <b>Start</b> (el logo de Windows), escribe <b>PowerShell</b> y dale <kbd>Enter</kbd>. Se abre una ventana azul o negra.',
- ram3:'<b>Copia este comando</b> con el botón, pégalo en PowerShell con <kbd>Ctrl</kbd>+<kbd>V</kbd> (o clic derecho) y dale <kbd>Enter</kbd>:',
- ram4:'<b>Copia el PartNumber</b> que sale (el código largo, ej. <i>F5-6000J3038F16G</i>) y pégalo aquí:',
- monitor:"Tu monitor", res:"Resolución", hz:"Hz / FPS meta",
- dual:"Uso dos (o más) monitores", vrr:"Mi monitor tiene G-Sync / FreeSync",
- vrrhelp_t:"¿Cómo sé si mi monitor tiene G-Sync / FreeSync?",
- vrr1:'<b>Revisa el programa de tu tarjeta:</b><br><b>NVIDIA:</b> clic derecho en el escritorio → <b>NVIDIA Control Panel</b> → en el menú de la izquierda, en <b>Display</b>, busca <b>Set up G-SYNC</b>. Si aparece, tu monitor lo soporta.<br><b>AMD:</b> abre <b>AMD Software: Adrenalin</b> → <b>Gaming</b> → <b>Display</b>. Si ves <b>AMD FreeSync</b>, tu monitor lo soporta.',
- vrr2:'<b>Revisa el menú del monitor:</b> con los botones del monitor busca <b>FreeSync</b>, <b>Adaptive-Sync</b>, <b>G-Sync</b> o <b>VRR</b> y ponlo en <b>On</b>. Muchos monitores vienen con eso apagado, y entonces el paso 1 no enseña la opción.',
- vrr3:'<b>¿Todavía no estás seguro?</b> Busca el modelo del monitor en la etiqueta de atrás, o en Windows: <b>Settings → System → Display → Advanced display</b>. Búscalo en Google con "FreeSync" o "G-Sync".',
- vrr4:'<b>Usa cable DisplayPort</b> si puedes. Con tarjetas NVIDIA, muchos monitores solo activan G-Sync/FreeSync por DisplayPort, no por HDMI.',
- vrr5:'Si encontraste cualquiera de estas opciones, <b>marca la casilla de arriba</b>. Si no, déjala sin marcar.',
- play:"Cómo juegas", fov:"Campo de visión (FOV)", mode:"Modo",
- empty_t:"Ya casi", empty:"Llena todos los campos de la izquierda (GPU, CPU, RAM, resolución, Hz y FOV) para ver los settings que tienes que cambiar.",
- k_fps:"FPS estimados", k_adj:"Ajustes", k_cap:"Límite de FPS",
- t_display:"Pantalla", t_quality:"Calidad", t_advanced:"Calidad avanzada", t_view:"Vista", t_iface:"Interfaz",
- th_set:"Ajuste", th_to:"Ponlo en", copycmd:"Copiar comando", select:"Seleccionar…",
- ph_ram:"ej. 6000", ph_part:"Pega tu PartNumber aquí", ph_hz:"ej. 144", ph_fov:"60–120 (ej. 105)"
-};
-function applyStatic(){
-  document.documentElement.lang = state.lang;
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    if(el.dataset.en===undefined) el.dataset.en = el.innerHTML;
-    const es = STATIC_ES[el.dataset.i18n];
-    el.innerHTML = (state.lang==="es" && es) ? es : el.dataset.en;
-  });
-  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
-    if(el.dataset.enph===undefined) el.dataset.enph = el.placeholder;
-    const es = STATIC_ES[el.dataset.i18nPh];
-    el.placeholder = (state.lang==="es" && es) ? es : el.dataset.enph;
-  });
-}
-// Setting names (best-effort Spanish; the English name is shown underneath)
-const NAME_ES = {
- "Color Preset":"Preajuste de color","Blue colors (friendly)":"Colores azules (aliados)","Red colors (enemy)":"Colores rojos (enemigos)",
- "All other colors":"Todos los demás colores","Contested Color":"Color disputado","Squad Member Color":"Color de miembro de escuadra",
- "Color Filter":"Filtro de color","Color Filter Target":"Objetivo del filtro de color","World Color Intensity":"Intensidad de color del mundo",
- "Display Mode":"Modo de pantalla","Display Monitor":"Monitor","Display Adapter":"Adaptador de pantalla",
- "Screen Refresh Rate":"Frecuencia de actualización","Display Resolution":"Resolución de pantalla","Aspect Ratio":"Relación de aspecto",
- "Background Shader Preloading":"Precarga de shaders en segundo plano","Restart Shader Preloading":"Reiniciar precarga de shaders",
- "Display Gamma":"Gamma de pantalla","SDR Calibration":"Calibración SDR",
- "NVIDIA Reflex Low Latency":"NVIDIA Reflex Baja latencia","Low Latency (Reflex / Anti-Lag)":"Baja latencia (Reflex / Anti-Lag)",
- "V-Sync (Gameplay)":"Sincronización vertical (partida)","V-Sync (Menus)":"Sincronización vertical (menús)",
- "Custom Frame Rate Limit":"Límite de fotogramas personalizado","Eco Mode Preset":"Preajuste de modo ecológico",
- "Reduce Menu Render Resolution":"Reducir resolución de renderizado en menús","Pause Game Rendering":"Pausar renderizado del juego",
- "Reduce Quality When Inactive":"Reducir calidad al estar inactivo","Focused Mode":"Modo enfocado","High Dynamic Range (HDR)":"Alto rango dinámico (HDR)",
- "Graphic Preset":"Preajuste de gráficos","Frame Generation":"Generación de fotogramas","Ray Tracing":"Trazado de rayos",
- "Advanced Quality Settings":"Ajustes de calidad avanzados","Resolution Scaling Technique":"Técnica de escalado de resolución",
- "Sharpness":"Nitidez","Variable Rate Shading":"Sombreado de tasa variable",
- "World Motion Blur":"Desenfoque de movimiento del mundo","Weapon Motion Blur":"Desenfoque de movimiento del arma",
- "World Depth of Field":"Profundidad de campo del mundo","Weapon Depth of Field":"Profundidad de campo del arma","Film Grain":"Grano de película",
- "VRAM Scale Target":"Objetivo de escala de VRAM","Texture Resolution":"Resolución de texturas","Texture Filter Anisotropic":"Filtro anisotrópico de texturas",
- "Detail Quality":"Calidad de detalles","Particle Resolution":"Resolución de partículas","Bullet Impacts":"Impactos de bala","Persistent Effects":"Efectos persistentes",
- "Shader Quality":"Calidad de shaders","Surface Quality":"Calidad de superficies","On-Demand Texture Streaming":"Transmisión de texturas a pedido",
- "Local Texture Streaming Quality":"Calidad de transmisión local de texturas","In-Game Video Quality":"Calidad de video en el juego",
- "Shadow Quality":"Calidad de sombras","Shadow Filtering Quality":"Calidad de filtrado de sombras","Screen Space Shadows":"Sombras en espacio de pantalla",
- "Occlusion and Screen Space Lighting":"Oclusión e iluminación en espacio de pantalla","Static Reflection Quality":"Calidad de reflejos estáticos",
- "Screen Space Reflections":"Reflejos en espacio de pantalla","Terrain Quality":"Calidad del terreno","Volumetric Quality":"Calidad volumétrica",
- "Deferred Physics Quality":"Calidad de física diferida","Weather Grid Volumes Quality":"Calidad de volúmenes climáticos","Water Quality":"Calidad del agua",
- "Field of View (FOV)":"Campo de visión (FOV)","Enhanced FOV":"Campo de visión mejorado","ADS Field of View":"Campo de visión al apuntar",
- "3rd Person Field of View":"Campo de visión en 3.ª persona","Vehicle Field of View":"Campo de visión de vehículos",
- "1st Person Camera Movement":"Movimiento de cámara en 1.ª persona","3rd Person Camera Movement":"Movimiento de cámara en 3.ª persona",
- "3rd Person ADS Transition":"Transición al apuntar en 3.ª persona","Inverted Flashbang":"Granada cegadora invertida",
- // NVIDIA
- "Low Latency Mode":"Modo de baja latencia","Power Management Mode":"Modo de control de energía","Vertical Sync":"Sincronización vertical",
- "Max Frame Rate":"Velocidad máxima de fotogramas","Texture Filtering – Quality":"Filtrado de texturas – Calidad","Anisotropic Filtering":"Filtrado anisotrópico",
- "Antialiasing – Mode":"Antialiasing – Modo","Shader Cache Size":"Tamaño de caché de shaders","Image Scaling":"Escalado de imagen",
- "Monitor Technology":"Tecnología del monitor","Preferred Refresh Rate":"Frecuencia de actualización preferida",
- "DLSS Override – Model Presets":"Anulación de DLSS – Preajustes de modelo","DLSS Override – Frame Generation":"Anulación de DLSS – Generación de fotogramas",
- "Set up G-SYNC":"Configurar G-SYNC","Change resolution → Refresh rate":"Cambiar resolución → Frecuencia de actualización",
- "Change resolution → Output dynamic range":"Cambiar resolución → Rango dinámico de salida","Change resolution → Output color depth":"Cambiar resolución → Profundidad de color de salida",
- // AMD
- "Graphics Profile":"Perfil de gráficos","Wait for Vertical Refresh":"Esperar actualización vertical","Frame Rate Target Control":"Control de objetivo de fotogramas",
- "Texture Filtering Quality":"Calidad de filtrado de texturas","Surface Format Optimization":"Optimización del formato de superficie",
- "Tessellation Mode":"Modo de teselación","Shader Cache":"Caché de shaders","Virtual Super Resolution":"Superresolución virtual",
- "GPU Scaling":"Escalado de GPU","Integer Scaling":"Escalado de enteros","Color Depth":"Profundidad de color","Pixel Format":"Formato de píxeles",
- // Intel
- "Frame Rate Limiter":"Limitador de fotogramas","Frame Generation (driver)":"Generación de fotogramas (driver)","Adaptive Sync":"Sincronización adaptativa",
- "Refresh Rate":"Frecuencia de actualización","Quantization Range":"Rango de cuantización",
- // Windows (Spanish Windows menus)
- "System → Display → Graphics → Call of Duty":"Sistema → Pantalla → Gráficos → Call of Duty",
- "System → Display → Graphics → Hardware-accelerated GPU scheduling":"Sistema → Pantalla → Gráficos → Programación de GPU acelerada por hardware",
- "Gaming → Game Mode":"Juegos → Modo de juego",
- "System → Display → Advanced display → Refresh rate":"Sistema → Pantalla → Pantalla avanzada → Frecuencia de actualización",
- "System → Power → Power mode":"Sistema → Energía → Modo de energía"
-};
-const VAL_ES = {
- "Max":"Máximo","Leave default":"Déjalo en default","Filter 2":"Filtro 2","Both":"Ambos",
- "On":"Activado","Off":"Desactivado","High":"Alto","Normal":"Normal","Low":"Bajo","Very Low":"Muy bajo","Medium":"Medio",
- "Custom":"Personalizado","Default":"Predeterminado","Automatic":"Automático","Auto":"Automático","Recommended":"Recomendado",
- "Fullscreen Exclusive":"Pantalla completa exclusiva","Fullscreen Borderless":"Pantalla completa sin bordes",
- "Efficiency":"Eficiencia","Optimal":"Óptimo","30 Seconds":"30 segundos","Minimal":"Mínimo","Standard":"Estándar",
- "Affected":"Afectado","Wide":"Amplio","Minimal (25%)":"Mínimo (25%)","Default (100%)":"Predeterminado (100%)",
- "All":"Todo","Water Caustics":"Cáusticas del agua","Cutscenes Only":"Solo cinemáticas",
- "Quality":"Calidad","Balanced":"Equilibrado","Performance":"Rendimiento","Ultra Performance":"Ultra rendimiento","DLAA (native quality)":"DLAA (calidad nativa)","Native AA":"AA nativo",
- "3rd Person ADS":"Apuntado en 3.ª persona","On + Boost":"Activado + Boost",
- "Your main monitor":"Tu monitor principal","The monitor you play on":"El monitor donde juegas",
- "Only after updating your GPU driver":"Solo después de actualizar el driver de tu tarjeta",
- "Dark areas visible without washing out bright ones":"Que veas lo oscuro sin que lo claro se vea lavado",
- "See «Advanced Quality» tab":"Ver pestaña «Calidad avanzada»",
- "Prefer Maximum Performance":"Preferir rendimiento máximo","Use the 3D application setting":"Usar la configuración de la aplicación 3D",
- "High Quality":"Alta calidad","Application-controlled":"Controlado por la aplicación","Unlimited":"Ilimitado","Driver Default":"Predeterminado del driver",
- "G-SYNC Compatible":"Compatible con G-SYNC","Fixed Refresh":"Frecuencia fija","Highest available":"La más alta disponible","Latest":"Más reciente",
- "Not applicable":"No aplica","Full":"Completo","Limited":"Limitado",
- "Enable G-SYNC, G-SYNC Compatible → Enable for windowed and full screen mode":"Habilitar G-SYNC, compatible con G-SYNC → Habilitar para modo de ventana y pantalla completa",
- "Enable G-SYNC, G-SYNC Compatible → Enable for full screen mode":"Habilitar G-SYNC, compatible con G-SYNC → Habilitar para modo de pantalla completa",
- "Off, unless application specifies":"Desactivado, a menos que la aplicación lo especifique","AMD Optimized":"Optimizado por AMD",
- "Enabled":"Habilitado","Disabled":"Deshabilitado","Application Choice":"Elección de la aplicación",
- "Let Windows decide":"Dejar que Windows decida","Best performance":"Máximo rendimiento","Balanced":"Equilibrado"
-};
-const NOTE_ES = {
- "If you don't see this option, your monitor or Windows doesn't have HDR on. Nothing to do.":"Si no ves esta opción, tu monitor o Windows no tiene HDR activado. No tienes que hacer nada.",
- "Change this FIRST; changing it later resets everything else":"Cámbialo PRIMERO; si lo cambias después, te resetea todo lo demás",
- "Adds input lag; don't use it for multiplayer":"Añade input lag; no lo uses en multiplayer",
- "Wider view; the app already accounts for the fps it costs":"Ves más por los lados; el app ya le restó los fps que cuesta",
- "Bigger enemies, but less peripheral view":"Enemigos más grandes, pero ves menos por los lados",
- "The in-game NVIDIA Reflex already handles this":"El NVIDIA Reflex del juego ya se encarga de esto",
- "Keeps the card from downclocking mid-match":"Evita que la tarjeta baje de velocidad en medio de la partida",
- "Leave off without G-Sync":"Sin G-Sync, déjalo apagado","The cap is already set in-game":"El límite ya lo pones dentro del juego",
- "Sharper textures; almost no FPS cost":"Texturas más nítidas; casi no cuesta FPS","The in-game DLSS handles it":"El DLSS del juego se encarga",
- "Fewer stutters while the game compiles shaders":"Menos stutters cuando el juego compila shaders","You already use DLSS":"Ya usas DLSS",
- "Newest DLSS model: sharper, costs a few FPS (you have room)":"Modelo de DLSS más nuevo: más nítido, cuesta algunos FPS (te sobran)",
- "Don't force the newest model: it costs FPS. The in-game DLSS Model setting handles it":"No fuerces el modelo más nuevo: cuesta FPS. El ajuste DLSS Model del juego se encarga",
- "Adds input lag":"Añade input lag","Needed for G-Sync to work in Borderless":"Hace falta para que el G-Sync funcione en Borderless",
- "Correct colors and blacks":"Colores y negros correctos","HYPR-RX off so you control each option":"HYPR-RX apagado para controlar cada opción",
- "If the game has its own Anti-Lag 2, use that and leave this Off":"Si el juego tiene su propio Anti-Lag 2, usa ese y deja esto en Off",
- "Limits your FPS":"Te limita los FPS","Lowers resolution when you move":"Baja la resolución cuando te mueves",
- "You already use FSR in-game":"Ya usas FSR en el juego","The game already has Sharpness":"El juego ya tiene Nitidez",
- "Can cause stutters with FreeSync":"Puede causar stutters con FreeSync","Sharper textures, almost no cost":"Texturas más nítidas, casi sin costo",
- "If the game has its own low-latency mode, use that":"Si el juego tiene su propio modo de baja latencia, usa ese",
- "Makes sure the game always uses your graphics card":"Así el juego siempre usa tu tarjeta de video",
- "Make sure Windows isn't set to 60 Hz":"Verifica que Windows no esté en 60 Hz",
- "Makes enemies and teammates pop out from the map":"Hace que los enemigos y tu equipo resalten del mapa",
- "Everything except Contested and Squad Member":"Todos menos Contested y Squad Member"
-};
-const HDR_ES = {
- "General":"General","Details & Textures":"Detalles y texturas","Shadows":"Sombras","Lighting & Reflections":"Iluminación y reflejos",
- "Advanced":"Avanzado","Windows (Settings)":"Windows (Configuración)",
- "NVIDIA App → Graphics → Global Settings (or NVIDIA Control Panel → Manage 3D Settings)":"NVIDIA App → Gráficos → Configuración global (o Panel de control de NVIDIA → Administrar configuración 3D)",
- "NVIDIA App → Graphics → Program Settings → Call of Duty":"NVIDIA App → Gráficos → Configuración de programa → Call of Duty",
- "NVIDIA Control Panel → Display":"Panel de control de NVIDIA → Pantalla",
- "AMD Software: Adrenalin → Gaming → Graphics (global or Call of Duty profile)":"AMD Software: Adrenalin → Juegos → Gráficos (global o perfil de Call of Duty)",
- "AMD Software → Gaming → Display":"AMD Software → Juegos → Pantalla",
- "Interface → Readability → Color Customization":"Interfaz → Legibilidad → Personalización de colores",
- "Intel Graphics Software → Graphics":"Intel Graphics Software → Gráficos","Intel Graphics Software → Display":"Intel Graphics Software → Pantalla"
-};
-const es = (map,x) => state.lang==="es" && map[x] ? map[x] : x;
-const trN = x => es(NAME_ES,x), trNote = x => es(NOTE_ES,x), trH = x => es(HDR_ES,x);
-function trV(x){
-  if(state.lang!=="es") return x;
-  if(VAL_ES[x]) return VAL_ES[x];
-  // "NVIDIA DLSS → Quality", "Personalizado → Partida 141", etc.: translate the part after the arrow
-  const m = x.match(/^(.*?) → (.*)$/); if(m && VAL_ES[m[2]]) return m[1]+" → "+VAL_ES[m[2]];
-  return x;
-}
-
-// ---------- State ----------
-const $ = id => document.getElementById(id);
-let state = {gpu:"", cpu:"", ramGb:"", ramType:"", ramSpeed:0, res:"", hz:0, vrr:false, dual:false, fov:0, mode:"mp", tab:"display", lang:""};
-try{ const saved = JSON.parse(localStorage.getItem("mw4opt")||"null"); if(saved) state = Object.assign(state,saved); }catch(e){}
-function save(){ try{ localStorage.setItem("mw4opt", JSON.stringify(state)); }catch(e){} }
-if(!state.lang) state.lang = ((navigator.language||"").toLowerCase().startsWith("es")) ? "es" : "en";
-// saved names from older versions: map to the new list, or clear so the person picks again
-(function(){
-  const has=n=>CPUS.some(c=>c[0]===n);
-  if(state.cpu && !has(state.cpu)){ const m=CPUS.find(c=>c[0].startsWith(state.cpu+" /")); state.cpu = m?m[0]:""; }
-  if(state.gpu && !GPUS.some(g=>g[0]===state.gpu)) state.gpu="";
-})();
-
-[$("gpu"),$("cpu")].forEach(sel=>{const o=document.createElement("option");o.value="";o.textContent="Select…";o.dataset.i18n="select";sel.appendChild(o);});
-GPUS.forEach(g=>{const o=document.createElement("option");o.textContent=g[0];$("gpu").appendChild(o);});
-{ const groups={}; CPUS.forEach(c=>{ if(!groups[c[2]]){ const g=document.createElement("optgroup"); g.label=c[2]; $("cpu").appendChild(g); groups[c[2]]=g; }
-    const o=document.createElement("option"); o.textContent=c[0]; groups[c[2]].appendChild(o); }); }
-
-function bindUI(){
-  $("gpu").value=state.gpu; $("cpu").value=state.cpu; $("ramGb").value=state.ramGb; $("ramType").value=state.ramType;
-  if(document.activeElement!==$("ramSpeed")) $("ramSpeed").value=state.ramSpeed||"";
-  if(document.activeElement!==$("hz")) $("hz").value=state.hz||"";
-  if(document.activeElement!==$("fov")) $("fov").value=state.fov||"";
-  $("res").value=state.res; $("vrr").checked=state.vrr; $("dual").checked=state.dual;
-  [["mode","mode"]].forEach(([id,k])=>{[...$(id).children].forEach(b=>b.classList.toggle("on",b.dataset.v===state[k]));});
-  [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===state.tab));
-  [...$("lang").children].forEach(b=>b.classList.toggle("on",b.dataset.v===state.lang));
-  applyStatic();
-}
-["gpu","cpu","ramGb","ramType","res"].forEach(id=>$(id).addEventListener("change",e=>{state[id]=e.target.value;run();}));
-["ramSpeed","hz","fov"].forEach(id=>$(id).addEventListener("input",e=>{state[id]=+e.target.value||0;run();}));
-$("vrr").addEventListener("change",e=>{state.vrr=e.target.checked;run();});
-$("dual").addEventListener("change",e=>{state.dual=e.target.checked;run();});
-["mode"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.dataset.v){state[id]=e.target.dataset.v;run();}}));
-$("lang").addEventListener("click",e=>{if(e.target.dataset.v){state.lang=e.target.dataset.v;run();}});
-$("tabs").addEventListener("click",e=>{if(e.target.dataset.t){state.tab=e.target.dataset.t;run();}});
-
-// ---------- Engine ----------
-function ramFactor(){
-  let f=1;
-  if(state.ramType==="ddr5"){ if(state.ramSpeed<5200) f=0.92; else if(state.ramSpeed<6000) f=0.96; }
-  else { if(state.ramSpeed<3000) f=0.9; else if(state.ramSpeed<3200) f=0.95; }
-  if(+state.ramGb<16) f*=0.85;
-  return f;
-}
-function gpuFps(base,L){
-  let f=base*ALL_MAX;
-  KEYS.forEach(k=>{ for(let i=0;i<L[k];i++) f*=KNOBS[k].g[i]; });
-  return f;
-}
-// Wider FOV = more on screen = a few fewer fps (baseline 105)
-function fovClamp(){ return Math.min(120,Math.max(60,state.fov||105)); }
-function fovGpu(){ return 1-(fovClamp()-105)*0.003; }   // 120 ≈ -4.5%
-function fovCpu(){ return 1-(fovClamp()-105)*0.0015; }  // 120 ≈ -2%
-function estimate(){
-  const g = GPUS.find(x=>x[0]===state.gpu)||GPUS[0], c = CPUS.find(x=>x[0]===state.cpu)||CPUS[0];
-  const vram=g[1], base=g[2]*CAL*RES_F[state.res]*(state.mode==="wz"?0.9:1)*fovGpu();
-  const cpuCap = c[1]*(state.mode==="mp"?1.3:1)*ramFactor()*fovCpu();
-  const target = Math.max(30,state.hz||60);
-  const cpuLimited = cpuCap < target;
-  const lo = cpuLimited ? Math.floor(cpuCap) : target;    // aim: meta … meta+5
-  upCost(); const start = startLevels(), L = Object.assign({},start);
-  const eff = L2 => Math.min(gpuFps(base,L2), cpuCap);
-
-  // 1) lower settings until we reach the meta (cheapest visual loss first)
-  let guard=0;
-  while(eff(L) < lo && guard++<100){
-    let bestReach=null, bestRatio=null;
-    KEYS.forEach(k=>{
-      const K=KNOBS[k], i=L[k]; if(i>=K.lv.length-1) return;
-      if(k==="up" && i>=3 && +state.res!==2160) return;   // Ultra Performance only looks OK at 4K
-      const T=Object.assign({},L); T[k]=i+1; const f=eff(T), cost=K.c[i];
-      if(f>=lo){ if(!bestReach || cost<bestReach.cost || (cost===bestReach.cost && f<bestReach.f)) bestReach={k,cost,f}; }
-      const ratio=Math.log(K.g[i])/cost;
-      if(!bestRatio || ratio>bestRatio.ratio) bestRatio={k,ratio};
-    });
-    if(bestReach) L[bestReach.k]++; else if(bestRatio) L[bestRatio.k]++; else break;
-  }
-  // 2) tighten: give back quality while staying ≥ meta (most valuable visuals first)
-  let changed=true; guard=0;
-  while(changed && guard++<100){
-    changed=false;
-    const opts=KEYS.filter(k=>L[k]>start[k]).map(k=>({k,cost:KNOBS[k].c[L[k]-1]})).sort((a,b)=>b.cost-a.cost);
-    for(const o of opts){
-      const T=Object.assign({},L); T[o.k]--;
-      if(eff(T)>=lo){ L[o.k]--; changed=true; break; }
-    }
-  }
-  const fps=Math.round(eff(L));
-  const lowered = KEYS.filter(k=>L[k]>start[k]);
-  return {g,c,vram,cpuCap,target,lo,L,start,fps,lowered,cpuLimited,reached:eff(L)>=lo,gpuBound:gpuFps(base,L)<cpuCap};
-}
-
-function build(e){
-  const L=e.L, lv=k=>KNOBS[k].lv[L[k]];
-  const nv=state.gpu.startsWith("NVIDIA"), intel=state.gpu.startsWith("Intel");
-  const upName = nv?"NVIDIA DLSS":intel?"Intel XeSS":"AMD FSR";
-  const upMode = {aa: nv?"DLAA (native quality)":"Native AA", q:"Quality", b:"Balanced", p:"Performance", u:"Ultra Performance"}[lv("up")];
-  const hz=state.hz||60, cap = state.vrr ? Math.max(30,hz-3) : hz;
-  // 85 filled a 16 GB card to the top in real play; 70 leaves room for Windows, Discord and the browser
-  const vramT = e.vram>=8?70:60;
-  const tex = e.vram>=12?"High":e.vram>=8?"Normal":"Low";
-  const low = k => e.lowered.includes(k) ? "fps" : "";
-  // [name, value, default, note, flag]  flag "fps" = lowered to hit your meta
-  const display=[
-   state.dual ? ["Display Mode","Fullscreen Borderless","—",t("Best with two monitors: Alt+Tab and moving the mouse to the other screen is instant, no flicker","Lo mejor con dos monitores: Alt+Tab y mover el mouse a la otra pantalla es instantáneo, sin parpadeo")]
-              : ["Display Mode","Fullscreen Exclusive","Fullscreen Borderless",t("Slightly lower input lag with a single monitor","Un poquito menos de input lag con un solo monitor")],
-   ["Display Monitor",state.dual?"The monitor you play on":"Your main monitor","—"],
-   ["Display Adapter",state.gpu,"—"],
-   ["Screen Refresh Rate",hz+" Hz","Auto",state.dual?t("In Borderless this follows Windows; set "+hz+" Hz in Windows (see Card & Windows tab)","En Borderless esto lo decide Windows; pon "+hz+" Hz en Windows (ver pestaña Tarjeta + Windows)"):""],
-   ["Display Resolution",t("Native (","Nativa (")+({1080:"1920×1080",1440:"2560×1440",2160:"3840×2160"})[state.res]+")","Auto"],
-   ["Aspect Ratio","Automatic","Automatic"],
-   ["Background Shader Preloading","On","On"],
-   ["Restart Shader Preloading","Only after updating your GPU driver","—"],
-   ["Display Gamma","2.2 (sRGB)","2.2 (sRGB)"],
-   ["SDR Calibration","Dark areas visible without washing out bright ones","—"],
-   [nv?"NVIDIA Reflex Low Latency":"Low Latency (Reflex / Anti-Lag)", nv?"On + Boost":"On", nv?"On":"—"],
-   ["V-Sync (Gameplay)","Off","Off"],
-   ["V-Sync (Menus)","100%","100%"],
-   ["Custom Frame Rate Limit",t("Custom → Gameplay ","Personalizado → Partida ")+cap,"Custom", state.vrr?t("3 below "+hz+" so G-Sync/FreeSync never turns off","3 por debajo de "+hz+" para que el G-Sync/FreeSync nunca se apague"):t("No G-Sync/FreeSync: same as your Hz","Sin G-Sync/FreeSync: igual a tus Hz")],
-   ["Eco Mode Preset","Efficiency","Efficiency"],
-   ["Reduce Menu Render Resolution","Optimal","Optimal"],
-   ["Pause Game Rendering","Off","Off"],
-   ["Reduce Quality When Inactive","30 Seconds","30 Seconds"],
-   ["Focused Mode","0","0"],
-   ["High Dynamic Range (HDR)","Off","Automatic","If you don't see this option, your monitor or Windows doesn't have HDR on. Nothing to do."]
-  ];
-  const quality=[
-   ["Graphic Preset","Custom","Recommended","Change this FIRST; changing it later resets everything else"],
-   ["Frame Generation","Off","Off","Adds input lag; don't use it for multiplayer"],
-   ["Ray Tracing","Off","Off"],
-   ["Advanced Quality Settings","See «Advanced Quality» tab","—"],
-   ["Resolution Scaling Technique",upName+" → "+upMode,"Filmic SMAA T2X","",low("up")],
-   ...(nv?[["NVIDIA DLSS Model",lv("dlssm"),"—",lv("dlssm")==="CNN"?t("Transformer looks a bit sharper but costs FPS; CNN is lighter","Transformer se ve un poco más nítido pero cuesta FPS; CNN es más liviano"):t("You have FPS to spare, so use the sharper model","Te sobran FPS, así que usa el modelo más nítido"),low("dlssm")]]:[]),
-   ["Sharpness",{aa:"50",q:"60",b:"70",p:"80",u:"80"}[lv("up")],"50"],
-   ["Variable Rate Shading",lv("vrs"),"On","",low("vrs")],
-   ["World Motion Blur","Off","Off"],
-   ["Weapon Motion Blur","Off","Off"],
-   ["World Depth of Field","Off","Cutscenes Only"],
-   ["Weapon Depth of Field","Off","On"],
-   ["Film Grain","0","0.20"]
-  ];
-  const A=(n,k)=>[n,lv(k),"—","",low(k)];
-  const adv=[
-   ["#General"],
-   ["VRAM Scale Target",String(vramT),"—",t("If it's higher, the card's memory fills up and you get stutters","Si está más alto, la memoria de la tarjeta se llena y te da tirones")],
-   ["#Details & Textures"],
-   ["Texture Resolution",tex,"—",t("Based on your card's "+e.vram+" GB; barely affects fps","Según los "+e.vram+" GB de tu tarjeta; casi no afecta los fps")],
-   A("Texture Filter Anisotropic","tex_aniso"),
-   A("Detail Quality","detail"),
-   A("Particle Resolution","particle"),
-   ["Bullet Impacts","On","—"],
-   ["Persistent Effects","On","—"],
-   A("Shader Quality","shader"),
-   A("Surface Quality","surface"),
-   ["On-Demand Texture Streaming","Minimal","—"],
-   A("Local Texture Streaming Quality","stream"),
-   ["In-Game Video Quality","Standard","—"],
-   ["#Shadows"],
-   A("Shadow Quality","shadow"),
-   A("Shadow Filtering Quality","sfilter"),
-   A("Screen Space Shadows","sss"),
-   ["#Lighting & Reflections"],
-   A("Occlusion and Screen Space Lighting","occl"),
-   A("Static Reflection Quality","srefl"),
-   A("Screen Space Reflections","ssr"),
-   A("Terrain Quality","terrain"),
-   A("Volumetric Quality","volum"),
-   A("Deferred Physics Quality","physics"),
-   A("Weather Grid Volumes Quality","weather"),
-   A("Water Quality","water")
-  ];
-  const view=[
-   ["Field of View (FOV)",String(fovClamp()),"95", fovClamp()>110?"Wider view; the app already accounts for the fps it costs":fovClamp()<100?"Bigger enemies, but less peripheral view":""],
-   ["Enhanced FOV","Off","Off"],
-   ["ADS Field of View","Affected","Affected"],
-   ["3rd Person Field of View","90","90"],
-   ["Vehicle Field of View","Wide","Default"],
-   ["1st Person Camera Movement","Minimal (25%)","Default (100%)"],
-   ["3rd Person Camera Movement","Minimal (25%)","Default (100%)"],
-   ["3rd Person ADS Transition","3rd Person ADS","3rd Person ADS"],
-   ["Inverted Flashbang","On","Off"]
-  ];
-  const vendor = nv?"nv":state.gpu.startsWith("AMD")?"amd":"intel";
-  let driver;
-  if(vendor==="nv") driver=[
-   ["#NVIDIA App → Graphics → Global Settings (or NVIDIA Control Panel → Manage 3D Settings)"],
-   ["Low Latency Mode","Off","Off","The in-game NVIDIA Reflex already handles this"],
-   ["Power Management Mode","Prefer Maximum Performance","Normal","Keeps the card from downclocking mid-match"],
-   ["Vertical Sync",state.vrr?"On":"Off","Use the 3D application setting",state.vrr?t("With G-Sync: V-Sync On here and Off in-game, plus the "+cap+" cap. No tearing, no extra lag","Con G-Sync: V-Sync On aquí y Off en el juego, más el límite de "+cap+". Sin tearing ni lag extra"):"Leave off without G-Sync"],
-   ["Max Frame Rate","Off","Off","The cap is already set in-game"],
-   ["Texture Filtering – Quality","High Quality","Quality","Sharper textures; almost no FPS cost"],
-   ["Anisotropic Filtering","Application-controlled","Application-controlled"],
-   ["Antialiasing – Mode","Application-controlled","Application-controlled","The in-game DLSS handles it"],
-   ["Shader Cache Size","Unlimited","Driver Default","Fewer stutters while the game compiles shaders"],
-   ["Image Scaling","Off","Off","You already use DLSS"],
-   ["Monitor Technology",state.vrr?"G-SYNC Compatible":"Fixed Refresh","—"],
-   ["Preferred Refresh Rate","Highest available","Application-controlled"],
-   ["#NVIDIA App → Graphics → Program Settings → Call of Duty"],
-   lv("dlssm")==="Transformer"
-     ? ["DLSS Override – Model Presets","Latest","Default","Newest DLSS model: sharper, costs a few FPS (you have room)"]
-     : ["DLSS Override – Model Presets","Default","—","Don't force the newest model: it costs FPS. The in-game DLSS Model setting handles it"],
-   ["DLSS Override – Frame Generation","Off","Off","Adds input lag"],
-   ["#NVIDIA Control Panel → Display"],
-   ["Set up G-SYNC",state.vrr?(state.dual?"Enable G-SYNC, G-SYNC Compatible → Enable for windowed and full screen mode":"Enable G-SYNC, G-SYNC Compatible → Enable for full screen mode"):"Not applicable","—",state.vrr&&state.dual?"Needed for G-Sync to work in Borderless":""],
-   ["Change resolution → Refresh rate",(state.hz||60)+" Hz","—",t("Make sure it's not on 60 Hz","Verifica que no esté en 60 Hz")],
-   ["Change resolution → Output dynamic range","Full","Limited","Correct colors and blacks"],
-   ["Change resolution → Output color depth","Highest available","—"]
-  ];
-  else if(vendor==="amd") driver=[
-   ["#AMD Software: Adrenalin → Gaming → Graphics (global or Call of Duty profile)"],
-   ["Graphics Profile","Custom","Default","HYPR-RX off so you control each option"],
-   ["Radeon Anti-Lag","On","Off","If the game has its own Anti-Lag 2, use that and leave this Off"],
-   ["Radeon Chill","Off","Off","Limits your FPS"],
-   ["Radeon Boost","Off","Off","Lowers resolution when you move"],
-   ["Radeon Super Resolution","Off","Off","You already use FSR in-game"],
-   ["AMD Fluid Motion Frames","Off","Off","Adds input lag"],
-   ["Radeon Image Sharpening","Off","Off","The game already has Sharpness"],
-   ["Enhanced Sync","Off","Off","Can cause stutters with FreeSync"],
-   ["Wait for Vertical Refresh","Off, unless application specifies","Off, unless application specifies"],
-   ["Frame Rate Target Control","Off","Off","The cap is already set in-game"],
-   ["#Advanced"],
-   ["Texture Filtering Quality","High","Standard","Sharper textures, almost no cost"],
-   ["Surface Format Optimization","On","On"],
-   ["Tessellation Mode","AMD Optimized","AMD Optimized"],
-   ["Shader Cache","AMD Optimized","AMD Optimized"],
-   ["#AMD Software → Gaming → Display"],
-   ["AMD FreeSync",state.vrr?"Enabled":"Disabled","—"],
-   ["Virtual Super Resolution","Off","Off"],
-   ["GPU Scaling","Off","Off"],
-   ["Integer Scaling","Off","Off"],
-   ["Color Depth","Highest available","—"],
-   ["Pixel Format","RGB 4:4:4 Full RGB","—","Correct colors and blacks"]
-  ];
-  else driver=[
-   ["#Intel Graphics Software → Graphics"],
-   ["Low Latency Mode","Off","Off","If the game has its own low-latency mode, use that"],
-   ["Vertical Sync","Application Choice","Application Choice"],
-   ["Frame Rate Limiter","Off","Off","The cap is already set in-game"],
-   ["Frame Generation (driver)","Off","Off"],
-   ["#Intel Graphics Software → Display"],
-   ["Adaptive Sync",state.vrr?"On":"Off","—"],
-   ["Refresh Rate",(state.hz||60)+" Hz","—"],
-   ["Quantization Range","Full","—"]
-  ];
-  driver.push(
-   ["#Windows (Settings)"],
-   ["System → Display → Graphics → Call of Duty",t("High performance (","Alto rendimiento (")+state.gpu+")","Let Windows decide","Makes sure the game always uses your graphics card"],
-   ["System → Display → Graphics → Hardware-accelerated GPU scheduling","On","On"],
-   ["Gaming → Game Mode","On","On"],
-   ["System → Display → Advanced display → Refresh rate",(state.hz||60)+" Hz","—","Make sure Windows isn't set to 60 Hz"],
-   ["System → Power → Power mode","Best performance","Balanced"]
-  );
-  const iface=[
-   ["#Interface → Readability → Color Customization"],
-   ["Color Preset","Tritanopia","—","Makes enemies and teammates pop out from the map"],
-   ["Blue colors (friendly)","Max","—"],
-   ["Red colors (enemy)","Max","—"],
-   ["All other colors","Max","—","Everything except Contested and Squad Member"],
-   ["Contested Color","Leave default","—"],
-   ["Squad Member Color","Leave default","—"],
-   ["Color Filter","Filter 2","—"],
-   ["Color Filter Target","Both","—"],
-   ["World Color Intensity","85","—"]
-  ];
-  return {display,quality,advanced:adv,view,driver,iface,cap,upName,upMode};
-
-}
-
-const TABNAMES={display:"Display",quality:"Quality",advanced:"Advanced Quality",view:"View",driver:"Card & Windows",iface:"Interface"};
-function driverLabel(){ return state.gpu.startsWith("NVIDIA")?"NVIDIA App":state.gpu.startsWith("AMD")?"AMD Adrenalin":"Intel Graphics"; }
-
-function run(){
-  bindUI(); save();
-  const ready = state.gpu && state.cpu && state.ramGb && state.ramType && state.ramSpeed>=1600 && state.res && state.hz>=30 && state.fov>=60 && state.fov<=120;
-  $("empty").style.display = ready ? "none" : "";
-  $("results").style.display = ready ? "" : "none";
-  if(!ready) return;
-  $("driverTab").textContent = (state.lang==="es"?driverLabel().replace("Intel Graphics","Intel Graphics"):driverLabel())+" + Windows";
-  const e=estimate(), b=build(e);
-  const over=e.fps-e.target;
-  $("estFps").textContent="~"+e.fps;
-  $("estFps").className="v "+(e.reached && !e.cpuLimited?"ok":"warn");
-  $("estSub").textContent = e.cpuLimited
-    ? t("Your CPU tops out at ~"+Math.floor(e.cpuCap)+" here; target "+e.target,"Tu CPU no pasa de ~"+Math.floor(e.cpuCap)+" aquí; meta "+e.target)
-    : e.reached ? t("Target ","Meta ")+e.target+" · "+(over>=0?"+":"")+over+t(" headroom"," de colchón")
-                : t("Can't reach "+e.target+" even at lowest","No llegas a "+e.target+" ni en lo más bajo");
-  $("tierName").textContent = e.lowered.length ? e.lowered.length+t(" lowered"," bajados") : t("All maxed","Todo al máximo");
-  $("tierSub").textContent = (e.lowered.length?t("Everything else maxed","El resto al máximo"):t("FPS to spare","Te sobran FPS"))+" · "+b.upName+" "+trV(b.upMode);
-  $("capVal").textContent = b.cap;
-
-  const A=[];
-  if(state.ramType==="ddr5" && state.ramSpeed<6000) A.push(["warn",t("<b>Your RAM is running at "+state.ramSpeed+" MT/s.</b> If your sticks are rated for 6000, enable <b>EXPO</b> (AMD) or <b>XMP</b> (Intel) in the BIOS. It's free performance.","<b>Tu RAM está corriendo a "+state.ramSpeed+" MT/s.</b> Si tus memorias son de 6000, activa <b>EXPO</b> (AMD) o <b>XMP</b> (Intel) en el BIOS. Es rendimiento gratis.")]);
-  if(state.ramType==="ddr4" && state.ramSpeed<3200) A.push(["warn",t("<b>Your DDR4 RAM is running at "+state.ramSpeed+" MT/s.</b> Enable <b>XMP/DOCP</b> in the BIOS so it runs at its rated speed (3200–3600).","<b>Tu RAM DDR4 está corriendo a "+state.ramSpeed+" MT/s.</b> Activa <b>XMP/DOCP</b> en el BIOS para que corra a su velocidad real (3200–3600).")]);
-  if(+state.ramGb<16) A.push(["bad",t("<b>8 GB of RAM is too little for MW4.</b> You'll get stutters even with everything low; 16 GB or more is ideal.","<b>8 GB de RAM es muy poco para MW4.</b> Vas a tener stutters aunque bajes todo; lo ideal son 16 GB o más.")]);
-  if(e.cpuLimited) A.push(["warn",t("<b>Your CPU is the limit here (~"+Math.floor(e.cpuCap)+" fps), not the graphics.</b> Lowering more settings won't add fps, so the app kept graphics as high as possible for that number. "+(state.mode==="wz"?"In Multiplayer the CPU works less and you do reach it.":""),"<b>Aquí el límite es tu CPU (~"+Math.floor(e.cpuCap)+" fps), no los gráficos.</b> Bajar más settings no te da más fps, así que el app dejó los gráficos lo más altos posible para esa cifra. "+(state.mode==="wz"?"En Multiplayer el CPU trabaja menos y sí llegas.":""))]);
-  else if(!e.reached) A.push(["warn",t("<b>Even with everything low you can't reach "+e.target+" fps.</b> Lower the resolution or set the cap to ","<b>Ni con todo bajo llegas a "+e.target+" fps.</b> Baja la resolución o pon el límite en ")+Math.max(30,Math.floor(e.fps/5)*5)+"."]);
-
-  // Latency reality check: PC latency can't go below one frame
-  { const f=Math.min(e.fps,e.target), ft=1000/f, lo2=Math.round(ft*1.4), hi2=Math.round(ft*1.7);
-    A.push(["info",t(
-      "<b>About input latency:</b> at "+f+" fps one frame takes "+ft.toFixed(1)+" ms, and the <b>PC Latency</b> number (NVIDIA overlay) can never go below one frame. With Reflex On + Boost, expect about <b>"+lo2+"–"+hi2+" ms</b>. Single-digit latency needs 200+ fps.",
-      "<b>Sobre la latencia:</b> a "+f+" fps cada frame dura "+ft.toFixed(1)+" ms, y el número de <b>PC Latency</b> (overlay de NVIDIA) nunca puede bajar de un frame. Con Reflex On + Boost, espera unos <b>"+lo2+"–"+hi2+" ms</b>. Latencia de un solo dígito necesita más de 200 fps.")]); }
-
-  // Checklist: things the app can't see that eat FPS
-  const nvC = state.gpu.startsWith("NVIDIA");
-  A.push(["info",t(
-    "<b>Before you play, check these (the app can't see them):</b><ol style='margin:6px 0 0;padding-left:18px'>"+
-    "<li><b>Nothing recording in the background.</b> Discord: stop <b>Go Live</b> and turn off <b>User Settings → Clips → Enable Clips</b>."+(nvC?" NVIDIA App: Alt+Z → <b>Instant Replay</b> Off.":"")+" Windows: <b>Settings → Gaming → Captures → Record what happened</b> Off.</li>"+
-    "<li><b>The game uses your graphics card.</b> In-game <b>Display Adapter</b> = "+state.gpu+", and the monitor cable goes into the graphics card, not the motherboard.</li>"+
-    "<li><b>RAM at full speed.</b> EXPO (AMD) or XMP (Intel) on in the BIOS.</li>"+
-    "<li><b>Check with Task Manager</b> (Ctrl+Shift+Esc → Performance → GPU) while playing: <b>Video Encode</b> should be 0%. If <b>3D</b> is at 95–100%, the graphics card is the limit.</li></ol>",
-    "<b>Antes de jugar, revisa esto (el app no lo puede ver):</b><ol style='margin:6px 0 0;padding-left:18px'>"+
-    "<li><b>Que nada esté grabando.</b> Discord: para el <b>Go Live</b> y apaga <b>User Settings → Clips → Enable Clips</b>."+(nvC?" NVIDIA App: Alt+Z → <b>Instant Replay</b> Off.":"")+" Windows: <b>Settings → Gaming → Captures → Record what happened</b> Off.</li>"+
-    "<li><b>Que el juego use tu tarjeta de video.</b> En el juego, <b>Display Adapter</b> = "+state.gpu+", y el cable del monitor conectado a la tarjeta, no a la motherboard.</li>"+
-    "<li><b>RAM a su velocidad real.</b> EXPO (AMD) o XMP (Intel) activado en el BIOS.</li>"+
-    "<li><b>Confirma con el Task Manager</b> (Ctrl+Shift+Esc → Performance → GPU) mientras juegas: <b>Video Encode</b> tiene que estar en 0%. Si <b>3D</b> está en 95–100%, la tarjeta es el límite.</li></ol>")]);
-  A.push(["info",t(
-    "<b>These settings are a starting point, not a guarantee.</b> If you're still below "+e.target+": lower the <b>DLSS/upscaler preset</b> one step"+(nvC?", then set <b>DLSS Model → CNN</b>":"")+", then <b>Shader Quality → Low</b>, then <b>Texture Resolution → Normal</b>. Change one at a time and play a match after each.",
-    "<b>Estos settings son un punto de partida, no una garantía.</b> Si todavía no llegas a "+e.target+": baja un paso el <b>preset de DLSS/upscaler</b>"+(nvC?", después <b>DLSS Model → CNN</b>":"")+", después <b>Shader Quality → Low</b> y después <b>Texture Resolution → Normal</b>. Cambia uno a la vez y juega una partida después de cada cambio.")]);
-
-
-  $("alerts").innerHTML=A.map(a=>'<div class="alert '+a[0]+'">'+a[1]+'</div>').join("");
-
-  const rows=b[state.tab]; let n=0, html="", pendingHeader=null;
-  rows.forEach(r=>{
-    if(r[0].startsWith("#")){ pendingHeader=trH(r[0].slice(1)); return; }
-    const known=r[2]&&r[2]!=="—", change=known&&r[1]!==r[2], fps=r[4]==="fps";
-    if(known && !change && !fps) return;               // already at the right value by default → skip
-    if(pendingHeader){ html+='<tr class="sub"><td colspan="4">'+pendingHeader+'</td></tr>'; pendingHeader=null; }
-    n++;
-    const tag = fps ? '<span class="tag chg" style="background:var(--warn)">'+t("Lowered for FPS","Bajado por FPS")+'</span>' : change ? '<span class="tag chg">'+t("Change","Cambiar")+'</span>' : '';
-    const nm=trN(r[0]), en=(state.lang==="es"&&nm!==r[0])?'<div class="en-name">'+r[0]+'</div>':'';
-    html+='<tr><td class="n">'+n+'</td><td>'+nm+en+(r[3]?'<div class="note">'+trNote(r[3])+'</div>':'')+'</td><td class="val">'+trV(r[1])+(change?'<div class="note">'+t("Default","Predeterminado")+': '+trV(r[2])+'</div>':'')+'</td><td>'+tag+'</td></tr>';
-  });
-  if(!html) html='<tr><td colspan="4" class="note">'+t("Nothing to change here: everything stays at default.","Nada que cambiar aquí: todo se queda en default.")+'</td></tr>';
-  $("tbody").innerHTML=html;
-  $("footNote").textContent = state.tab==="advanced" ? t("In Advanced Quality the default depends on the preset; set all of these values.","En Calidad avanzada el valor predeterminado depende del preajuste; pon todos estos valores.")
-    : state.tab==="iface" ? t("Same for everyone, no matter your PC.","Igual para todo el mundo, sin importar tu PC.")
-    : state.tab==="driver" ? t("These are general driver settings, not MW4-specific. If an option doesn't appear with that name, it may be in another menu depending on your driver version.","Estas opciones son de los drivers en general, no solo de MW4. Si alguna no aparece con ese nombre, puede estar en otro menú según tu versión del driver.")
-    : state.lang==="es" ? "Los nombres en español pueden variar un poco en tu juego; debajo de cada uno está el nombre en inglés como referencia." : "";
-}
-
-// ---------- RAM helper ----------
-$("copyPs").addEventListener("click",()=>{
-  navigator.clipboard.writeText($("psCmd").textContent).then(()=>{$("copyPs").textContent=t("Copied!","¡Copiado!");setTimeout(()=>$("copyPs").textContent=t("Copy command","Copiar comando"),1500);})
-   .catch(()=>{$("copyPs").textContent=t("Select it and copy manually","Selecciónalo y cópialo a mano");});
-});
-function partCheck(){
-  const raw=$("partNum").value.trim();
-  const out=$("partOut");
-  if(!raw){ out.innerHTML=""; return; }
-  const pn=raw.split(/\s+/).filter(x=>/[0-9]/.test(x)&&x.length>5).pop()||raw;
-  const q=encodeURIComponent(pn+" RAM speed MT/s");
-  let html='<a href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener">🔎 '+t('Search','Buscar')+' «'+pn.replace(/[<>&"]/g,"")+'» '+t('on Google','en Google')+'</a>';
-  const m=pn.match(/(?:^|[^0-9])(2133|2400|2666|2933|3000|3200|3600|4000|4400|4800|5200|5600|6000|6200|6400|6600|6800|7200|7600|8000|8200|8400)(?![0-9])/);
-  if(m){
-    const rated=+m[1], cur=+state.ramSpeed||0;
-    html+='<div style="margin-top:6px">'+t('Looks like your RAM is rated for <b>'+rated+' MT/s</b> (confirm on Google). ','Parece que tu RAM es de <b>'+rated+' MT/s</b> (confírmalo en Google). ');
-    if(cur && cur<rated) html+='<span class="warn">'+t('It\'s running at '+cur+': go into the BIOS and enable <b>EXPO</b> (AMD) or <b>XMP</b> (Intel).','Está corriendo a '+cur+': entra al BIOS y activa <b>EXPO</b> (AMD) o <b>XMP</b> (Intel).')+'</span>';
-    else if(cur>=rated) html+='<span class="ok">'+t('It\'s already running at its rated speed. Nothing to do.','Ya está corriendo a su velocidad. No tienes que hacer nada.')+'</span>';
-    html+='</div>';
-  } else html+='<div class="note" style="margin-top:6px">'+t('Couldn\'t read the speed from the code; search it on Google and compare with the Task Manager number.','No pude sacar la velocidad del código; búscalo en Google y compáralo con el número del Task Manager.')+'</div>';
-  out.innerHTML=html;
-}
-$("partNum").addEventListener("input",partCheck);
-$("lang").addEventListener("click",()=>setTimeout(partCheck,0));
-$("ramSpeed").addEventListener("input",partCheck);
-
-// ---------- What's new popup ----------
-const VERSION = "2026.11.21";
-function newsHtml(){
-  const items = state.lang==="es" ? [
-    "<b>Nuevo CPU: Ryzen 7 9850X3D</b> en la lista.",
-    "<b>DLSS/FSR Ultra Performance</b> para 4K. Si con Performance no llegas a tu meta, el app ahora puede bajar a Ultra Performance (solo a 4K, porque a 1080p y 1440p se ve muy borroso).",
-    "<b>Nota de latencia.</b> Te dice cuánta latencia es realista para tus FPS, para que no persigas un número imposible.",
-    "<i>Versión anterior (2026.11.17):</i> <b>FPS más reales.</b> El cálculo se ajustó con una prueba real en una RTX 5060 Ti. Antes el app prometía hasta un 30% más FPS de los que sacabas, así que ahora puede que te baje más settings, pero vas a llegar a tu meta de verdad.",
-    "<b>Nuevo: NVIDIA DLSS Model</b> en la pestaña Calidad. Te dice si usar <b>CNN</b> (más liviano) o <b>Transformer</b> (más nítido, pero cuesta FPS).",
-    "<b>VRAM Scale Target ahora en 70.</b> Con 85 la memoria de la tarjeta se llenaba y daba tirones.",
-    "<b>Lista para revisar antes de jugar:</b> apagar lo que esté grabando (Discord, NVIDIA, Windows), confirmar que el juego use tu tarjeta de video y cómo revisarlo en el Task Manager.",
-    "<b>Qué bajar primero</b> si todavía no llegas a tu meta de FPS, en orden."
-  ] : [
-    "<b>New CPU: Ryzen 7 9850X3D</b> added to the list.",
-    "<b>DLSS/FSR Ultra Performance</b> for 4K. If Performance can't hit your target, the app can now go down to Ultra Performance (4K only, since it looks too blurry at 1080p and 1440p).",
-    "<b>Latency note.</b> Tells you how much input latency is realistic for your FPS, so you don't chase an impossible number.",
-    "<i>Previous version (2026.11.17):</i> <b>More realistic FPS.</b> The math was recalibrated with a real test on an RTX 5060 Ti. The app used to promise up to 30% more FPS than you actually got, so it may lower more settings now, but you'll really hit your target.",
-    "<b>New: NVIDIA DLSS Model</b> in the Quality tab. Tells you whether to use <b>CNN</b> (lighter) or <b>Transformer</b> (sharper, but costs FPS).",
-    "<b>VRAM Scale Target is now 70.</b> At 85 the card's memory filled up and caused stutters.",
-    "<b>Pre-play checklist:</b> turn off anything recording (Discord, NVIDIA, Windows), make sure the game uses your graphics card, and how to check it in Task Manager.",
-    "<b>What to lower first</b> if you're still below your FPS target, in order."
-  ];
-  return '<div style="float:right" class="newslang"><button class="news-btn" data-v="en" type="button">EN</button><button class="news-btn" data-v="es" type="button">ES</button></div><h2>'+t("What's new","Qué hay de nuevo")+'</h2><div class="ver">'+t("Version ","Versión ")+VERSION+'</div><ul>'+
-    items.map(i=>'<li>'+i+'</li>').join("")+'</ul><button class="close" id="newsClose" type="button">'+t("Got it","Entendido")+'</button>';
-}
-function openNews(){ $("newsBox").innerHTML=newsHtml(); $("news").classList.add("open"); $("newsClose").focus(); }
-function closeNews(){ $("news").classList.remove("open"); try{ localStorage.setItem("mw4opt_seen",VERSION); }catch(e){} }
-$("newsBtn").addEventListener("click",openNews);
-$("news").addEventListener("click",e=>{
-  if(e.target.id==="news"||e.target.id==="newsClose") return closeNews();
-  const v=e.target.dataset&&e.target.dataset.v;
-  if(v && e.target.closest(".newslang")){ state.lang=v; run(); $("newsBtn").textContent=t("What's new","Novedades"); openNews(); }
-});
-document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("news").classList.contains("open")) closeNews(); });
-$("lang").addEventListener("click",()=>setTimeout(()=>{
-  $("newsBtn").textContent=t("What's new","Novedades");
-  if($("news").classList.contains("open")) openNews();
-},0));
-
-run();
-$("newsBtn").textContent=t("What's new","Novedades");
-{ let seen=null; try{ seen=localStorage.getItem("mw4opt_seen"); }catch(e){}
-  if(seen!==VERSION) openNews(); }
-</script>
+<script src="js/i18n.js"></script>
+<script src="js/hardware.js"></script>
+<script src="js/pc.js"></script>
+<script src="js/games/cod.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
