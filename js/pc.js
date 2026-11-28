@@ -4,7 +4,7 @@
 //   {h:"Header"}  or  {where:"Menu path (English)", what:"what it is", set:"value", note:"why", tag:"chg"|"warn"|""}
 // Menu paths stay in English on purpose: they match an English Windows and are easy to search.
 // =====================================================================
-const PC_TABS = [["windows","Windows","Windows"],["drivers","Drivers","Drivers"],["bios","BIOS","BIOS"],["internet","Internet","Internet"],["check","Before you play","Antes de jugar"]];
+const PC_TABS = [["windows","Windows","Windows"],["drivers","Drivers","Drivers"],["bios","BIOS","BIOS"],["internet","Internet","Internet"],["check","Before you play","Antes de jugar"],["advanced","Advanced (at your risk)","Avanzado (a tu riesgo)"]];
 
 function gameExe(){ const g=GAMES[state.game]; return g ? g.exe : t("your game","tu juego"); }
 
@@ -261,4 +261,51 @@ function biosAlerts(){
   if(!b||!b.brand) A.push(["info",t("<b>Add your motherboard on the left</b> to see the exact menus for ASUS, MSI, Gigabyte or ASRock. Without it you get the general names.","<b>Pon tu motherboard a la izquierda</b> para ver los menús exactos de ASUS, MSI, Gigabyte o ASRock. Sin eso te salen los nombres generales.")]);
   A.push(["info",t("Menu names change a little between BIOS versions. If something isn't where it says, search your manual for that setting's name.","Los nombres de los menús cambian un poco entre versiones del BIOS. Si algo no está donde dice, busca el nombre del setting en el manual.")]);
   return A;
+}
+
+// ---------- Advanced (opt-in, at your own risk) ----------
+function isRyzenCO(){ return /AMD Ryzen \d (5\d{3}|7\d{3}|9\d{3})/.test(state.cpu||"") && !/Ryzen \d 5\d{3}G|Ryzen \d 8\d{3}G/.test(state.cpu||""); }
+function advancedRows(){
+  const g=state.gpu||"", nv=g.startsWith("NVIDIA"), amdG=g.startsWith("AMD"), cv=cpuVendor();
+  const b=parseBoard(state.board), brand=b&&b.brand;
+  const R=[];
+  // 1) GPU: one-click, the vendor tests it for you
+  R.push({h:t("Graphics card: automatic (lowest risk)","Tarjeta de video: automático (lo menos riesgoso)")});
+  if(nv) R.push(
+    {where:"NVIDIA App → Performance → Automatic tuning", what:t("NVIDIA tests your card and applies a stable overclock","NVIDIA prueba tu tarjeta y le pone un overclock estable"), set:"On",
+     note:t("Takes a while (the screen may flicker); don't game during the scan. It re-checks itself every month. Turn it off to go back to stock.","Se tarda un rato (la pantalla puede parpadear); no juegues mientras escanea. Se revisa sola cada mes. Apágalo para volver a como venía.")},
+    {where:"NVIDIA App → Performance → Performance Limits", what:t("Power / temperature sliders","Sliders de energía / temperatura"), set:t("Leave them alone","No los toques"), note:t("They change the card right away, even with automatic tuning off. More heat and power for little gain.","Cambian la tarjeta al instante, aunque el automatic tuning esté apagado. Más calor y consumo por poca ganancia.")});
+  else if(amdG) R.push(
+    {where:"AMD Software: Adrenalin → Performance → Tuning → GPU", what:t("Automatic tuning","Tuning automático"), set:"Undervolt GPU", note:t("Lower voltage, same clocks: cooler and often a bit faster. 'Overclock GPU' also exists but gives less. Skip 'Overclock VRAM'. Pick Default to undo.","Menos voltaje, misma velocidad: más fría y muchas veces un poco más rápida. También está 'Overclock GPU' pero da menos. No uses 'Overclock VRAM'. Escoge Default para deshacerlo.")});
+  else R.push({where:g?t("Intel Graphics Software","Intel Graphics Software"):t("Pick your graphics card on the left","Escoge tu tarjeta a la izquierda"), what:t("No automatic tuning recommended here","Aquí no recomendamos tuning automático"), set:t("Leave at default","Déjalo en default")});
+
+  // 2) CPU
+  R.push({h:t("Processor","Procesador")});
+  if(cv==="AMD" && isRyzenCO()){
+    const co = {
+      ASUS:"Advanced (F7) → Ai Tweaker → Precision Boost Overdrive → Curve Optimizer → All Cores",
+      MSI:"Overclocking → Advanced CPU Configuration → AMD Overclocking → Precision Boost Overdrive → Advanced → Curve Optimizer"
+    }[brand] || t("BIOS → AMD Overclocking / Precision Boost Overdrive → Curve Optimizer → All Cores","BIOS → AMD Overclocking / Precision Boost Overdrive → Curve Optimizer → All Cores");
+    R.push(
+     {where:co, what:t("Curve Optimizer (undervolt): runs cooler, can hold boost a bit longer","Curve Optimizer (undervolt): corre más frío y puede sostener la velocidad un poco más"), set:t("Sign: Negative · Magnitude: 10","Sign: Negative · Magnitude: 10"), tag:"warn",
+      note:(brand==="ASUS"||brand==="MSI"?"":t("Gigabyte and ASRock put it under their AMD Overclocking / PBO menu; check your manual. ","Gigabyte y ASRock lo ponen en su menú de AMD Overclocking / PBO; revisa tu manual. "))+t("Start at 10. Only negative, never positive. Leave every other PBO option on Auto.","Empieza en 10. Solo negativo, nunca positivo. Deja todo lo demás de PBO en Auto.")},
+     {where:t("After each change","Después de cada cambio"), what:t("Test before going further","Prueba antes de seguir"), set:t("10 → 15 → 20 (max 30)","10 → 15 → 20 (máximo 30)"),
+      note:t("Run Cinebench R23 for 10 minutes, then CoreCycler (tests one core at a time, leave it a few hours), then play normally for several days. Light use and idle can crash too, not just heavy loads.","Corre Cinebench R23 por 10 minutos, después CoreCycler (prueba un núcleo a la vez, déjalo unas horas), y después juega normal varios días. También se puede colgar sin estar haciendo nada pesado, no solo con carga.")},
+     {where:"Event Viewer → Windows Logs → System → WHEA-Logger", what:t("Signs it's too much","Señales de que te pasaste"), set:t("Back off 5","Baja 5"),
+      note:t("Crashes, random restarts, games closing, or WHEA-Logger errors here = go back 5 (e.g. from 20 to 15). If it won't boot, Clear CMOS.","Crashes, reinicios solos, juegos que se cierran o errores de WHEA-Logger aquí = baja 5 (ej. de 20 a 15). Si no prende, Clear CMOS.")});
+  } else if(cv==="Intel") R.push({where:t("BIOS → CPU / power settings","BIOS → settings de CPU / energía"), what:t("No CPU tuning for Intel in this guide","Esta guía no ajusta CPUs Intel"), set:isRaptorLake()?"Intel Default Settings":"Auto",
+     note:isRaptorLake()?t("On 13th/14th gen, keep Intel's default power profile and an updated BIOS. Undervolting or raising limits here is where the instability problems came from.","En 13ra/14ta gen, deja el perfil de energía default de Intel y el BIOS al día. Bajar voltaje o subir límites aquí es de donde vinieron los problemas de estabilidad."):t("Gains in games are small and it's easy to make the PC unstable.","En juegos se gana poco y es fácil dejar la PC inestable.")});
+  else R.push({where:t("Pick your CPU on the left","Escoge tu CPU a la izquierda"), what:t("CPU tuning depends on your processor","El ajuste del CPU depende de tu procesador"), set:"—"});
+
+  // 3) Rules
+  R.push({h:t("Rules","Reglas")},
+   {where:t("One change at a time","Un cambio a la vez"), what:t("So you know what broke it","Así sabes qué fue lo que lo rompió"), set:t("Always","Siempre")},
+   {where:t("Temperatures while testing","Temperaturas mientras pruebas"), what:t("Watch them (HWiNFO, or the vendor's overlay)","Vigílalas (HWiNFO, o el overlay de la marca)"), set:t("CPU under ~85°C · GPU under ~80°C","CPU bajo ~85°C · GPU bajo ~80°C"), note:t("Rough comfort zones, not limits. If it gets hotter than before you started, undo the change.","Zonas cómodas aproximadas, no límites. Si se calienta más que antes de empezar, deshaz el cambio.")});
+  return R;
+}
+function advancedGateHtml(){
+  return '<div class="alert bad" style="margin:4px 0 12px">'+t(
+    "<b>This part is at your own risk.</b> These changes can make your PC crash or restart, and results change from chip to chip. AMD's warranty doesn't cover damage from overclocking, PBO included. In games it usually gives a few percent, much less than everything in the other tabs. Do those first.",
+    "<b>Esta parte es a tu riesgo.</b> Estos cambios pueden hacer que la PC se cuelgue o se reinicie, y el resultado cambia de un chip a otro. La garantía de AMD no cubre daños por overclock, PBO incluido. En juegos normalmente da un pequeño porcentaje, mucho menos que todo lo de las otras pestañas. Haz eso primero.")+
+    '</div><button type="button" class="copy" id="advOk" style="margin:0">'+t("I understand, show me","Entiendo, enséñamelo")+'</button>';
 }
