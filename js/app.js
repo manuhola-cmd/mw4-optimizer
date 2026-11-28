@@ -179,9 +179,10 @@ $("lang").addEventListener("click",()=>setTimeout(partCheck,0));
 $("ramSpeed").addEventListener("input",partCheck);
 
 // ---------- What's new popup ----------
-const VERSION = "2026.11.28.4";
+const VERSION = "2026.11.28.5";
 function newsHtml(){
   const items = state.lang==="es" ? [
+    "<b>Nuevos juegos en Beta: Fortnite, Battlefield 6 y Arc Raiders.</b> Escógelos en Tu juego. Los settings salen de guías actuales y se ajustan a tu tarjeta, resolución y Hz. Todavía no tienen FPS estimado: si los pruebas, manda tus FPS para calibrarlos.",
     "<b>Nueva pestaña: Avanzado (a tu riesgo).</b> Escondida detrás de un aviso. Overclock automático de la tarjeta (NVIDIA App o AMD Adrenalin) y Curve Optimizer para Ryzen, con valores conservadores y cómo probar que quede estable.",
     "<b>Nueva pestaña: Tu PC → BIOS.</b> Pasos para ASUS, MSI, Gigabyte y ASRock: EXPO/XMP, dual channel, Resizable BAR (con la revisión de UEFI antes de tocar el CSM) y cómo actualizar el BIOS. Solo cosas seguras: nada de overclock.",
     "<b>Nueva pestaña: Tu PC → Internet.</b> Escoge cómo está conectada tu PC, tu proveedor y tu router, y te da los pasos: cable vs. Wi‑Fi, cómo quitar el doble NAT (Xfinity, AT&T, Verizon, Spectrum, T-Mobile, Starlink), UPnP según tu router, QoS y la prueba de bufferbloat.",
@@ -193,6 +194,7 @@ function newsHtml(){
     "<b>Un comando para sacar todas tus specs de una vez</b> (arriba en Tu PC).",
     "<b>Selector de juego.</b> Fortnite, Battlefield 6 y Arc Raiders vienen próximamente."
   ] : [
+    "<b>New games in Beta: Fortnite, Battlefield 6 and Arc Raiders.</b> Pick them under Your game. Settings come from current guides and match your GPU, resolution and Hz. No FPS estimate yet: if you try them, send your FPS so we can calibrate.",
     "<b>New tab: Advanced (at your risk).</b> Hidden behind a warning. Automatic GPU tuning (NVIDIA App or AMD Adrenalin) and Curve Optimizer for Ryzen, with conservative values and how to test stability.",
     "<b>New tab: Your PC → BIOS.</b> Steps for ASUS, MSI, Gigabyte and ASRock: EXPO/XMP, dual channel, Resizable BAR (with the UEFI check before touching CSM) and how to update the BIOS. Safe settings only: no overclocking.",
     "<b>New tab: Your PC → Internet.</b> Pick how your PC is connected, your provider and your router, and get the steps: cable vs. Wi‑Fi, removing double NAT (Xfinity, AT&T, Verizon, Spectrum, T-Mobile, Starlink), UPnP for your router, QoS and the bufferbloat test.",
