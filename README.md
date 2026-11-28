@@ -1,4 +1,4 @@
-# PC FPS Optimizer
+# Dialed In
 
 A free guide to get more FPS out of your PC, based on the hardware you actually have.
 

@@ -167,7 +167,7 @@ $("ramSpeed").addEventListener("input",partCheck);
 const VERSION = "2026.11.28";
 function newsHtml(){
   const items = state.lang==="es" ? [
-    "<b>Ahora es una guía para optimizar tu PC</b>, no solo para MW4. Hay dos partes: <b>1 · Tu PC</b> (sirve para todos los juegos) y <b>2 · Settings del juego</b>.",
+    "<b>Nuevo nombre: Dialed In.</b> Ahora es una guía para optimizar tu PC, no solo para MW4. Hay dos partes: <b>1 · Tu PC</b> (sirve para todos los juegos) y <b>2 · Settings del juego</b>.",
     "<b>Nueva sección de Windows</b> para Windows 10 y 11: Game Mode, programación de GPU, optimizaciones para juegos en ventana, qué GPU usa el juego, modo de energía, grabaciones y apps que arrancan con Windows.",
     "<b>Drivers en Tu PC:</b> los settings globales de NVIDIA, AMD e Intel, más el driver de chipset según tu CPU y tu motherboard.",
     "<b>Antes de jugar:</b> la lista para revisar que nada esté grabando, que el juego use tu tarjeta y qué mirar en el Task Manager.",
@@ -175,7 +175,7 @@ function newsHtml(){
     "<b>Un comando para sacar todas tus specs de una vez</b> (arriba en Tu PC).",
     "<b>Selector de juego.</b> Fortnite, Battlefield 6 y Arc Raiders vienen próximamente."
   ] : [
-    "<b>It's now a PC optimization guide</b>, not just for MW4. There are two parts: <b>1 · Your PC</b> (helps every game) and <b>2 · Game settings</b>.",
+    "<b>New name: Dialed In.</b> It's now a PC optimization guide, not just for MW4. There are two parts: <b>1 · Your PC</b> (helps every game) and <b>2 · Game settings</b>.",
     "<b>New Windows section</b> for Windows 10 and 11: Game Mode, GPU scheduling, windowed game optimizations, which GPU the game uses, power mode, recordings and startup apps.",
     "<b>Drivers in Your PC:</b> global NVIDIA, AMD and Intel settings, plus the chipset driver for your CPU and motherboard.",
     "<b>Before you play:</b> the checklist to make sure nothing is recording, the game uses your card, and what to watch in Task Manager.",
