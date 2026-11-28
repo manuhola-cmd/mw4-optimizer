@@ -26,7 +26,12 @@ main{padding:20px;display:grid;grid-template-columns:340px 1fr;gap:20px}
 label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
 select,input[type=number]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:9px 10px;font:inherit}
 select:focus,input:focus{outline:2px solid var(--accent2);border-color:var(--accent2)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+select{min-width:0;text-overflow:ellipsis}
+main>section{min-width:0}
+td{overflow-wrap:anywhere}
+.card{min-width:0}
+@media(max-width:600px){td.n,th:first-child{display:none}td,th{padding:7px 5px}.tag{font-size:10px;padding:2px 5px}}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1;min-width:90px;background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:8px 6px;font:600 13px Inter;cursor:pointer}
 .seg button.on{background:var(--accent);color:#111;border-color:var(--accent)}
@@ -199,6 +204,21 @@ select option:disabled{color:#666}
           <li data-i18n="vrr4"><b>Use a DisplayPort cable</b> if you can. With NVIDIA cards, many monitors only enable G-Sync/FreeSync over DisplayPort, not HDMI.</li>
         </ol>
         <p style="margin:4px 0 2px" data-i18n="vrr5">If you found any of these, <b>check the box above</b>. If not, leave it unchecked.</p>
+      </details>
+
+      <h2 style="margin-top:20px" data-i18n="yournet">Your internet</h2>
+      <label for="conn" data-i18n="conn">PC connected by</label>
+      <select id="conn"><option value="" data-i18n="select">Select…</option><option value="cable" data-i18n="o_cable">Cable (Ethernet)</option><option value="wifi">Wi‑Fi</option></select>
+      <div class="row">
+        <div><label for="isp" data-i18n="isp">Provider</label><select id="isp"></select></div>
+        <div><label for="router" data-i18n="router">Router</label><select id="router"></select></div>
+      </div>
+      <details class="help">
+        <summary data-i18n="nethelp_t">How do I check this?</summary>
+        <ol>
+          <li data-i18n="net1"><b>Cable or Wi‑Fi:</b> open Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) → <b>Performance</b>. If you see <b>Ethernet</b> with traffic, you're on cable; if you see <b>Wi‑Fi</b>, you're not.</li>
+          <li data-i18n="net2"><b>Router:</b> it's the app you use to manage your Wi‑Fi (eero, Google Home, Nighthawk, ASUS Router, Deco/Tether…) or the brand on the box. If you only have the box your provider gave you, pick <b>Only my provider's gateway</b>.</li>
+        </ol>
       </details>
 
       <h2 style="margin-top:20px" data-i18n="yourgame">Your game</h2>
