@@ -14,29 +14,29 @@ function windowsRows(){
   const R = [];
   if(w10){
     R.push({h:"Windows 10"},
-     {where:"Settings → Gaming → Game Mode", what:t("Game Mode","Modo de juego"), set:"On", note:t("Gives the game priority over background stuff.","Le da prioridad al juego sobre lo que corre en el fondo.")},
-     {where:"Settings → System → Display → Graphics settings → Hardware-accelerated GPU scheduling", what:t("GPU scheduling","Programación de GPU"), set:"On", note:t("Restart the PC after changing it. If you don't see it, your card or driver doesn't support it.","Reinicia la PC después de cambiarlo. Si no lo ves, tu tarjeta o driver no lo soporta.")},
-     {where:"Settings → System → Display → Graphics settings → "+gameExe()+" → Options", what:t("Which GPU the game uses","Qué GPU usa el juego"), set:"High performance ("+gpu+")", note:t("If the game isn't listed, add it with Browse (its .exe).","Si el juego no sale en la lista, añádelo con Browse (su .exe).")},
-     {where:"Settings → System → Display → Advanced display settings → Refresh rate", what:t("Monitor refresh rate","Frecuencia del monitor"), set:hz, note:t("Make sure Windows isn't stuck at 60 Hz.","Verifica que Windows no esté en 60 Hz.")},
-     {where:"Control Panel → Power Options", what:t("Power plan","Plan de energía"), set:"High performance", note:t("If you don't see it, open Show additional plans.","Si no lo ves, abre Show additional plans.")},
-     {where:"Settings → Gaming → Captures → Record in the background while I'm playing a game", what:t("Background recording","Grabación en segundo plano"), set:"Off", note:t("Recording the last few minutes costs FPS all the time.","Grabar los últimos minutos te cuesta FPS todo el tiempo.")},
-     {where:"Task Manager (Ctrl+Shift+Esc) → Startup", what:t("Apps that start with Windows","Apps que arrancan con Windows"), set:t("Disable what you don't need","Desactiva lo que no uses"), note:t("Keep audio, GPU driver and antivirus. Launchers, RGB apps and updaters can go.","Deja el audio, el driver de la tarjeta y el antivirus. Launchers, apps de RGB y updaters pueden irse.")}
+     {where:"Settings → Gaming → Game Mode", what:t("Game Mode","Modo de juego"), set:"On", note:t("Game goes first, everything else waits.","Pa que el juego vaya primero y lo demás espere.")},
+     {where:"Settings → System → Display → Graphics settings → Hardware-accelerated GPU scheduling", what:t("GPU scheduling","Programación de GPU"), set:"On", note:t("Restart after. If it's not there, your card doesn't have it. Move on.","Reinicia después. Si no te sale, tu tarjeta no lo tiene y ya.")},
+     {where:"Settings → System → Display → Graphics settings → "+gameExe()+" → Options", what:t("Which GPU the game uses","Qué GPU usa el juego"), set:"High performance ("+gpu+")", note:t("Not listed? Browse to the game's .exe.","¿No sale? Búscalo con Browse (el .exe del juego).")},
+     {where:"Settings → System → Display → Advanced display settings → Refresh rate", what:t("Monitor refresh rate","Frecuencia del monitor"), set:hz, note:t("Lots of people have a 144Hz monitor and Windows set to 60 without knowing.","Mucha gente tiene un monitor de 144 y Windows en 60 sin saberlo.")},
+     {where:"Control Panel → Power Options", what:t("Power plan","Plan de energía"), set:"High performance", note:t("Not there? Open Show additional plans.","¿No sale? Abre Show additional plans.")},
+     {where:"Settings → Gaming → Captures → Record in the background while I'm playing a game", what:t("Background recording","Grabación en segundo plano"), set:"Off", note:t("It's recording all the time just in case. That costs FPS.","Está grabando todo el tiempo por si acaso. Eso te cuesta FPS.")},
+     {where:"Task Manager (Ctrl+Shift+Esc) → Startup", what:t("Apps that start with Windows","Apps que arrancan con Windows"), set:t("Disable what you don't need","Desactiva lo que no uses"), note:t("Keep audio, GPU driver and antivirus. RGB apps, launchers and updaters can go.","Deja el audio, el driver y el antivirus. Lo de RGB, launchers y updaters, pa fuera.")}
     );
   } else {
     R.push({h:"Windows 11"},
-     {where:"Settings → Gaming → Game Mode", what:t("Game Mode","Modo de juego"), set:"On", note:t("Gives the game priority over background stuff.","Le da prioridad al juego sobre lo que corre en el fondo.")},
-     {where:"Settings → System → Display → Graphics → Advanced graphics settings → Hardware-accelerated GPU scheduling", what:t("GPU scheduling","Programación de GPU"), set:"On", note:t("Restart the PC after changing it. If you don't see it, your card or driver doesn't support it.","Reinicia la PC después de cambiarlo. Si no lo ves, tu tarjeta o driver no lo soporta.")},
-     {where:"Settings → System → Display → Graphics → Optimizations for windowed games", what:t("Windowed game optimizations","Optimizaciones para juegos en ventana"), set:"On", note:t("Less lag in Borderless / windowed mode. It's under Default settings.","Menos lag en modo Borderless o ventana. Está en Default settings.")},
-     {where:"Settings → System → Display → Graphics → "+gameExe()+" → Options", what:t("Which GPU the game uses","Qué GPU usa el juego"), set:"High performance ("+gpu+")", note:t("Matters if your CPU has integrated graphics. If the game isn't listed, add it with Add desktop app.","Importa si tu CPU tiene gráfica integrada. Si el juego no sale, añádelo con Add desktop app.")},
-     {where:"Settings → System → Display → Advanced display → Choose a refresh rate", what:t("Monitor refresh rate","Frecuencia del monitor"), set:hz, note:t("Make sure Windows isn't stuck at 60 Hz.","Verifica que Windows no esté en 60 Hz.")},
-     {where:"Settings → System → Power & battery → Power mode", what:t("Power mode","Modo de energía"), set:"Best Performance", note:t("Keeps the CPU from slowing down to save power.","Evita que el CPU baje la velocidad para ahorrar energía.")},
-     {where:"Settings → Gaming → Captures → Record what happened", what:t("Background recording","Grabación en segundo plano"), set:"Off", note:t("Recording the last few minutes costs FPS all the time.","Grabar los últimos minutos te cuesta FPS todo el tiempo.")},
-     {where:"Task Manager (Ctrl+Shift+Esc) → Startup apps", what:t("Apps that start with Windows","Apps que arrancan con Windows"), set:t("Disable what you don't need","Desactiva lo que no uses"), note:t("Keep audio, GPU driver and antivirus. Launchers, RGB apps and updaters can go.","Deja el audio, el driver de la tarjeta y el antivirus. Launchers, apps de RGB y updaters pueden irse.")}
+     {where:"Settings → Gaming → Game Mode", what:t("Game Mode","Modo de juego"), set:"On", note:t("Game goes first, everything else waits.","Pa que el juego vaya primero y lo demás espere.")},
+     {where:"Settings → System → Display → Graphics → Advanced graphics settings → Hardware-accelerated GPU scheduling", what:t("GPU scheduling","Programación de GPU"), set:"On", note:t("Restart after. If it's not there, your card doesn't have it. Move on.","Reinicia después. Si no te sale, tu tarjeta no lo tiene y ya.")},
+     {where:"Settings → System → Display → Graphics → Optimizations for windowed games", what:t("Windowed game optimizations","Optimizaciones para juegos en ventana"), set:"On", note:t("Less lag if you play Borderless. It's under Default settings.","Menos lag si juegas en Borderless. Está en Default settings.")},
+     {where:"Settings → System → Display → Graphics → "+gameExe()+" → Options", what:t("Which GPU the game uses","Qué GPU usa el juego"), set:"High performance ("+gpu+")", note:t("So Windows doesn't run the game on the integrated graphics. Not listed? Add desktop app.","Pa que Windows no te ponga el juego en la gráfica integrada. Si no sale, dale Add desktop app.")},
+     {where:"Settings → System → Display → Advanced display → Choose a refresh rate", what:t("Monitor refresh rate","Frecuencia del monitor"), set:hz, note:t("Lots of people have a 144Hz monitor and Windows set to 60 without knowing.","Mucha gente tiene un monitor de 144 y Windows en 60 sin saberlo.")},
+     {where:"Settings → System → Power & battery → Power mode", what:t("Power mode","Modo de energía"), set:"Best Performance", note:t("So the CPU doesn't start saving power mid-match.","Pa que el CPU no se ponga a ahorrar luz en medio de la partida.")},
+     {where:"Settings → Gaming → Captures → Record what happened", what:t("Background recording","Grabación en segundo plano"), set:"Off", note:t("It's recording all the time just in case. That costs FPS.","Está grabando todo el tiempo por si acaso. Eso te cuesta FPS.")},
+     {where:"Task Manager (Ctrl+Shift+Esc) → Startup apps", what:t("Apps that start with Windows","Apps que arrancan con Windows"), set:t("Disable what you don't need","Desactiva lo que no uses"), note:t("Keep audio, GPU driver and antivirus. RGB apps, launchers and updaters can go.","Deja el audio, el driver y el antivirus. Lo de RGB, launchers y updaters, pa fuera.")}
     );
   }
   R.push({h:t("Storage & mouse","Almacenamiento y mouse")},
-   {where:"Settings → System → Storage", what:t("Free space on the game drive","Espacio libre en el disco del juego"), set:t("15% or more free","15% o más libre"), note:t("A nearly full SSD gets slower and games load and stream textures worse.","Un SSD casi lleno se pone más lento y los juegos cargan peor.")},
-   {where:"Settings → Bluetooth & devices → Mouse → Additional mouse settings → Pointer Options → Enhance pointer precision", what:t("Mouse acceleration","Aceleración del mouse"), set:"Off", note:t("Only if you play with mouse: same hand movement = same aim every time.","Solo si juegas con mouse: el mismo movimiento de mano = la misma puntería siempre.")}
+   {where:"Settings → System → Storage", what:t("Free space on the game drive","Espacio libre en el disco del juego"), set:t("15% or more free","15% o más libre"), note:t("A full SSD gets slow. Delete that game you haven't touched since 2023.","Un SSD lleno se pone lento. Borra ese juego que no juegas desde el 2023.")},
+   {where:"Settings → Bluetooth & devices → Mouse → Additional mouse settings → Pointer Options → Enhance pointer precision", what:t("Mouse acceleration","Aceleración del mouse"), set:"Off", note:t("Mouse players only. With this on, your aim changes with how fast you move.","Solo si juegas con mouse. Con esto prendido, tu puntería cambia según qué tan rápido muevas la mano.")}
   );
   return R;
 }
@@ -58,7 +58,7 @@ function driverRows(){
   if(nv) driver=[
    ["#NVIDIA App → Graphics → Global Settings (or NVIDIA Control Panel → Manage 3D Settings)"],
    ["Low Latency Mode","Off","Off","The in-game NVIDIA Reflex already handles this"],
-   ["Power Management Mode","Prefer Maximum Performance","Normal","Keeps the card from downclocking mid-match"],
+   ["Power Management Mode","Prefer Maximum Performance","Normal","So the card doesn't slow down mid-match"],
    ["Vertical Sync",state.vrr?"On":"Off","Use the 3D application setting",state.vrr?t("With G-Sync: V-Sync On here and Off in-game, plus an FPS cap 3 below your Hz ("+cap+"). No tearing, no extra lag","Con G-Sync: V-Sync On aquí y Off en el juego, más un límite de FPS 3 por debajo de tus Hz ("+cap+"). Sin tearing ni lag extra"):"Leave off without G-Sync"],
    ["Max Frame Rate","Off","Off","The cap is already set in-game"],
    ["Texture Filtering – Quality","High Quality","Quality","Sharper textures; almost no FPS cost"],
@@ -119,7 +119,7 @@ function checkRows(){
   const ramOk = !(state.ramType==="ddr5" && state.ramSpeed && state.ramSpeed<6000) && !(state.ramType==="ddr4" && state.ramSpeed && state.ramSpeed<3200);
   return [
    {h:t("Turn off anything recording","Apaga lo que esté grabando")},
-   {where:"Discord → User Settings → Clips → Enable Clips", what:"Discord Clips", set:"Off", note:t("Also stop Go Live (streaming) while you play.","También para el Go Live (stream) mientras juegas.")},
+   {where:"Discord → User Settings → Clips → Enable Clips", what:"Discord Clips", set:"Off", note:t("And stop Go Live while you play. Your squad will live.","Y para el Go Live mientras juegas. Tu squad va a sobrevivir.")},
    ...(nv?[{where:"NVIDIA App overlay (Alt+Z) → Instant Replay", what:"Instant Replay", set:"Off"}]:[]),
    {where:state.win==="10"?"Settings → Gaming → Captures → Record in the background while I'm playing a game":"Settings → Gaming → Captures → Record what happened", what:t("Windows recording","Grabación de Windows"), set:"Off"},
    {h:t("Make sure the game uses your graphics card","Que el juego use tu tarjeta de video")},
@@ -128,8 +128,8 @@ function checkRows(){
    {h:t("RAM","RAM")},
    {where:"BIOS → EXPO (AMD) / XMP (Intel)", what:t("RAM at its rated speed","RAM a su velocidad real"), set:"On", note: ramOk ? t("Compare Task Manager → Performance → Memory → Speed with your RAM's rated speed.","Compara Task Manager → Performance → Memory → Speed con la velocidad de tus memorias.") : t("Your RAM looks slower than it should be: turn this on.","Tu RAM parece estar más lenta de lo que debería: actívalo."), tag: ramOk?"":"warn"},
    {h:t("Check while you play","Revisa mientras juegas")},
-   {where:"Task Manager (Ctrl+Shift+Esc) → Performance → GPU", what:"Video Encode", set:"0%", note:t("If it's above 0%, something is still recording.","Si está por encima de 0%, algo sigue grabando.")},
-   {where:"Task Manager → Performance → GPU", what:"3D", set:t("95–100% = the card is the limit","95–100% = la tarjeta es el límite"), note:t("Then the fix is lowering game settings. If it's much lower, something else is holding you back (CPU, background apps).","Entonces lo que toca es bajar settings del juego. Si está mucho más bajo, otra cosa te está frenando (CPU, apps en el fondo).")}
+   {where:"Task Manager (Ctrl+Shift+Esc) → Performance → GPU", what:"Video Encode", set:"0%", note:t("Above 0% = something is still recording.","Más de 0% = algo sigue grabando.")},
+   {where:"Task Manager → Performance → GPU", what:"3D", set:t("95–100% = the card is the limit","95–100% = la tarjeta es el límite"), note:t("Then lower game settings. Way lower than that? Something else is holding you back.","Entonces toca bajar settings del juego. ¿Mucho más bajo? Otra cosa te está frenando.")}
   ];
 }
 

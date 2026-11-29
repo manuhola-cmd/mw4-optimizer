@@ -26,19 +26,19 @@ function betaReady(){ return state.gpu && state.cpu && state.res && state.hz>=30
 function betaMissing(){ return t("Fill in GPU, CPU, resolution and Hz on the left to see the settings for this game.","Llena GPU, CPU, resolución y Hz a la izquierda para ver los settings de este juego."); }
 function betaStats(tr,extra){
   return { fps:"Beta", fpsOk:false,
-    fpsSub:t("No FPS estimate yet: we're calibrating with real tests","Todavía sin FPS estimado: estamos calibrando con pruebas reales"),
+    fpsSub:t("No FPS estimate yet: I'm still calibrating with real tests","Todavía sin FPS estimado: lo estoy calibrando con pruebas reales"),
     adj:tierName(tr), adjSub:extra||"", cap:frameCap(), capSub:t("Frame rate limit","Límite de FPS") };
 }
 function betaAlert(game){
-  return ["warn",t("<b>Beta.</b> These settings come from current guides ("+game+") and are matched to your GPU, resolution and Hz, but they haven't been tested on real PCs yet, so there's no FPS estimate. If you try them, send your FPS so we can calibrate.",
-                   "<b>Beta.</b> Estos settings salen de guías actuales ("+game+") y están ajustados a tu tarjeta, resolución y Hz, pero todavía no los hemos probado en PCs reales, así que no hay FPS estimado. Si los pruebas, manda tus FPS para calibrar.")];
+  return ["warn",t("<b>Beta.</b> I put these together from current guides ("+game+") and matched them to your PC, but I haven't tested them on real PCs yet, so no FPS estimate. Try them and DM me your FPS.",
+                   "<b>Beta.</b> Esto lo armé con guías actuales ("+game+") y lo ajusté a tu PC, pero todavía no lo he probado en PCs reales, así que no hay FPS estimado. Pruébalo y mándame tus FPS por DM.")];
 }
 function tierAlert(tr){
   const msg = {
-    high:t("Your card has room to spare: good-looking settings that still hold your Hz.","Tu tarjeta tiene espacio de sobra: settings que se ven bien y aguantan tus Hz."),
-    balanced:t("Mix of looks and FPS: the heavy stuff goes down, the cheap stuff stays up.","Balance entre cómo se ve y los FPS: lo pesado baja, lo barato se queda alto."),
-    competitive:t("FPS first: most effects low, keeping what helps you see enemies.","Primero los FPS: casi todo bajo, dejando lo que te ayuda a ver enemigos."),
-    max:t("Your target is high for your card at this resolution: everything that costs FPS goes low. If you still can't hold it, lower the Hz target.","Tu meta es alta para tu tarjeta a esta resolución: todo lo que cuesta FPS va abajo. Si aun así no llegas, baja la meta de Hz.")
+    high:t("Your card has room to spare. It looks good and still holds your Hz.","A tu tarjeta le sobra. Se ve bien y aguanta tus Hz."),
+    balanced:t("The heavy stuff goes down, the cheap stuff stays up.","Lo pesado baja, lo que no cuesta se queda alto."),
+    competitive:t("FPS first. Almost everything low, except what helps you spot people.","Primero los FPS. Casi todo bajo, menos lo que te ayuda a ver gente."),
+    max:t("Your target is a lot for your card at this resolution, so everything that costs FPS goes low. Still can't hold it? Lower the Hz target.","Tu meta es mucho pa tu tarjeta a esta resolución, así que todo lo que cuesta FPS va abajo. ¿Aun así no llegas? Baja la meta de Hz.")
   }[tr];
   return ["info","<b>"+t("Level: ","Nivel: ")+tierName(tr)+".</b> "+msg];
 }

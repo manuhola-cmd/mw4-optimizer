@@ -63,7 +63,12 @@ $("pcTabs").addEventListener("click",e=>{if(e.target.dataset.t){state.pctab=e.ta
 
 // ---------- Rendering ----------
 function tabsHtml(list,current){ return list.map(([id,en,es])=>'<button data-t="'+id+'"'+(id===current?' class="on"':'')+'>'+t(en,es)+'</button>').join(""); }
-function alertsHtml(A){ return A.map(a=>'<div class="alert '+a[0]+'">'+a[1]+'</div>').join(""); }
+// Warnings stay visible; the informational ones go inside one "More info" so the page isn't a wall of boxes
+function alertsHtml(A){
+  const box=a=>'<div class="alert '+a[0]+'">'+a[1]+'</div>';
+  const main=A.filter(a=>a[0]!=="info"), info=A.filter(a=>a[0]==="info");
+  return main.map(box).join("") + (info.length ? '<details class="more"><summary>'+t("More info","Más info")+' ('+info.length+')</summary>'+info.map(box).join("")+'</details>' : "");
+}
 // rows: arrays [name, value, default, note, flag] (game tables) or objects (see pc.js)
 function rowsHtml(rows){
   let n=0, html="", pendingHeader=null;
@@ -144,7 +149,34 @@ function run(){
   $("pcView").style.display = state.view==="pc" ? "" : "none";
   $("gameView").style.display = state.view==="game" ? "" : "none";
   renderPc(); renderGame();
+  $("about").innerHTML=aboutHtml();
   $("newsBtn").textContent=t("What's new","Novedades");
+}
+
+// ---------- About: why I made this, thanks, contact ----------
+// Add people who send real FPS here: ["Nickname","game"]
+const THANKS = [];
+function aboutHtml(){
+  const es=state.lang==="es";
+  const story = es ? [
+    "Tengo un Ryzen 7 7800X3D con una RTX 5060 Ti y un monitor de 144Hz. Con esa PC estaba jugando MW4 a 95–105 FPS, y eso no tenía sentido.",
+    "Me puse a buscar y encontré tres cosas: <b>Discord estaba grabando clips en el fondo</b> (en el Task Manager, Video Encode estaba en 13%), el <b>DLSS estaba en Quality con el modelo Transformer</b>, y <b>la memoria de la tarjeta estaba llena</b>.",
+    "Apagué los clips, puse el DLSS en Balanced con CNN y bajé el VRAM Scale a 70. <b>Subí a 135.</b>",
+    "Ninguna guía me dijo todo eso junto, así que hice esta. Los números de COD están calibrados con mi PC. Los otros juegos todavía no, por eso dicen Beta."
+  ] : [
+    "I've got a Ryzen 7 7800X3D, an RTX 5060 Ti and a 144Hz monitor. With that PC I was playing MW4 at 95–105 FPS, and that made no sense.",
+    "I started digging and found three things: <b>Discord was recording clips in the background</b> (Task Manager showed Video Encode at 13%), <b>DLSS was on Quality with the Transformer model</b>, and <b>the card's memory was full</b>.",
+    "I turned off clips, set DLSS to Balanced with CNN and dropped VRAM Scale to 70. <b>Went up to 135.</b>",
+    "No guide told me all of that together, so I made this one. The COD numbers are calibrated on my PC. The other games aren't yet, that's why they say Beta."
+  ];
+  const thanks = THANKS.length ? THANKS.map(x=>"<b>"+x[0]+"</b>"+(x[1]?" ("+x[1]+")":"")).join(" · ")
+    : t("Nobody yet. Send me your real FPS and your name goes here.","Nadie todavía. Mándame tus FPS reales y tu nombre va aquí.");
+  return '<h2>'+t("Why I made this","Por qué hice esto")+'</h2><div class="story"><div>'+story.map(p=>"<p>"+p+"</p>").join("")+
+    '<p class="note" style="font-size:13.5px">Sofrito</p>'+
+    '<h3>'+t("Thanks to","Gracias a")+'</h3><p>'+thanks+'</p>'+
+    '<h3>'+t("Something wrong?","¿Algo está mal?")+'</h3><p>'+t("A menu moved, a setting doesn't exist anymore, or your FPS don't match? DM me on Discord: <b>Sofrito</b>.","¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Escríbeme en Discord: <b>Sofrito</b>.")+'</p></div>'+
+    '<div class="shots"><figure><a href="assets/before.png" target="_blank" rel="noopener"><img src="assets/before.png" alt="Task Manager: Video Encode 13%" loading="lazy"></a><figcaption>'+t("Before: Video Encode at 13%. Discord was recording.","Antes: Video Encode en 13%. Discord estaba grabando.")+'</figcaption></figure>'+
+    '<figure><a href="assets/after.png" target="_blank" rel="noopener"><img src="assets/after.png" alt="Task Manager: Video Encode 0%" loading="lazy"></a><figcaption>'+t("After: 0%. All of the card goes to the game.","Después: 0%. Toda la tarjeta va pal juego.")+'</figcaption></figure></div></div>';
 }
 
 // ---------- Copy buttons ----------
@@ -179,34 +211,24 @@ $("lang").addEventListener("click",()=>setTimeout(partCheck,0));
 $("ramSpeed").addEventListener("input",partCheck);
 
 // ---------- What's new popup ----------
-const VERSION = "2026.11.28.5";
+const VERSION = "2026.11.28.6";
 function newsHtml(){
-  const items = state.lang==="es" ? [
-    "<b>Nuevos juegos en Beta: Fortnite, Battlefield 6 y Arc Raiders.</b> Escógelos en Tu juego. Los settings salen de guías actuales y se ajustan a tu tarjeta, resolución y Hz. Todavía no tienen FPS estimado: si los pruebas, manda tus FPS para calibrarlos.",
-    "<b>Nueva pestaña: Avanzado (a tu riesgo).</b> Escondida detrás de un aviso. Overclock automático de la tarjeta (NVIDIA App o AMD Adrenalin) y Curve Optimizer para Ryzen, con valores conservadores y cómo probar que quede estable.",
-    "<b>Nueva pestaña: Tu PC → BIOS.</b> Pasos para ASUS, MSI, Gigabyte y ASRock: EXPO/XMP, dual channel, Resizable BAR (con la revisión de UEFI antes de tocar el CSM) y cómo actualizar el BIOS. Solo cosas seguras: nada de overclock.",
-    "<b>Nueva pestaña: Tu PC → Internet.</b> Escoge cómo está conectada tu PC, tu proveedor y tu router, y te da los pasos: cable vs. Wi‑Fi, cómo quitar el doble NAT (Xfinity, AT&T, Verizon, Spectrum, T-Mobile, Starlink), UPnP según tu router, QoS y la prueba de bufferbloat.",
-    "<b>Nuevo nombre: Dialed In.</b> Ahora es una guía para optimizar tu PC, no solo para MW4. Hay dos partes: <b>1 · Tu PC</b> (sirve para todos los juegos) y <b>2 · Settings del juego</b>.",
-    "<b>Nueva sección de Windows</b> para Windows 10 y 11: Game Mode, programación de GPU, optimizaciones para juegos en ventana, qué GPU usa el juego, modo de energía, grabaciones y apps que arrancan con Windows.",
-    "<b>Drivers en Tu PC:</b> los settings globales de NVIDIA, AMD e Intel, más el driver de chipset según tu CPU y tu motherboard.",
-    "<b>Antes de jugar:</b> la lista para revisar que nada esté grabando, que el juego use tu tarjeta y qué mirar en el Task Manager.",
-    "<b>Nuevos campos:</b> motherboard (el app saca la marca y el chipset solo), Windows y en qué disco tienes los juegos. Cada uno tiene su <b>¿Cómo encuentro esto?</b>",
-    "<b>Un comando para sacar todas tus specs de una vez</b> (arriba en Tu PC).",
-    "<b>Selector de juego.</b> Fortnite, Battlefield 6 y Arc Raiders vienen próximamente."
+  const es=state.lang==="es";
+  const log = es ? [
+    ["28 nov","Le cambié el look, le puse un logo y la sección de por qué la hice. También metí los avisos que no eran urgentes en un \"Más info\", que eso parecía un manual."],
+    ["28 nov","Fortnite, Battlefield 6 y Arc Raiders en Beta. Los settings salen de guías actuales, pero no tienen FPS estimado hasta que alguien me mande números reales."],
+    ["28 nov","Ya no es solo pa MW4. Ahora tiene Tu PC: Windows, drivers, BIOS, internet y una pestaña de Avanzado pa los que les gusta vivir peligrosamente."],
+    ["21 nov","Añadí el 9850X3D y Ultra Performance pa 4K, porque un pana con una 5080 me preguntó por qué sacaba 110 FPS."],
+    ["17 nov","La app me prometía 141 FPS y yo sacaba 105. La arreglé con números reales de mi PC. Ahora te dice la verdad aunque duela."]
   ] : [
-    "<b>New games in Beta: Fortnite, Battlefield 6 and Arc Raiders.</b> Pick them under Your game. Settings come from current guides and match your GPU, resolution and Hz. No FPS estimate yet: if you try them, send your FPS so we can calibrate.",
-    "<b>New tab: Advanced (at your risk).</b> Hidden behind a warning. Automatic GPU tuning (NVIDIA App or AMD Adrenalin) and Curve Optimizer for Ryzen, with conservative values and how to test stability.",
-    "<b>New tab: Your PC → BIOS.</b> Steps for ASUS, MSI, Gigabyte and ASRock: EXPO/XMP, dual channel, Resizable BAR (with the UEFI check before touching CSM) and how to update the BIOS. Safe settings only: no overclocking.",
-    "<b>New tab: Your PC → Internet.</b> Pick how your PC is connected, your provider and your router, and get the steps: cable vs. Wi‑Fi, removing double NAT (Xfinity, AT&T, Verizon, Spectrum, T-Mobile, Starlink), UPnP for your router, QoS and the bufferbloat test.",
-    "<b>New name: Dialed In.</b> It's now a PC optimization guide, not just for MW4. There are two parts: <b>1 · Your PC</b> (helps every game) and <b>2 · Game settings</b>.",
-    "<b>New Windows section</b> for Windows 10 and 11: Game Mode, GPU scheduling, windowed game optimizations, which GPU the game uses, power mode, recordings and startup apps.",
-    "<b>Drivers in Your PC:</b> global NVIDIA, AMD and Intel settings, plus the chipset driver for your CPU and motherboard.",
-    "<b>Before you play:</b> the checklist to make sure nothing is recording, the game uses your card, and what to watch in Task Manager.",
-    "<b>New fields:</b> motherboard (the app detects the brand and chipset), Windows, and which disk your games are on. Each has a <b>How do I find this?</b>",
-    "<b>One command to get all your specs at once</b> (top of Your PC).",
-    "<b>Game picker.</b> Fortnite, Battlefield 6 and Arc Raiders are coming soon."
+    ["Nov 28","New look, a logo and a section on why I made this. I also moved the non-urgent notes into \"More info\", it was reading like a manual."],
+    ["Nov 28","Fortnite, Battlefield 6 and Arc Raiders in Beta. Settings come from current guides, but no FPS estimate until someone sends me real numbers."],
+    ["Nov 28","It's not just for MW4 anymore. There's now Your PC: Windows, drivers, BIOS, internet and an Advanced tab for the ones who like to live dangerously."],
+    ["Nov 21","Added the 9850X3D and Ultra Performance for 4K, because a friend with a 5080 asked why he was getting 110 FPS."],
+    ["Nov 17","The app promised me 141 FPS and I was getting 105. Fixed it with real numbers from my PC. Now it tells you the truth even if it hurts."]
   ];
-  return '<div style="float:right" class="newslang"><button class="news-btn" data-v="en" type="button">EN</button><button class="news-btn" data-v="es" type="button">ES</button></div><h2>'+t("What's new","Qué hay de nuevo")+'</h2><div class="ver">'+t("Version ","Versión ")+VERSION+'</div><ul>'+
+  const items = log.map(([d,x])=>"<b>"+d+":</b> "+x);
+  return '<div style="float:right" class="newslang"><button class="news-btn" data-v="en" type="button">EN</button><button class="news-btn" data-v="es" type="button">ES</button></div><h2>'+t("What's new","Qué hay de nuevo")+'</h2><div class="ver">'+t("by Sofrito","por Sofrito")+'</div><ul>'+
     items.map(i=>'<li>'+i+'</li>').join("")+'</ul><button class="close" id="newsClose" type="button">'+t("Got it","Entendido")+'</button>';
 }
 function openNews(){ $("newsBox").innerHTML=newsHtml(); $("news").classList.add("open"); $("newsClose").focus(); }

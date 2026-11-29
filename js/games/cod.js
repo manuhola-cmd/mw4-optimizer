@@ -104,7 +104,7 @@ function build(e){
   // [name, value, default, note, flag]  flag "fps" = lowered to hit your meta
   const display=[
    state.dual ? ["Display Mode","Fullscreen Borderless","—",t("Best with two monitors: Alt+Tab and moving the mouse to the other screen is instant, no flicker","Lo mejor con dos monitores: Alt+Tab y mover el mouse a la otra pantalla es instantáneo, sin parpadeo")]
-              : ["Display Mode","Fullscreen Exclusive","Fullscreen Borderless",t("Slightly lower input lag with a single monitor","Un poquito menos de input lag con un solo monitor")],
+              : ["Display Mode","Fullscreen Exclusive","Fullscreen Borderless",t("A little less input lag with one monitor","Un chin menos de input lag con un solo monitor")],
    ["Display Monitor",state.dual?"The monitor you play on":"Your main monitor","—"],
    ["Display Adapter",state.gpu,"—"],
    ["Screen Refresh Rate",hz+" Hz","Auto",state.dual?t("In Borderless this follows Windows; set "+hz+" Hz in Windows (see Your PC → Windows)","En Borderless esto lo decide Windows; pon "+hz+" Hz en Windows (ver Tu PC → Windows)"):""],
@@ -126,8 +126,8 @@ function build(e){
    ["High Dynamic Range (HDR)","Off","Automatic","If you don't see this option, your monitor or Windows doesn't have HDR on. Nothing to do."]
   ];
   const quality=[
-   ["Graphic Preset","Custom","Recommended","Change this FIRST; changing it later resets everything else"],
-   ["Frame Generation","Off","Off","Adds input lag; don't use it for multiplayer"],
+   ["Graphic Preset","Custom","Recommended","Change this FIRST. Do it later and it resets everything else."],
+   ["Frame Generation","Off","Off","Fake frames and more input lag. Not for multiplayer."],
    ["Ray Tracing","Off","Off"],
    ["Advanced Quality Settings","See «Advanced Quality» tab","—"],
    ["Resolution Scaling Technique",upName+" → "+upMode,"Filmic SMAA T2X","",low("up")],
@@ -240,8 +240,8 @@ GAMES.cod = {
         "<b>About input latency:</b> at "+f+" fps one frame takes "+ft.toFixed(1)+" ms, and the <b>PC Latency</b> number (NVIDIA overlay) can never go below one frame. With Reflex On + Boost, expect about <b>"+lo2+"–"+hi2+" ms</b>. Single-digit latency needs 200+ fps.",
         "<b>Sobre la latencia:</b> a "+f+" fps cada frame dura "+ft.toFixed(1)+" ms, y el número de <b>PC Latency</b> (overlay de NVIDIA) nunca puede bajar de un frame. Con Reflex On + Boost, espera unos <b>"+lo2+"–"+hi2+" ms</b>. Latencia de un solo dígito necesita más de 200 fps.")]); }
     A.push(["info",t(
-      "<b>These settings are a starting point, not a guarantee.</b> If you're still below "+e.target+": lower the <b>DLSS/upscaler preset</b> one step"+(nv?", then set <b>DLSS Model → CNN</b>":"")+", then <b>Shader Quality → Low</b>, then <b>Texture Resolution → Normal</b>. Change one at a time and play a match after each. Did the PC checklist (<b>Your PC → Before you play</b>) first?",
-      "<b>Estos settings son un punto de partida, no una garantía.</b> Si todavía no llegas a "+e.target+": baja un paso el <b>preset de DLSS/upscaler</b>"+(nv?", después <b>DLSS Model → CNN</b>":"")+", después <b>Shader Quality → Low</b> y después <b>Texture Resolution → Normal</b>. Cambia uno a la vez y juega una partida después de cada cambio. ¿Ya hiciste la lista de <b>Tu PC → Antes de jugar</b>?")]);
+      "<b>This is a starting point.</b> Still under "+e.target+"? Lower the <b>DLSS/upscaler</b> one step"+(nv?", then <b>DLSS Model → CNN</b>":"")+", then <b>Shader Quality → Low</b>, then <b>Texture Resolution → Normal</b>. One at a time, play a match after each. And do <b>Your PC → Before you play</b> first, that's where I found most of my FPS.",
+      "<b>Esto es un punto de partida.</b> ¿Todavía no llegas a "+e.target+"? Baja el <b>DLSS/upscaler</b> un paso"+(nv?", después <b>DLSS Model → CNN</b>":"")+", después <b>Shader Quality → Low</b> y después <b>Texture Resolution → Normal</b>. Uno a la vez, y juega una partida después de cada uno. Y haz primero <b>Tu PC → Antes de jugar</b>, que ahí fue donde yo encontré la mayoría de mis FPS.")]);
     return {stats, alerts:A, rows:b};
   },
   foot(tab){
