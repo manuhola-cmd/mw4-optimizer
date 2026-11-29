@@ -161,6 +161,7 @@ function run(){
   $("gameView").style.display = state.view==="game" ? "" : "none";
   renderPc(); renderGame();
   $("about").innerHTML=aboutHtml();
+  $("copyDc").addEventListener("click",()=>{ navigator.clipboard.writeText("manuhola.").then(()=>{$("copyDc").textContent=t("Copied!","¡Copiado!");}).catch(()=>{$("copyDc").textContent=t("Copy it by hand","Cópialo a mano");}); });
   $("newsBtn").textContent=t("What's new","Novedades");
 }
 
@@ -185,7 +186,9 @@ function aboutHtml(){
   return '<h2>'+t("Why I made this","Por qué hice esto")+'</h2><div class="story"><div>'+story.map(p=>"<p>"+p+"</p>").join("")+
     '<p class="note" style="font-size:13.5px">Sofrito</p>'+
     '<h3>'+t("Thanks to","Gracias a")+'</h3><p>'+thanks+'</p>'+
-    '<h3>'+t("Something wrong?","¿Algo está mal?")+'</h3><p>'+t("A menu moved, a setting doesn't exist anymore, or your FPS don't match? DM me on Discord: <b>Sofrito</b>.","¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Escríbeme en Discord: <b>Sofrito</b>.")+'</p></div>'+
+    '<h3>'+t("Something wrong?","¿Algo está mal?")+'</h3><p>'+t("A menu moved, a setting doesn't exist anymore, your FPS don't match, or you want to send me your numbers? DM me on Discord.","¿Un menú cambió de lugar, un setting ya no existe, tus FPS no cuadran o me quieres mandar tus números? Escríbeme por Discord.")+'</p>'+
+    '<p class="discord">Discord: <b>Sofrito</b> · '+t("username","usuario")+' <code id="dcUser">manuhola.</code> <button type="button" class="copy small" id="copyDc">'+t("Copy username","Copiar usuario")+'</button></p>'+
+    '<p class="note" style="font-size:12.5px">'+t("Add me as a friend with that username (the dot at the end is part of it).","Añádeme como amigo con ese usuario (el punto al final es parte del nombre).")+'</p></div>'+
     '<div class="shots"><figure><a href="assets/before.png" target="_blank" rel="noopener"><img src="assets/before.png" alt="Task Manager: Video Encode 13%" loading="lazy"></a><figcaption>'+t("Before: Video Encode at 13%. Discord was recording.","Antes: Video Encode en 13%. Discord estaba grabando.")+'</figcaption></figure>'+
     '<figure><a href="assets/after.png" target="_blank" rel="noopener"><img src="assets/after.png" alt="Task Manager: Video Encode 0%" loading="lazy"></a><figcaption>'+t("After: 0%. All of the card goes to the game.","Después: 0%. Toda la tarjeta va pal juego.")+'</figcaption></figure></div></div>';
 }
