@@ -104,6 +104,17 @@ function renderBoard(){
 
 function renderPc(){
   if(!PC_TABS.some(x=>x[0]===state.pctab)) state.pctab="windows";
+  // Don't recommend anything until we know the basics of this PC
+  const need=[[state.gpu,t("graphics card","tarjeta gráfica")],[state.cpu,t("processor","procesador")],[state.win,"Windows"]].filter(x=>!x[0]).map(x=>x[1]);
+  $("pcEmpty").style.display = need.length ? "" : "none";
+  $("pcCard").style.display = need.length ? "none" : "";
+  if(need.length){
+    $("pcAlerts").innerHTML="";
+    const list=(arr,and)=>arr.map(x=>"<b>"+x+"</b>").reduce((a,x,i,A)=>a+(i===0?"":i===A.length-1?" "+and+" ":", ")+x,"");
+    const en=list(need.map(x=>"your "+x),"and"), es=list(need.map(x=>"tu "+x),"y");
+    $("pcEmptyMsg").innerHTML=t("Pick "+en+" on "+(window.innerWidth<860?"the form above":"the left")+" and I'll tell you what to change on your PC. The more you fill in (motherboard, internet), the more exact it gets.","Escoge "+es+" en "+(window.innerWidth<860?"el formulario de arriba":"la izquierda")+" y te digo qué cambiar en tu PC. Mientras más llenes (motherboard, internet), más exacto.");
+    return;
+  }
   $("pcAlerts").innerHTML=alertsHtml(pcAlerts().concat(state.pctab==="internet"?internetAlerts():state.pctab==="bios"?biosAlerts():state.pctab==="advanced"&&state.advOk?[["bad",t("<b>At your own risk.</b> AMD's warranty doesn't cover damage from overclocking, PBO included. One change at a time.","<b>A tu riesgo.</b> La garantía de AMD no cubre daños por overclock, PBO incluido. Un cambio a la vez.")]]:[]));
   $("pcTabs").innerHTML=tabsHtml(PC_TABS,state.pctab);
   if(state.pctab==="advanced" && !state.advOk){
