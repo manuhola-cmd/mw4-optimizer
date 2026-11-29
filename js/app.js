@@ -188,7 +188,8 @@ function aboutHtml(){
     '<h3>'+t("Thanks to","Gracias a")+'</h3><p>'+thanks+'</p>'+
     '<h3>'+t("Something wrong?","¿Algo está mal?")+'</h3><p>'+t("A menu moved, a setting doesn't exist anymore, your FPS don't match, or you want to send me your numbers? DM me on Discord.","¿Un menú cambió de lugar, un setting ya no existe, tus FPS no cuadran o me quieres mandar tus números? Escríbeme por Discord.")+'</p>'+
     '<p class="discord">Discord: <b>Sofrito</b> · '+t("username","usuario")+' <code id="dcUser">manuhola.</code> <button type="button" class="copy small" id="copyDc">'+t("Copy username","Copiar usuario")+'</button></p>'+
-    '<p class="note" style="font-size:12.5px">'+t("Add me as a friend with that username (the dot at the end is part of it).","Añádeme como amigo con ese usuario (el punto al final es parte del nombre).")+'</p></div></div>';
+    '<p class="note" style="font-size:12.5px">'+t("Add me as a friend with that username (the dot at the end is part of it).","Añádeme como amigo con ese usuario (el punto al final es parte del nombre).")+'</p>'+
+    '<p class="note" style="font-size:12.5px">'+t("I count visits with GoatCounter (no cookies, no personal data) so I know if people are using this. The specs you enter stay in your browser.","Cuento las visitas con GoatCounter (sin cookies ni datos personales) pa saber si la gente la está usando. Las specs que pones se quedan en tu navegador.")+'</p></div></div>';
 }
 
 // ---------- Copy buttons ----------
