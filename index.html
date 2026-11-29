@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dialed In</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -57,7 +58,7 @@ td.val{overflow-wrap:break-word}
 .alert b{color:var(--text)}
 .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:6px;font:600 14px Rajdhani,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.tabs button.on{color:#111;background:var(--sunset);border-color:var(--accent)}
+.tabs button.on{color:#111;background:var(--accent);border-color:var(--accent)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}
 td{padding:8px;border-bottom:1px solid #2a241e;vertical-align:top}
@@ -103,7 +104,7 @@ header .wrap{flex-wrap:wrap}
 .viewsw{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .viewsw button{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:12px 14px;font:700 16px Rajdhani,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:left}
 .viewsw button small{display:block;font:500 12.5px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:2px}
-.viewsw button.on{border-color:var(--accent);color:var(--accent);background:#251a10;border-image:linear-gradient(90deg,#ff6b1a,#f5c400) 1}
+.viewsw button.on{border-color:var(--accent);color:var(--accent);background:#251a10}
 input[type=text].field{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:9px 10px;font:inherit}
 .boardout{font-size:13px;margin-top:6px}
 .where{font-weight:600}
@@ -111,11 +112,27 @@ input[type=text].field{width:100%;background:var(--panel2);color:var(--text);bor
 .tag.warn{background:var(--warn);color:#111}
 select option:disabled{color:#666}
 .stat .v.ok{color:var(--gold)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px}
+.by{color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:480px){.logo{width:42px;height:42px}}
+details.more{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14px}
+details.more summary{cursor:pointer;color:var(--accent);font-weight:600}
+details.more .alert{margin-top:8px}
+#about{grid-column:1/-1}
+#about .story{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+@media(max-width:860px){#about .story{grid-template-columns:1fr}}
+#about p{margin:0 0 10px;max-width:680px}
+#about figure{margin:0}
+#about .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#about img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+#about figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}
+#about h3{font-family:Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:18px 0 6px;font-size:16px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Dialed <span>In</span></h1>
+  <div class="brand"><img src="assets/logo.svg" alt="" class="logo"><div><h1>Dialed <span>In</span></h1><div class="by" data-i18n="by">by Sofrito · WOLF Pack</div></div></div>
   <div class="lang" id="lang"><button data-v="en">EN</button><button data-v="es">ES</button><button class="news-btn" id="newsBtn" type="button">What's new</button></div>
 </div></header>
 
@@ -280,6 +297,7 @@ select option:disabled{color:#666}
     </div>
     </div>
   </section>
+  <section id="about" class="card"></section>
 </main>
 
 <div id="news" role="dialog" aria-modal="true" aria-label="What's new"><div class="box" id="newsBox"></div></div>
