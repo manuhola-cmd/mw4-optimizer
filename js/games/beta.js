@@ -1,44 +1,103 @@
-// =====================================================================
-// Shared helpers for Beta game modules (no FPS estimate yet: settings by tier)
-// Tier = how much GPU headroom you have for your resolution and FPS target.
-// It reuses the GPU scores from hardware.js, scaled by each game's weight.
-// Calibrate `weight` per game once real FPS reports come in.
-// =====================================================================
-const BETA_RES = {1080:1.42, 1440:1, 2160:0.55};
-const TIERS = ["high","balanced","competitive","max"];
-function betaTier(weight){
-  const g = GPUS.find(x=>x[0]===state.gpu); if(!g) return "competitive";
-  const idx = g[2]*0.70*(BETA_RES[state.res]||1)*weight;        // same 0.70 calibration as COD
-  const r = idx / Math.max(30,state.hz||60);
-  return r>=1.25 ? "high" : r>=0.95 ? "balanced" : r>=0.7 ? "competitive" : "max";
+// Helpers for the beta games. No FPS estimate yet, just a tier based on GPU headroom.
+// Tweak each game's `weight` once people send real numbers.
+const BETA_RES = { 1080: 1.42, 1440: 1, 2160: 0.55 };
+const TIERS = ["high", "balanced", "competitive", "max"];
+function betaTier(weight) {
+  const g = GPUS.find((x) => x[0] === state.gpu);
+  if (!g) return "competitive";
+  const idx = g[2] * 0.7 * (BETA_RES[state.res] || 1) * weight; // same 0.70 calibration as COD
+  const r = idx / Math.max(30, state.hz || 60);
+  return r >= 1.25 ? "high" : r >= 0.95 ? "balanced" : r >= 0.7 ? "competitive" : "max";
 }
-function tierName(tr){ return {high:t("High","Alto"), balanced:t("Balanced","Equilibrado"), competitive:t("Competitive","Competitivo"), max:t("Max FPS","Máximos FPS")}[tr]; }
-// pick by tier: P(tr, high, balanced, competitive, max)
-function P(tr,a,b,c,d){ return {high:a,balanced:b,competitive:c,max:d}[tr]; }
-function upscaler(){ const g=state.gpu||""; return g.startsWith("NVIDIA")?"NVIDIA DLSS":g.startsWith("Intel")?"Intel XeSS":"AMD FSR"; }
-function upPreset(tr){ return P(tr,"Quality","Quality","Balanced", +state.res===2160?"Ultra Performance":"Performance"); }
-function frameCap(){ const hz=state.hz||60; return state.vrr ? Math.max(30,hz-3) : hz; }
-function vramOf(){ const g=GPUS.find(x=>x[0]===state.gpu); return g?g[1]:8; }
-function cpuCapOf(){ const c=CPUS.find(x=>x[0]===state.cpu); return c?c[1]:120; }
-// flag a row as "lowered for FPS" when the tier asks for less than the High tier
-function L(tr){ return tr==="high" ? "" : "fps"; }
-function betaReady(){ return state.gpu && state.cpu && state.res && state.hz>=30; }
-function betaMissing(){ return t("Fill in GPU, CPU, resolution and Hz on the left to see the settings for this game.","Llena GPU, CPU, resolución y Hz a la izquierda para ver los settings de este juego."); }
-function betaStats(tr,extra){
-  return { fps:"Beta", fpsOk:false,
-    fpsSub:t("No FPS estimate yet: I'm still calibrating with real tests","Todavía sin FPS estimado: lo estoy calibrando con pruebas reales"),
-    adj:tierName(tr), adjSub:extra||"", cap:frameCap(), capSub:t("Frame rate limit","Límite de FPS") };
-}
-function betaAlert(game){
-  return ["warn",t("<b>Beta.</b> I put these together from current guides ("+game+") and matched them to your PC, but I haven't tested them on real PCs yet, so no FPS estimate. Try them and DM me your FPS.",
-                   "<b>Beta.</b> Esto lo armé con guías actuales ("+game+") y lo ajusté a tu PC, pero todavía no lo he probado en PCs reales, así que no hay FPS estimado. Pruébalo y mándame tus FPS por DM.")];
-}
-function tierAlert(tr){
-  const msg = {
-    high:t("Your card has room to spare. It looks good and still holds your Hz.","A tu tarjeta le sobra. Se ve bien y aguanta tus Hz."),
-    balanced:t("The heavy stuff goes down, the cheap stuff stays up.","Lo pesado baja, lo que no cuesta se queda alto."),
-    competitive:t("FPS first. Almost everything low, except what helps you spot people.","Primero los FPS. Casi todo bajo, menos lo que te ayuda a ver gente."),
-    max:t("Your target is a lot for your card at this resolution, so everything that costs FPS goes low. Still can't hold it? Lower the Hz target.","Tu meta es mucho pa tu tarjeta a esta resolución, así que todo lo que cuesta FPS va abajo. ¿Aun así no llegas? Baja la meta de Hz.")
+function tierName(tr) {
+  return {
+    high: t("High", "Alto"),
+    balanced: t("Balanced", "Equilibrado"),
+    competitive: t("Competitive", "Competitivo"),
+    max: t("Max FPS", "Máximos FPS"),
   }[tr];
-  return ["info","<b>"+t("Level: ","Nivel: ")+tierName(tr)+".</b> "+msg];
+}
+// pick by tier: P(tr, high, balanced, competitive, max)
+function P(tr, a, b, c, d) {
+  return { high: a, balanced: b, competitive: c, max: d }[tr];
+}
+function upscaler() {
+  const g = state.gpu || "";
+  return g.startsWith("NVIDIA") ? "NVIDIA DLSS" : g.startsWith("Intel") ? "Intel XeSS" : "AMD FSR";
+}
+function upPreset(tr) {
+  return P(tr, "Quality", "Quality", "Balanced", +state.res === 2160 ? "Ultra Performance" : "Performance");
+}
+function frameCap() {
+  const hz = state.hz || 60;
+  return state.vrr ? Math.max(30, hz - 3) : hz;
+}
+function vramOf() {
+  const g = GPUS.find((x) => x[0] === state.gpu);
+  return g ? g[1] : 8;
+}
+function cpuCapOf() {
+  const c = CPUS.find((x) => x[0] === state.cpu);
+  return c ? c[1] : 120;
+}
+// flag a row as "lowered for FPS" when the tier asks for less than the High tier
+function L(tr) {
+  return tr === "high" ? "" : "fps";
+}
+function betaReady() {
+  return state.gpu && state.cpu && state.res && state.hz >= 30;
+}
+function betaMissing() {
+  return t(
+    "Fill in GPU, CPU, resolution and Hz on the left to see the settings for this game.",
+    "Llena GPU, CPU, resolución y Hz a la izquierda para ver los settings de este juego."
+  );
+}
+function betaStats(tr, extra) {
+  return {
+    fps: "Beta",
+    fpsOk: false,
+    fpsSub: t(
+      "No FPS estimate yet: I'm still calibrating with real tests",
+      "Todavía sin FPS estimado: lo estoy calibrando con pruebas reales"
+    ),
+    adj: tierName(tr),
+    adjSub: extra || "",
+    cap: frameCap(),
+    capSub: t("Frame rate limit", "Límite de FPS"),
+  };
+}
+function betaAlert(game) {
+  return [
+    "warn",
+    t(
+      "<b>Beta.</b> I put these together from current guides (" +
+        game +
+        ") and matched them to your PC, but I haven't tested them on real PCs yet, so no FPS estimate. Try them and DM me your FPS.",
+      "<b>Beta.</b> Esto lo armé con guías actuales (" +
+        game +
+        ") y lo ajusté a tu PC, pero todavía no lo he probado en PCs reales, así que no hay FPS estimado. Pruébalo y mándame tus FPS por DM."
+    ),
+  ];
+}
+function tierAlert(tr) {
+  const msg = {
+    high: t(
+      "Your card has room to spare. It looks good and still holds your Hz.",
+      "A tu tarjeta le sobra. Se ve bien y aguanta tus Hz."
+    ),
+    balanced: t(
+      "The heavy stuff goes down, the cheap stuff stays up.",
+      "Lo pesado baja, lo que no cuesta se queda alto."
+    ),
+    competitive: t(
+      "FPS first. Almost everything low, except what helps you spot people.",
+      "Primero los FPS. Casi todo bajo, menos lo que te ayuda a ver gente."
+    ),
+    max: t(
+      "Your target is a lot for your card at this resolution, so everything that costs FPS goes low. Still can't hold it? Lower the Hz target.",
+      "Tu meta es mucho pa tu tarjeta a esta resolución, así que todo lo que cuesta FPS va abajo. ¿Aun así no llegas? Baja la meta de Hz."
+    ),
+  }[tr];
+  return ["info", "<b>" + t("Level: ", "Nivel: ") + tierName(tr) + ".</b> " + msg];
 }

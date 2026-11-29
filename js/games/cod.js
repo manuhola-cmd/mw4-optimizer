@@ -1,253 +1,541 @@
-// =====================================================================
-// Call of Duty: Modern Warfare 4 / Warzone module
-// Each game module registers itself in GAMES with the same shape:
-//   name, needs (extra inputs), ready(), compute() -> {stats, alerts, tabs, rows, foot(tab)}
-// =====================================================================
-const RES_F = {1080:1.42,1440:1,2160:0.55};
-const ALL_MAX = 0.80/1.04/1.02;   // everything maxed incl. reflections
-const WINDOW = 5;       // land between meta and meta+5
+// Call of Duty MW4 / Warzone. Calibrated on my PC (5060 Ti, 1080p).
+const RES_F = { 1080: 1.42, 1440: 1, 2160: 0.55 };
+const ALL_MAX = 0.8 / 1.04 / 1.02; // everything maxed incl. reflections
+const WINDOW = 5; // land between meta and meta+5
 // Real-world calibration: an RTX 5060 Ti 16GB + 7800X3D at 1080p (Multiplayer, GPU at 98%)
 // measured ~135 fps where the raw model said ~194. Scale every GPU estimate down to match.
-const CAL = 0.70;
+const CAL = 0.7;
 // NVIDIA DLSS Transformer model costs fps vs CNN on mid-range cards
 const TRANSFORMER_COST = 1.08;
 
 // Each knob: levels best→fastest, fps gain of each step down, visual cost of each step down
 const KNOBS = {
- up:       {lv:["aa","q","b","p","u"],             g:[1.22,1.107,1.126,1.15], c:[3,5,8,12]},
- dlssm:    {lv:["Transformer","CNN"],              g:[TRANSFORMER_COST],  c:[2]},
- vrs:      {lv:["Off","On"],                       g:[1.03],              c:[1]},
- tex_aniso:{lv:["High","Normal","Low"],            g:[1.005,1.005],       c:[2,3]},
- detail:   {lv:["High","Normal","Low"],            g:[1.04,1.02],         c:[2,4]},
- particle: {lv:["Normal","Low","Very Low"],        g:[1.015,1.01],        c:[1,1]},
- shader:   {lv:["High","Medium","Low"],            g:[1.03,1.02],         c:[3,4]},
- surface:  {lv:["High","Medium","Low"],            g:[1.01,1.01],         c:[2,3]},
- stream:   {lv:["Default","Low"],                  g:[1.015],             c:[2]},
- shadow:   {lv:["High","Normal","Low","Very Low"], g:[1.05,1.04,1.02],    c:[2,3,4]},
- sfilter:  {lv:["High","Normal","Low"],            g:[1.02,1.01],         c:[1,2]},
- sss:      {lv:["On","Off"],                       g:[1.02],              c:[1]},
- occl:     {lv:["Low","Off"],                      g:[1.04],              c:[2]},
- terrain:  {lv:["High","Medium","Low","Very Low"], g:[1.04,1.02,1.01],    c:[2,3,4]},
- volum:    {lv:["Medium","Low"],                   g:[1.03],              c:[1]},
- physics:  {lv:["Low","Off"],                      g:[1.01],              c:[1]},
- weather:  {lv:["Low","Off"],                      g:[1.015],             c:[1]},
- water:    {lv:["All","Water Caustics","Off"],     g:[1.01,1.01],         c:[1,1]},
- ssr:      {lv:["High","Low","Off"],               g:[1.04,1.02],         c:[3,2]},
- srefl:    {lv:["High","Normal","Low"],            g:[1.01,1.01],         c:[1,1]}
+  up: { lv: ["aa", "q", "b", "p", "u"], g: [1.22, 1.107, 1.126, 1.15], c: [3, 5, 8, 12] },
+  dlssm: { lv: ["Transformer", "CNN"], g: [TRANSFORMER_COST], c: [2] },
+  vrs: { lv: ["Off", "On"], g: [1.03], c: [1] },
+  tex_aniso: { lv: ["High", "Normal", "Low"], g: [1.005, 1.005], c: [2, 3] },
+  detail: { lv: ["High", "Normal", "Low"], g: [1.04, 1.02], c: [2, 4] },
+  particle: { lv: ["Normal", "Low", "Very Low"], g: [1.015, 1.01], c: [1, 1] },
+  shader: { lv: ["High", "Medium", "Low"], g: [1.03, 1.02], c: [3, 4] },
+  surface: { lv: ["High", "Medium", "Low"], g: [1.01, 1.01], c: [2, 3] },
+  stream: { lv: ["Default", "Low"], g: [1.015], c: [2] },
+  shadow: { lv: ["High", "Normal", "Low", "Very Low"], g: [1.05, 1.04, 1.02], c: [2, 3, 4] },
+  sfilter: { lv: ["High", "Normal", "Low"], g: [1.02, 1.01], c: [1, 2] },
+  sss: { lv: ["On", "Off"], g: [1.02], c: [1] },
+  occl: { lv: ["Low", "Off"], g: [1.04], c: [2] },
+  terrain: { lv: ["High", "Medium", "Low", "Very Low"], g: [1.04, 1.02, 1.01], c: [2, 3, 4] },
+  volum: { lv: ["Medium", "Low"], g: [1.03], c: [1] },
+  physics: { lv: ["Low", "Off"], g: [1.01], c: [1] },
+  weather: { lv: ["Low", "Off"], g: [1.015], c: [1] },
+  water: { lv: ["All", "Water Caustics", "Off"], g: [1.01, 1.01], c: [1, 1] },
+  ssr: { lv: ["High", "Low", "Off"], g: [1.04, 1.02], c: [3, 2] },
+  srefl: { lv: ["High", "Normal", "Low"], g: [1.01, 1.01], c: [1, 1] },
 };
 const KEYS = Object.keys(KNOBS);
 // Always start with everything at max (best look) and only lower what's needed
-function startLevels(){ const s={}; KEYS.forEach(k=>s[k]=0);
-  if(!(state.gpu||"").startsWith("NVIDIA")) s.dlssm=1;   // DLSS model only exists on NVIDIA
-  return s; }
+function startLevels() {
+  const s = {};
+  KEYS.forEach((k) => (s[k] = 0));
+  if (!(state.gpu || "").startsWith("NVIDIA")) s.dlssm = 1; // DLSS model only exists on NVIDIA
+  return s;
+}
 // DLSS/FSR Quality looks closer to native the higher the resolution
-function upCost(){ KNOBS.up.c[0] = {1080:4,1440:2,2160:1}[state.res]; }
+function upCost() {
+  KNOBS.up.c[0] = { 1080: 4, 1440: 2, 2160: 1 }[state.res];
+}
 
-function gpuFps(base,L){
-  let f=base*ALL_MAX;
-  KEYS.forEach(k=>{ for(let i=0;i<L[k];i++) f*=KNOBS[k].g[i]; });
+function gpuFps(base, L) {
+  let f = base * ALL_MAX;
+  KEYS.forEach((k) => {
+    for (let i = 0; i < L[k]; i++) f *= KNOBS[k].g[i];
+  });
   return f;
 }
 // Wider FOV = more on screen = a few fewer fps (baseline 105)
-function fovClamp(){ return Math.min(120,Math.max(60,state.fov||105)); }
-function fovGpu(){ return 1-(fovClamp()-105)*0.003; }   // 120 ≈ -4.5%
-function fovCpu(){ return 1-(fovClamp()-105)*0.0015; }  // 120 ≈ -2%
-function estimate(){
-  const g = GPUS.find(x=>x[0]===state.gpu)||GPUS[0], c = CPUS.find(x=>x[0]===state.cpu)||CPUS[0];
-  const vram=g[1], base=g[2]*CAL*RES_F[state.res]*(state.mode==="wz"?0.9:1)*fovGpu();
-  const cpuCap = c[1]*(state.mode==="mp"?1.3:1)*ramFactor()*fovCpu();
-  const target = Math.max(30,state.hz||60);
+function fovClamp() {
+  return Math.min(120, Math.max(60, state.fov || 105));
+}
+function fovGpu() {
+  return 1 - (fovClamp() - 105) * 0.003;
+} // 120 ≈ -4.5%
+function fovCpu() {
+  return 1 - (fovClamp() - 105) * 0.0015;
+} // 120 ≈ -2%
+function estimate() {
+  const g = GPUS.find((x) => x[0] === state.gpu) || GPUS[0],
+    c = CPUS.find((x) => x[0] === state.cpu) || CPUS[0];
+  const vram = g[1],
+    base = g[2] * CAL * RES_F[state.res] * (state.mode === "wz" ? 0.9 : 1) * fovGpu();
+  const cpuCap = c[1] * (state.mode === "mp" ? 1.3 : 1) * ramFactor() * fovCpu();
+  const target = Math.max(30, state.hz || 60);
   const cpuLimited = cpuCap < target;
-  const lo = cpuLimited ? Math.floor(cpuCap) : target;    // aim: meta … meta+5
-  upCost(); const start = startLevels(), L = Object.assign({},start);
-  const eff = L2 => Math.min(gpuFps(base,L2), cpuCap);
+  const lo = cpuLimited ? Math.floor(cpuCap) : target; // aim: meta … meta+5
+  upCost();
+  const start = startLevels(),
+    L = Object.assign({}, start);
+  const eff = (L2) => Math.min(gpuFps(base, L2), cpuCap);
 
   // 1) lower settings until we reach the meta (cheapest visual loss first)
-  let guard=0;
-  while(eff(L) < lo && guard++<100){
-    let bestReach=null, bestRatio=null;
-    KEYS.forEach(k=>{
-      const K=KNOBS[k], i=L[k]; if(i>=K.lv.length-1) return;
-      if(k==="up" && i>=3 && +state.res!==2160) return;   // Ultra Performance only looks OK at 4K
-      const T=Object.assign({},L); T[k]=i+1; const f=eff(T), cost=K.c[i];
-      if(f>=lo){ if(!bestReach || cost<bestReach.cost || (cost===bestReach.cost && f<bestReach.f)) bestReach={k,cost,f}; }
-      const ratio=Math.log(K.g[i])/cost;
-      if(!bestRatio || ratio>bestRatio.ratio) bestRatio={k,ratio};
+  let guard = 0;
+  while (eff(L) < lo && guard++ < 100) {
+    let bestReach = null,
+      bestRatio = null;
+    KEYS.forEach((k) => {
+      const K = KNOBS[k],
+        i = L[k];
+      if (i >= K.lv.length - 1) return;
+      if (k === "up" && i >= 3 && +state.res !== 2160) return; // Ultra Performance only looks OK at 4K
+      const T = Object.assign({}, L);
+      T[k] = i + 1;
+      const f = eff(T),
+        cost = K.c[i];
+      if (f >= lo) {
+        if (!bestReach || cost < bestReach.cost || (cost === bestReach.cost && f < bestReach.f))
+          bestReach = { k, cost, f };
+      }
+      const ratio = Math.log(K.g[i]) / cost;
+      if (!bestRatio || ratio > bestRatio.ratio) bestRatio = { k, ratio };
     });
-    if(bestReach) L[bestReach.k]++; else if(bestRatio) L[bestRatio.k]++; else break;
+    if (bestReach) L[bestReach.k]++;
+    else if (bestRatio) L[bestRatio.k]++;
+    else break;
   }
   // 2) tighten: give back quality while staying ≥ meta (most valuable visuals first)
-  let changed=true; guard=0;
-  while(changed && guard++<100){
-    changed=false;
-    const opts=KEYS.filter(k=>L[k]>start[k]).map(k=>({k,cost:KNOBS[k].c[L[k]-1]})).sort((a,b)=>b.cost-a.cost);
-    for(const o of opts){
-      const T=Object.assign({},L); T[o.k]--;
-      if(eff(T)>=lo){ L[o.k]--; changed=true; break; }
+  let changed = true;
+  guard = 0;
+  while (changed && guard++ < 100) {
+    changed = false;
+    const opts = KEYS.filter((k) => L[k] > start[k])
+      .map((k) => ({ k, cost: KNOBS[k].c[L[k] - 1] }))
+      .sort((a, b) => b.cost - a.cost);
+    for (const o of opts) {
+      const T = Object.assign({}, L);
+      T[o.k]--;
+      if (eff(T) >= lo) {
+        L[o.k]--;
+        changed = true;
+        break;
+      }
     }
   }
-  const fps=Math.round(eff(L));
-  const lowered = KEYS.filter(k=>L[k]>start[k]);
-  return {g,c,vram,cpuCap,target,lo,L,start,fps,lowered,cpuLimited,reached:eff(L)>=lo,gpuBound:gpuFps(base,L)<cpuCap};
+  const fps = Math.round(eff(L));
+  const lowered = KEYS.filter((k) => L[k] > start[k]);
+  return {
+    g,
+    c,
+    vram,
+    cpuCap,
+    target,
+    lo,
+    L,
+    start,
+    fps,
+    lowered,
+    cpuLimited,
+    reached: eff(L) >= lo,
+    gpuBound: gpuFps(base, L) < cpuCap,
+  };
 }
 
-function build(e){
-  const L=e.L, lv=k=>KNOBS[k].lv[L[k]];
-  const nv=state.gpu.startsWith("NVIDIA"), intel=state.gpu.startsWith("Intel");
-  const upName = nv?"NVIDIA DLSS":intel?"Intel XeSS":"AMD FSR";
-  const upMode = {aa: nv?"DLAA (native quality)":"Native AA", q:"Quality", b:"Balanced", p:"Performance", u:"Ultra Performance"}[lv("up")];
-  const hz=state.hz||60, cap = state.vrr ? Math.max(30,hz-3) : hz;
+function build(e) {
+  const L = e.L,
+    lv = (k) => KNOBS[k].lv[L[k]];
+  const nv = state.gpu.startsWith("NVIDIA"),
+    intel = state.gpu.startsWith("Intel");
+  const upName = nv ? "NVIDIA DLSS" : intel ? "Intel XeSS" : "AMD FSR";
+  const upMode = {
+    aa: nv ? "DLAA (native quality)" : "Native AA",
+    q: "Quality",
+    b: "Balanced",
+    p: "Performance",
+    u: "Ultra Performance",
+  }[lv("up")];
+  const hz = state.hz || 60,
+    cap = state.vrr ? Math.max(30, hz - 3) : hz;
   // 85 filled a 16 GB card to the top in real play; 70 leaves room for Windows, Discord and the browser
-  const vramT = e.vram>=8?70:60;
-  const tex = e.vram>=12?"High":e.vram>=8?"Normal":"Low";
-  const low = k => e.lowered.includes(k) ? "fps" : "";
+  const vramT = e.vram >= 8 ? 70 : 60;
+  const tex = e.vram >= 12 ? "High" : e.vram >= 8 ? "Normal" : "Low";
+  const low = (k) => (e.lowered.includes(k) ? "fps" : "");
   // [name, value, default, note, flag]  flag "fps" = lowered to hit your meta
-  const display=[
-   state.dual ? ["Display Mode","Fullscreen Borderless","—",t("Best with two monitors: Alt+Tab and moving the mouse to the other screen is instant, no flicker","Lo mejor con dos monitores: Alt+Tab y mover el mouse a la otra pantalla es instantáneo, sin parpadeo")]
-              : ["Display Mode","Fullscreen Exclusive","Fullscreen Borderless",t("A little less input lag with one monitor","Un chin menos de input lag con un solo monitor")],
-   ["Display Monitor",state.dual?"The monitor you play on":"Your main monitor","—"],
-   ["Display Adapter",state.gpu,"—"],
-   ["Screen Refresh Rate",hz+" Hz","Auto",state.dual?t("In Borderless this follows Windows; set "+hz+" Hz in Windows (see Your PC → Windows)","En Borderless esto lo decide Windows; pon "+hz+" Hz en Windows (ver Tu PC → Windows)"):""],
-   ["Display Resolution",t("Native (","Nativa (")+({1080:"1920×1080",1440:"2560×1440",2160:"3840×2160"})[state.res]+")","Auto"],
-   ["Aspect Ratio","Automatic","Automatic"],
-   ["Background Shader Preloading","On","On"],
-   ["Restart Shader Preloading","Only after updating your GPU driver","—"],
-   ["Display Gamma","2.2 (sRGB)","2.2 (sRGB)"],
-   ["SDR Calibration","Dark areas visible without washing out bright ones","—"],
-   [nv?"NVIDIA Reflex Low Latency":"Low Latency (Reflex / Anti-Lag)", nv?"On + Boost":"On", nv?"On":"—"],
-   ["V-Sync (Gameplay)","Off","Off"],
-   ["V-Sync (Menus)","100%","100%"],
-   ["Custom Frame Rate Limit",t("Custom → Gameplay ","Personalizado → Partida ")+cap,"Custom", state.vrr?t("3 below "+hz+" so G-Sync/FreeSync never turns off","3 por debajo de "+hz+" para que el G-Sync/FreeSync nunca se apague"):t("No G-Sync/FreeSync: same as your Hz","Sin G-Sync/FreeSync: igual a tus Hz")],
-   ["Eco Mode Preset","Efficiency","Efficiency"],
-   ["Reduce Menu Render Resolution","Optimal","Optimal"],
-   ["Pause Game Rendering","Off","Off"],
-   ["Reduce Quality When Inactive","30 Seconds","30 Seconds"],
-   ["Focused Mode","0","0"],
-   ["High Dynamic Range (HDR)","Off","Automatic","If you don't see this option, your monitor or Windows doesn't have HDR on. Nothing to do."]
+  const display = [
+    state.dual
+      ? [
+          "Display Mode",
+          "Fullscreen Borderless",
+          "—",
+          t(
+            "Best with two monitors: Alt+Tab and moving the mouse to the other screen is instant, no flicker",
+            "Lo mejor con dos monitores: Alt+Tab y mover el mouse a la otra pantalla es instantáneo, sin parpadeo"
+          ),
+        ]
+      : [
+          "Display Mode",
+          "Fullscreen Exclusive",
+          "Fullscreen Borderless",
+          t("A little less input lag with one monitor", "Un chin menos de input lag con un solo monitor"),
+        ],
+    ["Display Monitor", state.dual ? "The monitor you play on" : "Your main monitor", "—"],
+    ["Display Adapter", state.gpu, "—"],
+    [
+      "Screen Refresh Rate",
+      hz + " Hz",
+      "Auto",
+      state.dual
+        ? t(
+            "In Borderless this follows Windows; set " + hz + " Hz in Windows (see Your PC → Windows)",
+            "En Borderless esto lo decide Windows; pon " + hz + " Hz en Windows (ver Tu PC → Windows)"
+          )
+        : "",
+    ],
+    [
+      "Display Resolution",
+      t("Native (", "Nativa (") +
+        { 1080: "1920×1080", 1440: "2560×1440", 2160: "3840×2160" }[state.res] +
+        ")",
+      "Auto",
+    ],
+    ["Aspect Ratio", "Automatic", "Automatic"],
+    ["Background Shader Preloading", "On", "On"],
+    ["Restart Shader Preloading", "Only after updating your GPU driver", "—"],
+    ["Display Gamma", "2.2 (sRGB)", "2.2 (sRGB)"],
+    ["SDR Calibration", "Dark areas visible without washing out bright ones", "—"],
+    [
+      nv ? "NVIDIA Reflex Low Latency" : "Low Latency (Reflex / Anti-Lag)",
+      nv ? "On + Boost" : "On",
+      nv ? "On" : "—",
+    ],
+    ["V-Sync (Gameplay)", "Off", "Off"],
+    ["V-Sync (Menus)", "100%", "100%"],
+    [
+      "Custom Frame Rate Limit",
+      t("Custom → Gameplay ", "Personalizado → Partida ") + cap,
+      "Custom",
+      state.vrr
+        ? t(
+            "3 below " + hz + " so G-Sync/FreeSync never turns off",
+            "3 por debajo de " + hz + " para que el G-Sync/FreeSync nunca se apague"
+          )
+        : t("No G-Sync/FreeSync: same as your Hz", "Sin G-Sync/FreeSync: igual a tus Hz"),
+    ],
+    ["Eco Mode Preset", "Efficiency", "Efficiency"],
+    ["Reduce Menu Render Resolution", "Optimal", "Optimal"],
+    ["Pause Game Rendering", "Off", "Off"],
+    ["Reduce Quality When Inactive", "30 Seconds", "30 Seconds"],
+    ["Focused Mode", "0", "0"],
+    [
+      "High Dynamic Range (HDR)",
+      "Off",
+      "Automatic",
+      "If you don't see this option, your monitor or Windows doesn't have HDR on. Nothing to do.",
+    ],
   ];
-  const quality=[
-   ["Graphic Preset","Custom","Recommended","Change this FIRST. Do it later and it resets everything else."],
-   ["Frame Generation","Off","Off","Fake frames and more input lag. Not for multiplayer."],
-   ["Ray Tracing","Off","Off"],
-   ["Advanced Quality Settings","See «Advanced Quality» tab","—"],
-   ["Resolution Scaling Technique",upName+" → "+upMode,"Filmic SMAA T2X","",low("up")],
-   ...(nv?[["NVIDIA DLSS Model",lv("dlssm"),"—",lv("dlssm")==="CNN"?t("Transformer looks a bit sharper but costs FPS; CNN is lighter","Transformer se ve un poco más nítido pero cuesta FPS; CNN es más liviano"):t("You have FPS to spare, so use the sharper model","Te sobran FPS, así que usa el modelo más nítido"),low("dlssm")]]:[]),
-   ["Sharpness",{aa:"50",q:"60",b:"70",p:"80",u:"80"}[lv("up")],"50"],
-   ["Variable Rate Shading",lv("vrs"),"On","",low("vrs")],
-   ["World Motion Blur","Off","Off"],
-   ["Weapon Motion Blur","Off","Off"],
-   ["World Depth of Field","Off","Cutscenes Only"],
-   ["Weapon Depth of Field","Off","On"],
-   ["Film Grain","0","0.20"]
+  const quality = [
+    [
+      "Graphic Preset",
+      "Custom",
+      "Recommended",
+      "Change this FIRST. Do it later and it resets everything else.",
+    ],
+    ["Frame Generation", "Off", "Off", "Fake frames and more input lag. Not for multiplayer."],
+    ["Ray Tracing", "Off", "Off"],
+    ["Advanced Quality Settings", "See «Advanced Quality» tab", "—"],
+    ["Resolution Scaling Technique", upName + " → " + upMode, "Filmic SMAA T2X", "", low("up")],
+    ...(nv
+      ? [
+          [
+            "NVIDIA DLSS Model",
+            lv("dlssm"),
+            "—",
+            lv("dlssm") === "CNN"
+              ? t(
+                  "Transformer looks a bit sharper but costs FPS; CNN is lighter",
+                  "Transformer se ve un poco más nítido pero cuesta FPS; CNN es más liviano"
+                )
+              : t(
+                  "You have FPS to spare, so use the sharper model",
+                  "Te sobran FPS, así que usa el modelo más nítido"
+                ),
+            low("dlssm"),
+          ],
+        ]
+      : []),
+    ["Sharpness", { aa: "50", q: "60", b: "70", p: "80", u: "80" }[lv("up")], "50"],
+    ["Variable Rate Shading", lv("vrs"), "On", "", low("vrs")],
+    ["World Motion Blur", "Off", "Off"],
+    ["Weapon Motion Blur", "Off", "Off"],
+    ["World Depth of Field", "Off", "Cutscenes Only"],
+    ["Weapon Depth of Field", "Off", "On"],
+    ["Film Grain", "0", "0.20"],
   ];
-  const A=(n,k)=>[n,lv(k),"—","",low(k)];
-  const adv=[
-   ["#General"],
-   ["VRAM Scale Target",String(vramT),"—",t("If it's higher, the card's memory fills up and you get stutters","Si está más alto, la memoria de la tarjeta se llena y te da tirones")],
-   ["#Details & Textures"],
-   ["Texture Resolution",tex,"—",t("Based on your card's "+e.vram+" GB; barely affects fps","Según los "+e.vram+" GB de tu tarjeta; casi no afecta los fps")],
-   A("Texture Filter Anisotropic","tex_aniso"),
-   A("Detail Quality","detail"),
-   A("Particle Resolution","particle"),
-   ["Bullet Impacts","On","—"],
-   ["Persistent Effects","On","—"],
-   A("Shader Quality","shader"),
-   A("Surface Quality","surface"),
-   ["On-Demand Texture Streaming","Minimal","—"],
-   A("Local Texture Streaming Quality","stream"),
-   ["In-Game Video Quality","Standard","—"],
-   ["#Shadows"],
-   A("Shadow Quality","shadow"),
-   A("Shadow Filtering Quality","sfilter"),
-   A("Screen Space Shadows","sss"),
-   ["#Lighting & Reflections"],
-   A("Occlusion and Screen Space Lighting","occl"),
-   A("Static Reflection Quality","srefl"),
-   A("Screen Space Reflections","ssr"),
-   A("Terrain Quality","terrain"),
-   A("Volumetric Quality","volum"),
-   A("Deferred Physics Quality","physics"),
-   A("Weather Grid Volumes Quality","weather"),
-   A("Water Quality","water")
+  const A = (n, k) => [n, lv(k), "—", "", low(k)];
+  const adv = [
+    ["#General"],
+    [
+      "VRAM Scale Target",
+      String(vramT),
+      "—",
+      t(
+        "If it's higher, the card's memory fills up and you get stutters",
+        "Si está más alto, la memoria de la tarjeta se llena y te da tirones"
+      ),
+    ],
+    ["#Details & Textures"],
+    [
+      "Texture Resolution",
+      tex,
+      "—",
+      t(
+        "Based on your card's " + e.vram + " GB; barely affects fps",
+        "Según los " + e.vram + " GB de tu tarjeta; casi no afecta los fps"
+      ),
+    ],
+    A("Texture Filter Anisotropic", "tex_aniso"),
+    A("Detail Quality", "detail"),
+    A("Particle Resolution", "particle"),
+    ["Bullet Impacts", "On", "—"],
+    ["Persistent Effects", "On", "—"],
+    A("Shader Quality", "shader"),
+    A("Surface Quality", "surface"),
+    ["On-Demand Texture Streaming", "Minimal", "—"],
+    A("Local Texture Streaming Quality", "stream"),
+    ["In-Game Video Quality", "Standard", "—"],
+    ["#Shadows"],
+    A("Shadow Quality", "shadow"),
+    A("Shadow Filtering Quality", "sfilter"),
+    A("Screen Space Shadows", "sss"),
+    ["#Lighting & Reflections"],
+    A("Occlusion and Screen Space Lighting", "occl"),
+    A("Static Reflection Quality", "srefl"),
+    A("Screen Space Reflections", "ssr"),
+    A("Terrain Quality", "terrain"),
+    A("Volumetric Quality", "volum"),
+    A("Deferred Physics Quality", "physics"),
+    A("Weather Grid Volumes Quality", "weather"),
+    A("Water Quality", "water"),
   ];
-  const view=[
-   ["Field of View (FOV)",String(fovClamp()),"95", fovClamp()>110?"Wider view; the app already accounts for the fps it costs":fovClamp()<100?"Bigger enemies, but less peripheral view":""],
-   ["Enhanced FOV","Off","Off"],
-   ["ADS Field of View","Affected","Affected"],
-   ["3rd Person Field of View","90","90"],
-   ["Vehicle Field of View","Wide","Default"],
-   ["1st Person Camera Movement","Minimal (25%)","Default (100%)"],
-   ["3rd Person Camera Movement","Minimal (25%)","Default (100%)"],
-   ["3rd Person ADS Transition","3rd Person ADS","3rd Person ADS"],
-   ["Inverted Flashbang","On","Off"]
+  const view = [
+    [
+      "Field of View (FOV)",
+      String(fovClamp()),
+      "95",
+      fovClamp() > 110
+        ? "Wider view; the app already accounts for the fps it costs"
+        : fovClamp() < 100
+          ? "Bigger enemies, but less peripheral view"
+          : "",
+    ],
+    ["Enhanced FOV", "Off", "Off"],
+    ["ADS Field of View", "Affected", "Affected"],
+    ["3rd Person Field of View", "90", "90"],
+    ["Vehicle Field of View", "Wide", "Default"],
+    ["1st Person Camera Movement", "Minimal (25%)", "Default (100%)"],
+    ["3rd Person Camera Movement", "Minimal (25%)", "Default (100%)"],
+    ["3rd Person ADS Transition", "3rd Person ADS", "3rd Person ADS"],
+    ["Inverted Flashbang", "On", "Off"],
   ];
   // COD-only NVIDIA App profile (global driver settings live in the "Your PC" section)
-  const nvapp = nv ? [
-   ["#NVIDIA App → Graphics → Program Settings → Call of Duty"],
-   lv("dlssm")==="Transformer"
-     ? ["DLSS Override – Model Presets","Latest","Default","Newest DLSS model: sharper, costs a few FPS (you have room)"]
-     : ["DLSS Override – Model Presets","Default","—","Don't force the newest model: it costs FPS. The in-game DLSS Model setting handles it"],
-   ["DLSS Override – Frame Generation","Off","Off","Adds input lag"]
-  ] : [];
-  const iface=[
-   ["#Interface → Readability → Color Customization"],
-   ["Color Preset","Tritanopia","—","Makes enemies and teammates pop out from the map"],
-   ["Blue colors (friendly)","Max","—"],
-   ["Red colors (enemy)","Max","—"],
-   ["All other colors","Max","—","Everything except Contested and Squad Member"],
-   ["Contested Color","Leave default","—"],
-   ["Squad Member Color","Leave default","—"],
-   ["Color Filter","Filter 2","—"],
-   ["Color Filter Target","Both","—"],
-   ["World Color Intensity","85","—"]
+  const nvapp = nv
+    ? [
+        ["#NVIDIA App → Graphics → Program Settings → Call of Duty"],
+        lv("dlssm") === "Transformer"
+          ? [
+              "DLSS Override – Model Presets",
+              "Latest",
+              "Default",
+              "Newest DLSS model: sharper, costs a few FPS (you have room)",
+            ]
+          : [
+              "DLSS Override – Model Presets",
+              "Default",
+              "—",
+              "Don't force the newest model: it costs FPS. The in-game DLSS Model setting handles it",
+            ],
+        ["DLSS Override – Frame Generation", "Off", "Off", "Adds input lag"],
+      ]
+    : [];
+  const iface = [
+    ["#Interface → Readability → Color Customization"],
+    ["Color Preset", "Tritanopia", "—", "Makes enemies and teammates pop out from the map"],
+    ["Blue colors (friendly)", "Max", "—"],
+    ["Red colors (enemy)", "Max", "—"],
+    ["All other colors", "Max", "—", "Everything except Contested and Squad Member"],
+    ["Contested Color", "Leave default", "—"],
+    ["Squad Member Color", "Leave default", "—"],
+    ["Color Filter", "Filter 2", "—"],
+    ["Color Filter Target", "Both", "—"],
+    ["World Color Intensity", "85", "—"],
   ];
-  return {display,quality,advanced:adv,view,nvapp,iface,cap,upName,upMode};
-
+  return { display, quality, advanced: adv, view, nvapp, iface, cap, upName, upMode };
 }
 
-
-// ---------- Module registration ----------
+// Module registration
 GAMES.cod = {
   name: "Call of Duty: MW4 / Warzone",
   exe: "Call of Duty",
   // extra inputs this game uses (shown in "How you play")
-  needs: ["fov","mode"],
-  ready(){ return state.gpu && state.cpu && state.ramGb && state.ramType && state.ramSpeed>=1600 && state.res && state.hz>=30 && state.fov>=60 && state.fov<=120; },
-  missing(){ return t("Fill in GPU, CPU, RAM, resolution, Hz and FOV on the left to see the settings for this game.","Llena GPU, CPU, RAM, resolución, Hz y FOV a la izquierda para ver los settings de este juego."); },
-  tabs(){
-    const T=[["display","Display","Pantalla"],["quality","Quality","Calidad"],["advanced","Advanced Quality","Calidad avanzada"],["view","View","Vista"],["iface","Interface","Interfaz"]];
-    if(state.gpu.startsWith("NVIDIA")) T.push(["nvapp","NVIDIA App","NVIDIA App"]);
+  needs: ["fov", "mode"],
+  ready() {
+    return (
+      state.gpu &&
+      state.cpu &&
+      state.ramGb &&
+      state.ramType &&
+      state.ramSpeed >= 1600 &&
+      state.res &&
+      state.hz >= 30 &&
+      state.fov >= 60 &&
+      state.fov <= 120
+    );
+  },
+  missing() {
+    return t(
+      "Fill in GPU, CPU, RAM, resolution, Hz and FOV on the left to see the settings for this game.",
+      "Llena GPU, CPU, RAM, resolución, Hz y FOV a la izquierda para ver los settings de este juego."
+    );
+  },
+  tabs() {
+    const T = [
+      ["display", "Display", "Pantalla"],
+      ["quality", "Quality", "Calidad"],
+      ["advanced", "Advanced Quality", "Calidad avanzada"],
+      ["view", "View", "Vista"],
+      ["iface", "Interface", "Interfaz"],
+    ];
+    if (state.gpu.startsWith("NVIDIA")) T.push(["nvapp", "NVIDIA App", "NVIDIA App"]);
     return T;
   },
-  compute(){
-    const e=estimate(), b=build(e), over=e.fps-e.target, nv=state.gpu.startsWith("NVIDIA");
-    const stats={
-      fps:"~"+e.fps, fpsOk:e.reached && !e.cpuLimited,
+  compute() {
+    const e = estimate(),
+      b = build(e),
+      over = e.fps - e.target,
+      nv = state.gpu.startsWith("NVIDIA");
+    const stats = {
+      fps: "~" + e.fps,
+      fpsOk: e.reached && !e.cpuLimited,
       fpsSub: e.cpuLimited
-        ? t("Your CPU tops out at ~"+Math.floor(e.cpuCap)+" here; target "+e.target,"Tu CPU no pasa de ~"+Math.floor(e.cpuCap)+" aquí; meta "+e.target)
-        : e.reached ? t("Target ","Meta ")+e.target+" · "+(over>=0?"+":"")+over+t(" headroom"," de colchón")
-                    : t("Can't reach "+e.target+" even at lowest","No llegas a "+e.target+" ni en lo más bajo"),
-      adj: e.lowered.length ? e.lowered.length+t(" lowered"," bajados") : t("All maxed","Todo al máximo"),
-      adjSub: (e.lowered.length?t("Everything else maxed","El resto al máximo"):t("FPS to spare","Te sobran FPS"))+" · "+b.upName+" "+trV(b.upMode),
-      cap: b.cap, capSub: "Custom Frame Rate Limit"
+        ? t(
+            "Your CPU tops out at ~" + Math.floor(e.cpuCap) + " here; target " + e.target,
+            "Tu CPU no pasa de ~" + Math.floor(e.cpuCap) + " aquí; meta " + e.target
+          )
+        : e.reached
+          ? t("Target ", "Meta ") +
+            e.target +
+            " · " +
+            (over >= 0 ? "+" : "") +
+            over +
+            t(" headroom", " de colchón")
+          : t(
+              "Can't reach " + e.target + " even at lowest",
+              "No llegas a " + e.target + " ni en lo más bajo"
+            ),
+      adj: e.lowered.length ? e.lowered.length + t(" lowered", " bajados") : t("All maxed", "Todo al máximo"),
+      adjSub:
+        (e.lowered.length
+          ? t("Everything else maxed", "El resto al máximo")
+          : t("FPS to spare", "Te sobran FPS")) +
+        " · " +
+        b.upName +
+        " " +
+        trV(b.upMode),
+      cap: b.cap,
+      capSub: "Custom Frame Rate Limit",
     };
-    const A=[];
-    if(+state.ramGb<16) A.push(["bad",t("<b>8 GB of RAM is too little for MW4.</b> You'll get stutters even with everything low; 16 GB or more is ideal.","<b>8 GB de RAM es muy poco para MW4.</b> Vas a tener stutters aunque bajes todo; lo ideal son 16 GB o más.")]);
-    if(e.cpuLimited) A.push(["warn",t("<b>Your CPU is the limit here (~"+Math.floor(e.cpuCap)+" fps), not the graphics.</b> Lowering more settings won't add fps, so the app kept graphics as high as possible for that number. "+(state.mode==="wz"?"In Multiplayer the CPU works less and you do reach it.":""),"<b>Aquí el límite es tu CPU (~"+Math.floor(e.cpuCap)+" fps), no los gráficos.</b> Bajar más settings no te da más fps, así que el app dejó los gráficos lo más altos posible para esa cifra. "+(state.mode==="wz"?"En Multiplayer el CPU trabaja menos y sí llegas.":""))]);
-    else if(!e.reached) A.push(["warn",t("<b>Even with everything low you can't reach "+e.target+" fps.</b> Lower the resolution or set the cap to ","<b>Ni con todo bajo llegas a "+e.target+" fps.</b> Baja la resolución o pon el límite en ")+Math.max(30,Math.floor(e.fps/5)*5)+"."]);
-    { const f=Math.min(e.fps,e.target), ft=1000/f, lo2=Math.round(ft*1.4), hi2=Math.round(ft*1.7);
-      A.push(["info",t(
-        "<b>About input latency:</b> at "+f+" fps one frame takes "+ft.toFixed(1)+" ms, and the <b>PC Latency</b> number (NVIDIA overlay) can never go below one frame. With Reflex On + Boost, expect about <b>"+lo2+"–"+hi2+" ms</b>. Single-digit latency needs 200+ fps.",
-        "<b>Sobre la latencia:</b> a "+f+" fps cada frame dura "+ft.toFixed(1)+" ms, y el número de <b>PC Latency</b> (overlay de NVIDIA) nunca puede bajar de un frame. Con Reflex On + Boost, espera unos <b>"+lo2+"–"+hi2+" ms</b>. Latencia de un solo dígito necesita más de 200 fps.")]); }
-    A.push(["info",t(
-      "<b>This is a starting point.</b> Still under "+e.target+"? Lower the <b>DLSS/upscaler</b> one step"+(nv?", then <b>DLSS Model → CNN</b>":"")+", then <b>Shader Quality → Low</b>, then <b>Texture Resolution → Normal</b>. One at a time, play a match after each. And do <b>Your PC → Before you play</b> first, that's where I found most of my FPS.",
-      "<b>Esto es un punto de partida.</b> ¿Todavía no llegas a "+e.target+"? Baja el <b>DLSS/upscaler</b> un paso"+(nv?", después <b>DLSS Model → CNN</b>":"")+", después <b>Shader Quality → Low</b> y después <b>Texture Resolution → Normal</b>. Uno a la vez, y juega una partida después de cada uno. Y haz primero <b>Tu PC → Antes de jugar</b>, que ahí fue donde yo encontré la mayoría de mis FPS.")]);
-    return {stats, alerts:A, rows:b};
+    const A = [];
+    if (+state.ramGb < 16)
+      A.push([
+        "bad",
+        t(
+          "<b>8 GB of RAM is too little for MW4.</b> You'll get stutters even with everything low; 16 GB or more is ideal.",
+          "<b>8 GB de RAM es muy poco para MW4.</b> Vas a tener stutters aunque bajes todo; lo ideal son 16 GB o más."
+        ),
+      ]);
+    if (e.cpuLimited)
+      A.push([
+        "warn",
+        t(
+          "<b>Your CPU is the limit here (~" +
+            Math.floor(e.cpuCap) +
+            " fps), not the graphics.</b> Lowering more settings won't add fps, so the app kept graphics as high as possible for that number. " +
+            (state.mode === "wz" ? "In Multiplayer the CPU works less and you do reach it." : ""),
+          "<b>Aquí el límite es tu CPU (~" +
+            Math.floor(e.cpuCap) +
+            " fps), no los gráficos.</b> Bajar más settings no te da más fps, así que el app dejó los gráficos lo más altos posible para esa cifra. " +
+            (state.mode === "wz" ? "En Multiplayer el CPU trabaja menos y sí llegas." : "")
+        ),
+      ]);
+    else if (!e.reached)
+      A.push([
+        "warn",
+        t(
+          "<b>Even with everything low you can't reach " +
+            e.target +
+            " fps.</b> Lower the resolution or set the cap to ",
+          "<b>Ni con todo bajo llegas a " + e.target + " fps.</b> Baja la resolución o pon el límite en "
+        ) +
+          Math.max(30, Math.floor(e.fps / 5) * 5) +
+          ".",
+      ]);
+    {
+      const f = Math.min(e.fps, e.target),
+        ft = 1000 / f,
+        lo2 = Math.round(ft * 1.4),
+        hi2 = Math.round(ft * 1.7);
+      A.push([
+        "info",
+        t(
+          "<b>About input latency:</b> at " +
+            f +
+            " fps one frame takes " +
+            ft.toFixed(1) +
+            " ms, and the <b>PC Latency</b> number (NVIDIA overlay) can never go below one frame. With Reflex On + Boost, expect about <b>" +
+            lo2 +
+            "–" +
+            hi2 +
+            " ms</b>. Single-digit latency needs 200+ fps.",
+          "<b>Sobre la latencia:</b> a " +
+            f +
+            " fps cada frame dura " +
+            ft.toFixed(1) +
+            " ms, y el número de <b>PC Latency</b> (overlay de NVIDIA) nunca puede bajar de un frame. Con Reflex On + Boost, espera unos <b>" +
+            lo2 +
+            "–" +
+            hi2 +
+            " ms</b>. Latencia de un solo dígito necesita más de 200 fps."
+        ),
+      ]);
+    }
+    A.push([
+      "info",
+      t(
+        "<b>This is a starting point.</b> Still under " +
+          e.target +
+          "? Lower the <b>DLSS/upscaler</b> one step" +
+          (nv ? ", then <b>DLSS Model → CNN</b>" : "") +
+          ", then <b>Shader Quality → Low</b>, then <b>Texture Resolution → Normal</b>. One at a time, play a match after each. And do <b>Your PC → Before you play</b> first, that's where I found most of my FPS.",
+        "<b>Esto es un punto de partida.</b> ¿Todavía no llegas a " +
+          e.target +
+          "? Baja el <b>DLSS/upscaler</b> un paso" +
+          (nv ? ", después <b>DLSS Model → CNN</b>" : "") +
+          ", después <b>Shader Quality → Low</b> y después <b>Texture Resolution → Normal</b>. Uno a la vez, y juega una partida después de cada uno. Y haz primero <b>Tu PC → Antes de jugar</b>, que ahí fue donde yo encontré la mayoría de mis FPS."
+      ),
+    ]);
+    return { stats, alerts: A, rows: b };
   },
-  foot(tab){
-    return tab==="advanced" ? t("In Advanced Quality the default depends on the preset; set all of these values.","En Calidad avanzada el valor predeterminado depende del preajuste; pon todos estos valores.")
-      : tab==="iface" ? t("Same for everyone, no matter your PC.","Igual para todo el mundo, sin importar tu PC.")
-      : tab==="nvapp" ? t("Only the Call of Duty profile. The global NVIDIA settings are in Your PC → Drivers.","Solo el perfil de Call of Duty. Los settings globales de NVIDIA están en Tu PC → Drivers.")
-      : state.lang==="es" ? "Los nombres en español pueden variar un poco en tu juego; debajo de cada uno está el nombre en inglés como referencia." : "";
-  }
+  foot(tab) {
+    return tab === "advanced"
+      ? t(
+          "In Advanced Quality the default depends on the preset; set all of these values.",
+          "En Calidad avanzada el valor predeterminado depende del preajuste; pon todos estos valores."
+        )
+      : tab === "iface"
+        ? t("Same for everyone, no matter your PC.", "Igual para todo el mundo, sin importar tu PC.")
+        : tab === "nvapp"
+          ? t(
+              "Only the Call of Duty profile. The global NVIDIA settings are in Your PC → Drivers.",
+              "Solo el perfil de Call of Duty. Los settings globales de NVIDIA están en Tu PC → Drivers."
+            )
+          : state.lang === "es"
+            ? "Los nombres en español pueden variar un poco en tu juego; debajo de cada uno está el nombre en inglés como referencia."
+            : "";
+  },
 };

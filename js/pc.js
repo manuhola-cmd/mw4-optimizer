@@ -1,311 +1,1199 @@
-// =====================================================================
-// "Your PC" section: things that help every game (Windows, drivers, checklist)
-// Rows can be arrays (setting tables, same format as games) or objects:
-//   {h:"Header"}  or  {where:"Menu path (English)", what:"what it is", set:"value", note:"why", tag:"chg"|"warn"|""}
-// Menu paths stay in English on purpose: they match an English Windows and are easy to search.
-// =====================================================================
-const PC_TABS = [["windows","Windows","Windows"],["drivers","Drivers","Drivers"],["bios","BIOS","BIOS"],["internet","Internet","Internet"],["check","Before you play","Antes de jugar"],["advanced","Advanced (at your risk)","Avanzado (a tu riesgo)"]];
+// "Your PC" tab: stuff that helps every game.
+// Rows are either arrays (same as the game tables) or {h} / {where, what, set, note, tag}.
+const PC_TABS = [
+  ["windows", "Windows", "Windows"],
+  ["drivers", "Drivers", "Drivers"],
+  ["bios", "BIOS", "BIOS"],
+  ["internet", "Internet", "Internet"],
+  ["check", "Before you play", "Antes de jugar"],
+  ["advanced", "Advanced (at your risk)", "Avanzado (a tu riesgo)"],
+];
 
-function gameExe(){ const g=GAMES[state.game]; return g ? g.exe : t("your game","tu juego"); }
+function gameExe() {
+  const g = GAMES[state.game];
+  return g ? g.exe : t("your game", "tu juego");
+}
 
-function windowsRows(){
-  const w10 = state.win==="10", gpu = state.gpu || t("your graphics card","tu tarjeta de video");
-  const hz = state.hz>=30 ? state.hz+" Hz" : t("Highest available","La más alta disponible");
+function windowsRows() {
+  const w10 = state.win === "10",
+    gpu = state.gpu || t("your graphics card", "tu tarjeta de video");
+  const hz = state.hz >= 30 ? state.hz + " Hz" : t("Highest available", "La más alta disponible");
   const R = [];
-  if(w10){
-    R.push({h:"Windows 10"},
-     {where:"Settings → Gaming → Game Mode", what:t("Game Mode","Modo de juego"), set:"On", note:t("Game goes first, everything else waits.","Pa que el juego vaya primero y lo demás espere.")},
-     {where:"Settings → System → Display → Graphics settings → Hardware-accelerated GPU scheduling", what:t("GPU scheduling","Programación de GPU"), set:"On", note:t("Restart after. If it's not there, your card doesn't have it. Move on.","Reinicia después. Si no te sale, tu tarjeta no lo tiene y ya.")},
-     {where:"Settings → System → Display → Graphics settings → "+gameExe()+" → Options", what:t("Which GPU the game uses","Qué GPU usa el juego"), set:"High performance ("+gpu+")", note:t("Not listed? Browse to the game's .exe.","¿No sale? Búscalo con Browse (el .exe del juego).")},
-     {where:"Settings → System → Display → Advanced display settings → Refresh rate", what:t("Monitor refresh rate","Frecuencia del monitor"), set:hz, note:t("Lots of people have a 144Hz monitor and Windows set to 60 without knowing.","Mucha gente tiene un monitor de 144 y Windows en 60 sin saberlo.")},
-     {where:"Control Panel → Power Options", what:t("Power plan","Plan de energía"), set:"High performance", note:t("Not there? Open Show additional plans.","¿No sale? Abre Show additional plans.")},
-     {where:"Settings → Gaming → Captures → Record in the background while I'm playing a game", what:t("Background recording","Grabación en segundo plano"), set:"Off", note:t("It's recording all the time just in case. That costs FPS.","Está grabando todo el tiempo por si acaso. Eso te cuesta FPS.")},
-     {where:"Task Manager (Ctrl+Shift+Esc) → Startup", what:t("Apps that start with Windows","Apps que arrancan con Windows"), set:t("Disable what you don't need","Desactiva lo que no uses"), note:t("Keep audio, GPU driver and antivirus. RGB apps, launchers and updaters can go.","Deja el audio, el driver y el antivirus. Lo de RGB, launchers y updaters, pa fuera.")}
+  if (w10) {
+    R.push(
+      { h: "Windows 10" },
+      {
+        where: "Settings → Gaming → Game Mode",
+        what: t("Game Mode", "Modo de juego"),
+        set: "On",
+        note: t("Game goes first, everything else waits.", "Pa que el juego vaya primero y lo demás espere."),
+      },
+      {
+        where: "Settings → System → Display → Graphics settings → Hardware-accelerated GPU scheduling",
+        what: t("GPU scheduling", "Programación de GPU"),
+        set: "On",
+        note: t(
+          "Restart after. If it's not there, your card doesn't have it. Move on.",
+          "Reinicia después. Si no te sale, tu tarjeta no lo tiene y ya."
+        ),
+      },
+      {
+        where: "Settings → System → Display → Graphics settings → " + gameExe() + " → Options",
+        what: t("Which GPU the game uses", "Qué GPU usa el juego"),
+        set: "High performance (" + gpu + ")",
+        note: t(
+          "Not listed? Browse to the game's .exe.",
+          "¿No sale? Búscalo con Browse (el .exe del juego)."
+        ),
+      },
+      {
+        where: "Settings → System → Display → Advanced display settings → Refresh rate",
+        what: t("Monitor refresh rate", "Frecuencia del monitor"),
+        set: hz,
+        note: t(
+          "Lots of people have a 144Hz monitor and Windows set to 60 without knowing.",
+          "Mucha gente tiene un monitor de 144 y Windows en 60 sin saberlo."
+        ),
+      },
+      {
+        where: "Control Panel → Power Options",
+        what: t("Power plan", "Plan de energía"),
+        set: "High performance",
+        note: t("Not there? Open Show additional plans.", "¿No sale? Abre Show additional plans."),
+      },
+      {
+        where: "Settings → Gaming → Captures → Record in the background while I'm playing a game",
+        what: t("Background recording", "Grabación en segundo plano"),
+        set: "Off",
+        note: t(
+          "It's recording all the time just in case. That costs FPS.",
+          "Está grabando todo el tiempo por si acaso. Eso te cuesta FPS."
+        ),
+      },
+      {
+        where: "Task Manager (Ctrl+Shift+Esc) → Startup",
+        what: t("Apps that start with Windows", "Apps que arrancan con Windows"),
+        set: t("Disable what you don't need", "Desactiva lo que no uses"),
+        note: t(
+          "Keep audio, GPU driver and antivirus. RGB apps, launchers and updaters can go.",
+          "Deja el audio, el driver y el antivirus. Lo de RGB, launchers y updaters, pa fuera."
+        ),
+      }
     );
   } else {
-    R.push({h:"Windows 11"},
-     {where:"Settings → Gaming → Game Mode", what:t("Game Mode","Modo de juego"), set:"On", note:t("Game goes first, everything else waits.","Pa que el juego vaya primero y lo demás espere.")},
-     {where:"Settings → System → Display → Graphics → Advanced graphics settings → Hardware-accelerated GPU scheduling", what:t("GPU scheduling","Programación de GPU"), set:"On", note:t("Restart after. If it's not there, your card doesn't have it. Move on.","Reinicia después. Si no te sale, tu tarjeta no lo tiene y ya.")},
-     {where:"Settings → System → Display → Graphics → Optimizations for windowed games", what:t("Windowed game optimizations","Optimizaciones para juegos en ventana"), set:"On", note:t("Less lag if you play Borderless. It's under Default settings.","Menos lag si juegas en Borderless. Está en Default settings.")},
-     {where:"Settings → System → Display → Graphics → "+gameExe()+" → Options", what:t("Which GPU the game uses","Qué GPU usa el juego"), set:"High performance ("+gpu+")", note:t("So Windows doesn't run the game on the integrated graphics. Not listed? Add desktop app.","Pa que Windows no te ponga el juego en la gráfica integrada. Si no sale, dale Add desktop app.")},
-     {where:"Settings → System → Display → Advanced display → Choose a refresh rate", what:t("Monitor refresh rate","Frecuencia del monitor"), set:hz, note:t("Lots of people have a 144Hz monitor and Windows set to 60 without knowing.","Mucha gente tiene un monitor de 144 y Windows en 60 sin saberlo.")},
-     {where:"Settings → System → Power & battery → Power mode", what:t("Power mode","Modo de energía"), set:"Best Performance", note:t("So the CPU doesn't start saving power mid-match.","Pa que el CPU no se ponga a ahorrar luz en medio de la partida.")},
-     {where:"Settings → Gaming → Captures → Record what happened", what:t("Background recording","Grabación en segundo plano"), set:"Off", note:t("It's recording all the time just in case. That costs FPS.","Está grabando todo el tiempo por si acaso. Eso te cuesta FPS.")},
-     {where:"Task Manager (Ctrl+Shift+Esc) → Startup apps", what:t("Apps that start with Windows","Apps que arrancan con Windows"), set:t("Disable what you don't need","Desactiva lo que no uses"), note:t("Keep audio, GPU driver and antivirus. RGB apps, launchers and updaters can go.","Deja el audio, el driver y el antivirus. Lo de RGB, launchers y updaters, pa fuera.")}
+    R.push(
+      { h: "Windows 11" },
+      {
+        where: "Settings → Gaming → Game Mode",
+        what: t("Game Mode", "Modo de juego"),
+        set: "On",
+        note: t("Game goes first, everything else waits.", "Pa que el juego vaya primero y lo demás espere."),
+      },
+      {
+        where:
+          "Settings → System → Display → Graphics → Advanced graphics settings → Hardware-accelerated GPU scheduling",
+        what: t("GPU scheduling", "Programación de GPU"),
+        set: "On",
+        note: t(
+          "Restart after. If it's not there, your card doesn't have it. Move on.",
+          "Reinicia después. Si no te sale, tu tarjeta no lo tiene y ya."
+        ),
+      },
+      {
+        where: "Settings → System → Display → Graphics → Optimizations for windowed games",
+        what: t("Windowed game optimizations", "Optimizaciones para juegos en ventana"),
+        set: "On",
+        note: t(
+          "Less lag if you play Borderless. It's under Default settings.",
+          "Menos lag si juegas en Borderless. Está en Default settings."
+        ),
+      },
+      {
+        where: "Settings → System → Display → Graphics → " + gameExe() + " → Options",
+        what: t("Which GPU the game uses", "Qué GPU usa el juego"),
+        set: "High performance (" + gpu + ")",
+        note: t(
+          "So Windows doesn't run the game on the integrated graphics. Not listed? Add desktop app.",
+          "Pa que Windows no te ponga el juego en la gráfica integrada. Si no sale, dale Add desktop app."
+        ),
+      },
+      {
+        where: "Settings → System → Display → Advanced display → Choose a refresh rate",
+        what: t("Monitor refresh rate", "Frecuencia del monitor"),
+        set: hz,
+        note: t(
+          "Lots of people have a 144Hz monitor and Windows set to 60 without knowing.",
+          "Mucha gente tiene un monitor de 144 y Windows en 60 sin saberlo."
+        ),
+      },
+      {
+        where: "Settings → System → Power & battery → Power mode",
+        what: t("Power mode", "Modo de energía"),
+        set: "Best Performance",
+        note: t(
+          "So the CPU doesn't start saving power mid-match.",
+          "Pa que el CPU no se ponga a ahorrar luz en medio de la partida."
+        ),
+      },
+      {
+        where: "Settings → Gaming → Captures → Record what happened",
+        what: t("Background recording", "Grabación en segundo plano"),
+        set: "Off",
+        note: t(
+          "It's recording all the time just in case. That costs FPS.",
+          "Está grabando todo el tiempo por si acaso. Eso te cuesta FPS."
+        ),
+      },
+      {
+        where: "Task Manager (Ctrl+Shift+Esc) → Startup apps",
+        what: t("Apps that start with Windows", "Apps que arrancan con Windows"),
+        set: t("Disable what you don't need", "Desactiva lo que no uses"),
+        note: t(
+          "Keep audio, GPU driver and antivirus. RGB apps, launchers and updaters can go.",
+          "Deja el audio, el driver y el antivirus. Lo de RGB, launchers y updaters, pa fuera."
+        ),
+      }
     );
   }
-  R.push({h:t("Storage & mouse","Almacenamiento y mouse")},
-   {where:"Settings → System → Storage", what:t("Free space on the game drive","Espacio libre en el disco del juego"), set:t("15% or more free","15% o más libre"), note:t("A full SSD gets slow. Delete that game you haven't touched since 2023.","Un SSD lleno se pone lento. Borra ese juego que no juegas desde el 2023.")},
-   {where:"Settings → Bluetooth & devices → Mouse → Additional mouse settings → Pointer Options → Enhance pointer precision", what:t("Mouse acceleration","Aceleración del mouse"), set:"Off", note:t("Mouse players only. With this on, your aim changes with how fast you move.","Solo si juegas con mouse. Con esto prendido, tu puntería cambia según qué tan rápido muevas la mano.")}
+  R.push(
+    { h: t("Storage & mouse", "Almacenamiento y mouse") },
+    {
+      where: "Settings → System → Storage",
+      what: t("Free space on the game drive", "Espacio libre en el disco del juego"),
+      set: t("15% or more free", "15% o más libre"),
+      note: t(
+        "A full SSD gets slow. Delete that game you haven't touched since 2023.",
+        "Un SSD lleno se pone lento. Borra ese juego que no juegas desde el 2023."
+      ),
+    },
+    {
+      where:
+        "Settings → Bluetooth & devices → Mouse → Additional mouse settings → Pointer Options → Enhance pointer precision",
+      what: t("Mouse acceleration", "Aceleración del mouse"),
+      set: "Off",
+      note: t(
+        "Mouse players only. With this on, your aim changes with how fast you move.",
+        "Solo si juegas con mouse. Con esto prendido, tu puntería cambia según qué tan rápido muevas la mano."
+      ),
+    }
   );
   return R;
 }
 
-function driverRows(){
-  if(!state.gpu) return [{h:t("Pick your graphics card on the left to see your driver settings.","Escoge tu tarjeta de video a la izquierda para ver los settings del driver.")}];
-  const nv=state.gpu.startsWith("NVIDIA"), hz=state.hz||60, cap=state.vrr?Math.max(30,hz-3):hz;
-  const app = nv?"NVIDIA App → Drivers":state.gpu.startsWith("AMD")?"AMD Software: Adrenalin → Check for Updates":"Intel Graphics Software → check for driver updates";
-  const cv=cpuVendor(), b=parseBoard(state.board);
-  const R=[{h:t("Keep drivers up to date","Drivers al día")},
-   {where:app, what:t("Graphics driver","Driver de la tarjeta"), set:t("Latest version","Versión más reciente"),
-    note: nv ? t("Avoid 621.14 and 621.24 (bug that writes up to 30 GB/hour to the SSD). Use 621.35 or newer. After updating, re-run shader preloading in your games.","Evita el 621.14 y el 621.24 (bug que escribe hasta 30 GB por hora al SSD). Usa el 621.35 o uno más nuevo. Después de actualizar, vuelve a precargar los shaders en tus juegos.")
-             : t("After updating, re-run shader preloading in your games.","Después de actualizar, vuelve a precargar los shaders en tus juegos.")}];
-  if(cv==="AMD") R.push({where:"amd.com → Drivers & Support → Chipsets"+(b&&b.chipset?" ("+b.socket+" · "+b.chipset+")":""), what:t("AMD chipset driver","Driver de chipset de AMD"), set:t("Latest AMD Chipset Software","AMD Chipset Software más reciente"),
-    note: isDualCcdX3D() ? t("Very important on your CPU: it's what sends games to the cores with the 3D V-Cache. Also keep Xbox Game Bar installed and updated.","Muy importante con tu CPU: es lo que manda los juegos a los núcleos con el 3D V-Cache. También deja el Xbox Game Bar instalado y actualizado.")
-                         : t("Better power management and CPU scheduling. Windows Update doesn't always install the newest one.","Mejor manejo de energía y del CPU. Windows Update no siempre instala el más nuevo."), tag:isDualCcdX3D()?"warn":""});
-  else if(cv==="Intel") R.push({where:t("Your motherboard maker's support page → your model → Chipset","Página de soporte del fabricante de tu motherboard → tu modelo → Chipset"), what:t("Intel chipset driver","Driver de chipset de Intel"), set:t("Latest version","Versión más reciente"), note:t("Search your exact motherboard model; download only from the maker's site.","Busca el modelo exacto de tu motherboard; bájalo solo de la página del fabricante.")});
+function driverRows() {
+  if (!state.gpu)
+    return [
+      {
+        h: t(
+          "Pick your graphics card on the left to see your driver settings.",
+          "Escoge tu tarjeta de video a la izquierda para ver los settings del driver."
+        ),
+      },
+    ];
+  const nv = state.gpu.startsWith("NVIDIA"),
+    hz = state.hz || 60,
+    cap = state.vrr ? Math.max(30, hz - 3) : hz;
+  const app = nv
+    ? "NVIDIA App → Drivers"
+    : state.gpu.startsWith("AMD")
+      ? "AMD Software: Adrenalin → Check for Updates"
+      : "Intel Graphics Software → check for driver updates";
+  const cv = cpuVendor(),
+    b = parseBoard(state.board);
+  const R = [
+    { h: t("Keep drivers up to date", "Drivers al día") },
+    {
+      where: app,
+      what: t("Graphics driver", "Driver de la tarjeta"),
+      set: t("Latest version", "Versión más reciente"),
+      note: nv
+        ? t(
+            "Avoid 621.14 and 621.24 (bug that writes up to 30 GB/hour to the SSD). Use 621.35 or newer. After updating, re-run shader preloading in your games.",
+            "Evita el 621.14 y el 621.24 (bug que escribe hasta 30 GB por hora al SSD). Usa el 621.35 o uno más nuevo. Después de actualizar, vuelve a precargar los shaders en tus juegos."
+          )
+        : t(
+            "After updating, re-run shader preloading in your games.",
+            "Después de actualizar, vuelve a precargar los shaders en tus juegos."
+          ),
+    },
+  ];
+  if (cv === "AMD")
+    R.push({
+      where:
+        "amd.com → Drivers & Support → Chipsets" +
+        (b && b.chipset ? " (" + b.socket + " · " + b.chipset + ")" : ""),
+      what: t("AMD chipset driver", "Driver de chipset de AMD"),
+      set: t("Latest AMD Chipset Software", "AMD Chipset Software más reciente"),
+      note: isDualCcdX3D()
+        ? t(
+            "Very important on your CPU: it's what sends games to the cores with the 3D V-Cache. Also keep Xbox Game Bar installed and updated.",
+            "Muy importante con tu CPU: es lo que manda los juegos a los núcleos con el 3D V-Cache. También deja el Xbox Game Bar instalado y actualizado."
+          )
+        : t(
+            "Better power management and CPU scheduling. Windows Update doesn't always install the newest one.",
+            "Mejor manejo de energía y del CPU. Windows Update no siempre instala el más nuevo."
+          ),
+      tag: isDualCcdX3D() ? "warn" : "",
+    });
+  else if (cv === "Intel")
+    R.push({
+      where: t(
+        "Your motherboard maker's support page → your model → Chipset",
+        "Página de soporte del fabricante de tu motherboard → tu modelo → Chipset"
+      ),
+      what: t("Intel chipset driver", "Driver de chipset de Intel"),
+      set: t("Latest version", "Versión más reciente"),
+      note: t(
+        "Search your exact motherboard model; download only from the maker's site.",
+        "Busca el modelo exacto de tu motherboard; bájalo solo de la página del fabricante."
+      ),
+    });
   let driver;
-  if(nv) driver=[
-   ["#NVIDIA App → Graphics → Global Settings (or NVIDIA Control Panel → Manage 3D Settings)"],
-   ["Low Latency Mode","Off","Off","The in-game NVIDIA Reflex already handles this"],
-   ["Power Management Mode","Prefer Maximum Performance","Normal","So the card doesn't slow down mid-match"],
-   ["Vertical Sync",state.vrr?"On":"Off","Use the 3D application setting",state.vrr?t("With G-Sync: V-Sync On here and Off in-game, plus an FPS cap 3 below your Hz ("+cap+"). No tearing, no extra lag","Con G-Sync: V-Sync On aquí y Off en el juego, más un límite de FPS 3 por debajo de tus Hz ("+cap+"). Sin tearing ni lag extra"):"Leave off without G-Sync"],
-   ["Max Frame Rate","Off","Off","The cap is already set in-game"],
-   ["Texture Filtering – Quality","High Quality","Quality","Sharper textures; almost no FPS cost"],
-   ["Anisotropic Filtering","Application-controlled","Application-controlled"],
-   ["Antialiasing – Mode","Application-controlled","Application-controlled","The game's own anti-aliasing / DLSS handles it"],
-   ["Shader Cache Size","Unlimited","Driver Default","Fewer stutters while the game compiles shaders"],
-   ["Image Scaling","Off","Off","Use the game's DLSS instead"],
-   ["Monitor Technology",state.vrr?"G-SYNC Compatible":"Fixed Refresh","—"],
-   ["Preferred Refresh Rate","Highest available","Application-controlled"],
-   ["#NVIDIA Control Panel → Display"],
-   ["Set up G-SYNC",state.vrr?(state.dual?"Enable G-SYNC, G-SYNC Compatible → Enable for windowed and full screen mode":"Enable G-SYNC, G-SYNC Compatible → Enable for full screen mode"):"Not applicable","—",state.vrr&&state.dual?"Needed for G-Sync to work in Borderless":""],
-   ["Change resolution → Refresh rate",(state.hz||60)+" Hz","—",t("Make sure it's not on 60 Hz","Verifica que no esté en 60 Hz")],
-   ["Change resolution → Output dynamic range","Full","Limited","Correct colors and blacks"],
-   ["Change resolution → Output color depth","Highest available","—"]
-  ];
-  else if(state.gpu.startsWith("AMD")) driver=[
-   ["#AMD Software: Adrenalin → Gaming → Graphics (global)"],
-   ["Graphics Profile","Custom","Default","HYPR-RX off so you control each option"],
-   ["Radeon Anti-Lag","On","Off","If the game has its own Anti-Lag 2, use that and leave this Off"],
-   ["Radeon Chill","Off","Off","Limits your FPS"],
-   ["Radeon Boost","Off","Off","Lowers resolution when you move"],
-   ["Radeon Super Resolution","Off","Off","You already use FSR in-game"],
-   ["AMD Fluid Motion Frames","Off","Off","Adds input lag"],
-   ["Radeon Image Sharpening","Off","Off","The game already has Sharpness"],
-   ["Enhanced Sync","Off","Off","Can cause stutters with FreeSync"],
-   ["Wait for Vertical Refresh","Off, unless application specifies","Off, unless application specifies"],
-   ["Frame Rate Target Control","Off","Off","The cap is already set in-game"],
-   ["#Advanced"],
-   ["Texture Filtering Quality","High","Standard","Sharper textures, almost no cost"],
-   ["Surface Format Optimization","On","On"],
-   ["Tessellation Mode","AMD Optimized","AMD Optimized"],
-   ["Shader Cache","AMD Optimized","AMD Optimized"],
-   ["#AMD Software → Gaming → Display"],
-   ["AMD FreeSync",state.vrr?"Enabled":"Disabled","—"],
-   ["Virtual Super Resolution","Off","Off"],
-   ["GPU Scaling","Off","Off"],
-   ["Integer Scaling","Off","Off"],
-   ["Color Depth","Highest available","—"],
-   ["Pixel Format","RGB 4:4:4 Full RGB","—","Correct colors and blacks"]
-  ];
-  else driver=[
-   ["#Intel Graphics Software → Graphics"],
-   ["Low Latency Mode","Off","Off","If the game has its own low-latency mode, use that"],
-   ["Vertical Sync","Application Choice","Application Choice"],
-   ["Frame Rate Limiter","Off","Off","The cap is already set in-game"],
-   ["Frame Generation (driver)","Off","Off"],
-   ["#Intel Graphics Software → Display"],
-   ["Adaptive Sync",state.vrr?"On":"Off","—"],
-   ["Refresh Rate",(state.hz||60)+" Hz","—"],
-   ["Quantization Range","Full","—"]
-  ];
+  if (nv)
+    driver = [
+      ["#NVIDIA App → Graphics → Global Settings (or NVIDIA Control Panel → Manage 3D Settings)"],
+      ["Low Latency Mode", "Off", "Off", "The in-game NVIDIA Reflex already handles this"],
+      [
+        "Power Management Mode",
+        "Prefer Maximum Performance",
+        "Normal",
+        "So the card doesn't slow down mid-match",
+      ],
+      [
+        "Vertical Sync",
+        state.vrr ? "On" : "Off",
+        "Use the 3D application setting",
+        state.vrr
+          ? t(
+              "With G-Sync: V-Sync On here and Off in-game, plus an FPS cap 3 below your Hz (" +
+                cap +
+                "). No tearing, no extra lag",
+              "Con G-Sync: V-Sync On aquí y Off en el juego, más un límite de FPS 3 por debajo de tus Hz (" +
+                cap +
+                "). Sin tearing ni lag extra"
+            )
+          : "Leave off without G-Sync",
+      ],
+      ["Max Frame Rate", "Off", "Off", "The cap is already set in-game"],
+      ["Texture Filtering – Quality", "High Quality", "Quality", "Sharper textures; almost no FPS cost"],
+      ["Anisotropic Filtering", "Application-controlled", "Application-controlled"],
+      [
+        "Antialiasing – Mode",
+        "Application-controlled",
+        "Application-controlled",
+        "The game's own anti-aliasing / DLSS handles it",
+      ],
+      ["Shader Cache Size", "Unlimited", "Driver Default", "Fewer stutters while the game compiles shaders"],
+      ["Image Scaling", "Off", "Off", "Use the game's DLSS instead"],
+      ["Monitor Technology", state.vrr ? "G-SYNC Compatible" : "Fixed Refresh", "—"],
+      ["Preferred Refresh Rate", "Highest available", "Application-controlled"],
+      ["#NVIDIA Control Panel → Display"],
+      [
+        "Set up G-SYNC",
+        state.vrr
+          ? state.dual
+            ? "Enable G-SYNC, G-SYNC Compatible → Enable for windowed and full screen mode"
+            : "Enable G-SYNC, G-SYNC Compatible → Enable for full screen mode"
+          : "Not applicable",
+        "—",
+        state.vrr && state.dual ? "Needed for G-Sync to work in Borderless" : "",
+      ],
+      [
+        "Change resolution → Refresh rate",
+        (state.hz || 60) + " Hz",
+        "—",
+        t("Make sure it's not on 60 Hz", "Verifica que no esté en 60 Hz"),
+      ],
+      ["Change resolution → Output dynamic range", "Full", "Limited", "Correct colors and blacks"],
+      ["Change resolution → Output color depth", "Highest available", "—"],
+    ];
+  else if (state.gpu.startsWith("AMD"))
+    driver = [
+      ["#AMD Software: Adrenalin → Gaming → Graphics (global)"],
+      ["Graphics Profile", "Custom", "Default", "HYPR-RX off so you control each option"],
+      ["Radeon Anti-Lag", "On", "Off", "If the game has its own Anti-Lag 2, use that and leave this Off"],
+      ["Radeon Chill", "Off", "Off", "Limits your FPS"],
+      ["Radeon Boost", "Off", "Off", "Lowers resolution when you move"],
+      ["Radeon Super Resolution", "Off", "Off", "You already use FSR in-game"],
+      ["AMD Fluid Motion Frames", "Off", "Off", "Adds input lag"],
+      ["Radeon Image Sharpening", "Off", "Off", "The game already has Sharpness"],
+      ["Enhanced Sync", "Off", "Off", "Can cause stutters with FreeSync"],
+      ["Wait for Vertical Refresh", "Off, unless application specifies", "Off, unless application specifies"],
+      ["Frame Rate Target Control", "Off", "Off", "The cap is already set in-game"],
+      ["#Advanced"],
+      ["Texture Filtering Quality", "High", "Standard", "Sharper textures, almost no cost"],
+      ["Surface Format Optimization", "On", "On"],
+      ["Tessellation Mode", "AMD Optimized", "AMD Optimized"],
+      ["Shader Cache", "AMD Optimized", "AMD Optimized"],
+      ["#AMD Software → Gaming → Display"],
+      ["AMD FreeSync", state.vrr ? "Enabled" : "Disabled", "—"],
+      ["Virtual Super Resolution", "Off", "Off"],
+      ["GPU Scaling", "Off", "Off"],
+      ["Integer Scaling", "Off", "Off"],
+      ["Color Depth", "Highest available", "—"],
+      ["Pixel Format", "RGB 4:4:4 Full RGB", "—", "Correct colors and blacks"],
+    ];
+  else
+    driver = [
+      ["#Intel Graphics Software → Graphics"],
+      ["Low Latency Mode", "Off", "Off", "If the game has its own low-latency mode, use that"],
+      ["Vertical Sync", "Application Choice", "Application Choice"],
+      ["Frame Rate Limiter", "Off", "Off", "The cap is already set in-game"],
+      ["Frame Generation (driver)", "Off", "Off"],
+      ["#Intel Graphics Software → Display"],
+      ["Adaptive Sync", state.vrr ? "On" : "Off", "—"],
+      ["Refresh Rate", (state.hz || 60) + " Hz", "—"],
+      ["Quantization Range", "Full", "—"],
+    ];
   return R.concat(driver);
 }
 
 // "Before you play" checklist (the app can't see these, so the person checks them)
-function checkRows(){
-  const nv=(state.gpu||"").startsWith("NVIDIA"), gpu=state.gpu||t("your graphics card","tu tarjeta de video");
-  const ramOk = !(state.ramType==="ddr5" && state.ramSpeed && state.ramSpeed<6000) && !(state.ramType==="ddr4" && state.ramSpeed && state.ramSpeed<3200);
+function checkRows() {
+  const nv = (state.gpu || "").startsWith("NVIDIA"),
+    gpu = state.gpu || t("your graphics card", "tu tarjeta de video");
+  const ramOk =
+    !(state.ramType === "ddr5" && state.ramSpeed && state.ramSpeed < 6000) &&
+    !(state.ramType === "ddr4" && state.ramSpeed && state.ramSpeed < 3200);
   return [
-   {h:t("Turn off anything recording","Apaga lo que esté grabando")},
-   {where:"Discord → User Settings → Clips → Enable Clips", what:"Discord Clips", set:"Off", note:t("And stop Go Live while you play. Your squad will live.","Y para el Go Live mientras juegas. Tu squad va a sobrevivir.")},
-   ...(nv?[{where:"NVIDIA App overlay (Alt+Z) → Instant Replay", what:"Instant Replay", set:"Off"}]:[]),
-   {where:state.win==="10"?"Settings → Gaming → Captures → Record in the background while I'm playing a game":"Settings → Gaming → Captures → Record what happened", what:t("Windows recording","Grabación de Windows"), set:"Off"},
-   {h:t("Make sure the game uses your graphics card","Que el juego use tu tarjeta de video")},
-   {where:t("In the game → Display / Graphics → Display Adapter","En el juego → Display / Graphics → Display Adapter"), what:t("Graphics adapter","Adaptador de gráficos"), set:gpu},
-   {where:t("Back of the PC","Detrás de la PC"), what:t("Monitor cable","Cable del monitor"), set:t("In the graphics card, not the motherboard","En la tarjeta de video, no en la motherboard"), note:t("Same for every monitor you have.","Lo mismo para todos los monitores que tengas.")},
-   {h:t("RAM","RAM")},
-   {where:"BIOS → EXPO (AMD) / XMP (Intel)", what:t("RAM at its rated speed","RAM a su velocidad real"), set:"On", note: ramOk ? t("Compare Task Manager → Performance → Memory → Speed with your RAM's rated speed.","Compara Task Manager → Performance → Memory → Speed con la velocidad de tus memorias.") : t("Your RAM looks slower than it should be: turn this on.","Tu RAM parece estar más lenta de lo que debería: actívalo."), tag: ramOk?"":"warn"},
-   {h:t("Check while you play","Revisa mientras juegas")},
-   {where:"Task Manager (Ctrl+Shift+Esc) → Performance → GPU", what:"Video Encode", set:"0%", note:t("Above 0% = something is still recording.","Más de 0% = algo sigue grabando.")},
-   {where:"Task Manager → Performance → GPU", what:"3D", set:t("95–100% = the card is the limit","95–100% = la tarjeta es el límite"), note:t("Then lower game settings. Way lower than that? Something else is holding you back.","Entonces toca bajar settings del juego. ¿Mucho más bajo? Otra cosa te está frenando.")}
+    { h: t("Turn off anything recording", "Apaga lo que esté grabando") },
+    {
+      where: "Discord → User Settings → Clips → Enable Clips",
+      what: "Discord Clips",
+      set: "Off",
+      note: t(
+        "And stop Go Live while you play. Your squad will live.",
+        "Y para el Go Live mientras juegas. Tu squad va a sobrevivir."
+      ),
+    },
+    ...(nv
+      ? [{ where: "NVIDIA App overlay (Alt+Z) → Instant Replay", what: "Instant Replay", set: "Off" }]
+      : []),
+    {
+      where:
+        state.win === "10"
+          ? "Settings → Gaming → Captures → Record in the background while I'm playing a game"
+          : "Settings → Gaming → Captures → Record what happened",
+      what: t("Windows recording", "Grabación de Windows"),
+      set: "Off",
+    },
+    { h: t("Make sure the game uses your graphics card", "Que el juego use tu tarjeta de video") },
+    {
+      where: t(
+        "In the game → Display / Graphics → Display Adapter",
+        "En el juego → Display / Graphics → Display Adapter"
+      ),
+      what: t("Graphics adapter", "Adaptador de gráficos"),
+      set: gpu,
+    },
+    {
+      where: t("Back of the PC", "Detrás de la PC"),
+      what: t("Monitor cable", "Cable del monitor"),
+      set: t("In the graphics card, not the motherboard", "En la tarjeta de video, no en la motherboard"),
+      note: t("Same for every monitor you have.", "Lo mismo para todos los monitores que tengas."),
+    },
+    { h: t("RAM", "RAM") },
+    {
+      where: "BIOS → EXPO (AMD) / XMP (Intel)",
+      what: t("RAM at its rated speed", "RAM a su velocidad real"),
+      set: "On",
+      note: ramOk
+        ? t(
+            "Compare Task Manager → Performance → Memory → Speed with your RAM's rated speed.",
+            "Compara Task Manager → Performance → Memory → Speed con la velocidad de tus memorias."
+          )
+        : t(
+            "Your RAM looks slower than it should be: turn this on.",
+            "Tu RAM parece estar más lenta de lo que debería: actívalo."
+          ),
+      tag: ramOk ? "" : "warn",
+    },
+    { h: t("Check while you play", "Revisa mientras juegas") },
+    {
+      where: "Task Manager (Ctrl+Shift+Esc) → Performance → GPU",
+      what: "Video Encode",
+      set: "0%",
+      note: t("Above 0% = something is still recording.", "Más de 0% = algo sigue grabando."),
+    },
+    {
+      where: "Task Manager → Performance → GPU",
+      what: "3D",
+      set: t("95–100% = the card is the limit", "95–100% = la tarjeta es el límite"),
+      note: t(
+        "Then lower game settings. Way lower than that? Something else is holding you back.",
+        "Entonces toca bajar settings del juego. ¿Mucho más bajo? Otra cosa te está frenando."
+      ),
+    },
   ];
 }
 
 // Warnings for the "Your PC" section
-function pcAlerts(){
-  const A=[];
-  if(state.win==="10") A.push(["warn",t("<b>Windows 10 stopped getting security updates on October 14, 2025.</b> If your PC supports it, upgrade to Windows 11 (free).","<b>Windows 10 dejó de recibir actualizaciones de seguridad el 14 de octubre de 2025.</b> Si tu PC lo soporta, pásate a Windows 11 (es gratis).")]);
-  if(state.disk==="hdd") A.push(["bad",t("<b>Your games are on a hard drive (HDD).</b> New games (Call of Duty included) need an SSD; on an HDD you get stutters and textures loading late no matter your settings.","<b>Tus juegos están en un disco duro (HDD).</b> Los juegos nuevos (Call of Duty incluido) necesitan un SSD; en un HDD vas a tener tirones y texturas que cargan tarde, no importa los settings.")]);
-  if(state.ramType==="ddr5" && state.ramSpeed && state.ramSpeed<6000) A.push(["warn",t("<b>Your RAM is running at "+state.ramSpeed+" MT/s.</b> If your sticks are rated for 6000, enable <b>EXPO</b> (AMD) or <b>XMP</b> (Intel) in the BIOS. It's free performance.","<b>Tu RAM está corriendo a "+state.ramSpeed+" MT/s.</b> Si tus memorias son de 6000, activa <b>EXPO</b> (AMD) o <b>XMP</b> (Intel) en el BIOS. Es rendimiento gratis.")]);
-  if(state.ramType==="ddr4" && state.ramSpeed && state.ramSpeed<3200) A.push(["warn",t("<b>Your DDR4 RAM is running at "+state.ramSpeed+" MT/s.</b> Enable <b>XMP/DOCP</b> in the BIOS so it runs at its rated speed (3200–3600).","<b>Tu RAM DDR4 está corriendo a "+state.ramSpeed+" MT/s.</b> Activa <b>XMP/DOCP</b> en el BIOS para que corra a su velocidad real (3200–3600).")]);
-  const b=parseBoard(state.board), cv=cpuVendor();
-  if(b && b.vendor && cv && b.vendor!==cv) A.push(["warn",t("<b>Your motherboard ("+b.chipset+") is for "+b.vendor+" CPUs, but you picked an "+cv+" CPU.</b> Double-check both.","<b>Tu motherboard ("+b.chipset+") es para CPUs "+b.vendor+", pero escogiste un CPU "+cv+".</b> Revisa los dos.")]);
+function pcAlerts() {
+  const A = [];
+  if (state.win === "10")
+    A.push([
+      "warn",
+      t(
+        "<b>Windows 10 stopped getting security updates on October 14, 2025.</b> If your PC supports it, upgrade to Windows 11 (free).",
+        "<b>Windows 10 dejó de recibir actualizaciones de seguridad el 14 de octubre de 2025.</b> Si tu PC lo soporta, pásate a Windows 11 (es gratis)."
+      ),
+    ]);
+  if (state.disk === "hdd")
+    A.push([
+      "bad",
+      t(
+        "<b>Your games are on a hard drive (HDD).</b> New games (Call of Duty included) need an SSD; on an HDD you get stutters and textures loading late no matter your settings.",
+        "<b>Tus juegos están en un disco duro (HDD).</b> Los juegos nuevos (Call of Duty incluido) necesitan un SSD; en un HDD vas a tener tirones y texturas que cargan tarde, no importa los settings."
+      ),
+    ]);
+  if (state.ramType === "ddr5" && state.ramSpeed && state.ramSpeed < 6000)
+    A.push([
+      "warn",
+      t(
+        "<b>Your RAM is running at " +
+          state.ramSpeed +
+          " MT/s.</b> If your sticks are rated for 6000, enable <b>EXPO</b> (AMD) or <b>XMP</b> (Intel) in the BIOS. It's free performance.",
+        "<b>Tu RAM está corriendo a " +
+          state.ramSpeed +
+          " MT/s.</b> Si tus memorias son de 6000, activa <b>EXPO</b> (AMD) o <b>XMP</b> (Intel) en el BIOS. Es rendimiento gratis."
+      ),
+    ]);
+  if (state.ramType === "ddr4" && state.ramSpeed && state.ramSpeed < 3200)
+    A.push([
+      "warn",
+      t(
+        "<b>Your DDR4 RAM is running at " +
+          state.ramSpeed +
+          " MT/s.</b> Enable <b>XMP/DOCP</b> in the BIOS so it runs at its rated speed (3200–3600).",
+        "<b>Tu RAM DDR4 está corriendo a " +
+          state.ramSpeed +
+          " MT/s.</b> Activa <b>XMP/DOCP</b> en el BIOS para que corra a su velocidad real (3200–3600)."
+      ),
+    ]);
+  const b = parseBoard(state.board),
+    cv = cpuVendor();
+  if (b && b.vendor && cv && b.vendor !== cv)
+    A.push([
+      "warn",
+      t(
+        "<b>Your motherboard (" +
+          b.chipset +
+          ") is for " +
+          b.vendor +
+          " CPUs, but you picked an " +
+          cv +
+          " CPU.</b> Double-check both.",
+        "<b>Tu motherboard (" +
+          b.chipset +
+          ") es para CPUs " +
+          b.vendor +
+          ", pero escogiste un CPU " +
+          cv +
+          ".</b> Revisa los dos."
+      ),
+    ]);
   return A;
 }
 
-// ---------- Internet ----------
-const ISPS = [["xfinity","Xfinity"],["att","AT&T"],["verizon","Verizon Fios"],["spectrum","Spectrum"],["tmobile","T-Mobile Home Internet"],["starlink","Starlink"],["other_isp",null]];
-const ROUTERS = [["isp",null],["eero","eero"],["nest","Google Nest Wifi"],["netgear","NETGEAR (Nighthawk / Orbi)"],["asus","ASUS"],["tplink","TP-Link (Archer / Deco)"],["other_router",null]];
-function ispName(){ const x=ISPS.find(i=>i[0]===state.isp); return x&&x[1] ? x[1] : t("your provider","tu proveedor"); }
+// Internet
+const ISPS = [
+  ["xfinity", "Xfinity"],
+  ["att", "AT&T"],
+  ["verizon", "Verizon Fios"],
+  ["spectrum", "Spectrum"],
+  ["tmobile", "T-Mobile Home Internet"],
+  ["starlink", "Starlink"],
+  ["other_isp", null],
+];
+const ROUTERS = [
+  ["isp", null],
+  ["eero", "eero"],
+  ["nest", "Google Nest Wifi"],
+  ["netgear", "NETGEAR (Nighthawk / Orbi)"],
+  ["asus", "ASUS"],
+  ["tplink", "TP-Link (Archer / Deco)"],
+  ["other_router", null],
+];
+function ispName() {
+  const x = ISPS.find((i) => i[0] === state.isp);
+  return x && x[1] ? x[1] : t("your provider", "tu proveedor");
+}
 
-function internetRows(){
-  const R=[], own = state.router && state.router!=="isp";
+function internetRows() {
+  const R = [],
+    own = state.router && state.router !== "isp";
   // 1) Cable vs Wi-Fi
-  R.push({h:t("Connection","Conexión")});
-  if(state.conn==="wifi") R.push(
-    {where:t("PC → Ethernet cable → router","PC → cable Ethernet → router"), what:t("Play on cable, not Wi‑Fi","Juega por cable, no por Wi‑Fi"), set:t("Cable (Cat 6)","Cable (Cat 6)"), tag:"warn",
-     note:t("The biggest single fix: Wi‑Fi has ping spikes and packet loss even with full bars. A long Cat 6 cable costs about $10–20.","Es el cambio que más ayuda: el Wi‑Fi tiene picos de ping y pierde paquetes aunque tenga buena señal. Un cable Cat 6 largo cuesta unos $10–20.")},
-    {where:t("If you can't run a cable","Si no puedes tirar cable"), what:t("Powerline or MoCA adapters","Adaptadores powerline o MoCA"), set:t("Only if no cable","Solo si no hay cable"),
-     note:t("They use the house's power lines (powerline) or coax (MoCA). About $60–100, so try the cable first. MoCA is usually more stable.","Usan los cables de la luz (powerline) o el coaxial (MoCA). Cuestan unos $60–100, así que prueba el cable primero. MoCA suele ser más estable.")});
-  else R.push({where:"Task Manager (Ctrl+Shift+Esc) → Performance", what:t("Confirm you're on cable","Confirma que estás por cable"), set:t("Shows Ethernet","Dice Ethernet"), note:t("If it says Wi‑Fi, the PC isn't using the cable.","Si dice Wi‑Fi, la PC no está usando el cable.")});
-  if(state.router==="eero"||state.router==="nest"||state.router==="tplink") R.push({where:t("Which mesh unit the PC plugs into","A qué unidad del mesh conectas la PC"), what:t("Mesh systems","Sistemas mesh"), set:t("The closest one, or the main one","La más cercana, o la principal"), note:t("Best is the main unit (the one connected to the modem). A satellite unit still beats Wi‑Fi on the PC.","Lo mejor es la unidad principal (la conectada al módem). Una satélite sigue siendo mejor que el Wi‑Fi en la PC.")});
+  R.push({ h: t("Connection", "Conexión") });
+  if (state.conn === "wifi")
+    R.push(
+      {
+        where: t("PC → Ethernet cable → router", "PC → cable Ethernet → router"),
+        what: t("Play on cable, not Wi‑Fi", "Juega por cable, no por Wi‑Fi"),
+        set: t("Cable (Cat 6)", "Cable (Cat 6)"),
+        tag: "warn",
+        note: t(
+          "The biggest single fix: Wi‑Fi has ping spikes and packet loss even with full bars. A long Cat 6 cable costs about $10–20.",
+          "Es el cambio que más ayuda: el Wi‑Fi tiene picos de ping y pierde paquetes aunque tenga buena señal. Un cable Cat 6 largo cuesta unos $10–20."
+        ),
+      },
+      {
+        where: t("If you can't run a cable", "Si no puedes tirar cable"),
+        what: t("Powerline or MoCA adapters", "Adaptadores powerline o MoCA"),
+        set: t("Only if no cable", "Solo si no hay cable"),
+        note: t(
+          "They use the house's power lines (powerline) or coax (MoCA). About $60–100, so try the cable first. MoCA is usually more stable.",
+          "Usan los cables de la luz (powerline) o el coaxial (MoCA). Cuestan unos $60–100, así que prueba el cable primero. MoCA suele ser más estable."
+        ),
+      }
+    );
+  else
+    R.push({
+      where: "Task Manager (Ctrl+Shift+Esc) → Performance",
+      what: t("Confirm you're on cable", "Confirma que estás por cable"),
+      set: t("Shows Ethernet", "Dice Ethernet"),
+      note: t(
+        "If it says Wi‑Fi, the PC isn't using the cable.",
+        "Si dice Wi‑Fi, la PC no está usando el cable."
+      ),
+    });
+  if (state.router === "eero" || state.router === "nest" || state.router === "tplink")
+    R.push({
+      where: t("Which mesh unit the PC plugs into", "A qué unidad del mesh conectas la PC"),
+      what: t("Mesh systems", "Sistemas mesh"),
+      set: t("The closest one, or the main one", "La más cercana, o la principal"),
+      note: t(
+        "Best is the main unit (the one connected to the modem). A satellite unit still beats Wi‑Fi on the PC.",
+        "Lo mejor es la unidad principal (la conectada al módem). Una satélite sigue siendo mejor que el Wi‑Fi en la PC."
+      ),
+    });
 
   // 2) Double NAT
-  R.push({h:t("Only one router (no double NAT)","Un solo router (sin doble NAT)")},
-   {where:"Command Prompt → tracert -d -h 3 8.8.8.8", what:t("Check for double NAT","Revisa si tienes doble NAT"), set:t("Line 2 = public IP","Línea 2 = IP pública"),
-    note:t("Line 1 is your router. If line 2 is also a private address (10.x.x.x, 192.168.x.x or 172.16–31.x.x), two boxes are acting as routers and the game gives you Moderate or Strict NAT.","La línea 1 es tu router. Si la línea 2 también es una dirección privada (10.x.x.x, 192.168.x.x o 172.16–31.x.x), hay dos equipos haciendo de router y el juego te pone el NAT en Moderate o Strict.")});
-  if(own){
+  R.push(
+    { h: t("Only one router (no double NAT)", "Un solo router (sin doble NAT)") },
+    {
+      where: "Command Prompt → tracert -d -h 3 8.8.8.8",
+      what: t("Check for double NAT", "Revisa si tienes doble NAT"),
+      set: t("Line 2 = public IP", "Línea 2 = IP pública"),
+      note: t(
+        "Line 1 is your router. If line 2 is also a private address (10.x.x.x, 192.168.x.x or 172.16–31.x.x), two boxes are acting as routers and the game gives you Moderate or Strict NAT.",
+        "La línea 1 es tu router. Si la línea 2 también es una dirección privada (10.x.x.x, 192.168.x.x o 172.16–31.x.x), hay dos equipos haciendo de router y el juego te pone el NAT en Moderate o Strict."
+      ),
+    }
+  );
+  if (own) {
     const fix = {
-      xfinity:{where:"http://10.0.0.1 → Gateway → At a Glance → Bridge Mode", set:"Enable", note:t("Log in as admin (password on the gateway's sticker). The gateway's Wi‑Fi turns off and your router becomes the only one. Not available with Xfinity CyberSecure or Xfinity WiFi Extenders. To turn it off later you need a device on cable. If your modem is your own (no Wi‑Fi), skip this.","Entra como admin (la contraseña está en la etiqueta del gateway). El Wi‑Fi del gateway se apaga y tu router queda como el único. No está disponible con Xfinity CyberSecure ni con los Xfinity WiFi Extenders. Para apagarlo después necesitas un equipo conectado por cable. Si el módem es tuyo (sin Wi‑Fi), sáltate esto.")},
-      att:{where:"http://192.168.1.254 → Firewall → IP Passthrough", set:"Allocation Mode: Passthrough · DHCPS-fixed", note:t("Pick your router as the passthrough device (by its MAC address), save and restart. Menu names can change a little by gateway model. You'll need the Device Access Code on the gateway's sticker.","Escoge tu router como el equipo de passthrough (por su MAC address), guarda y reinicia. Los nombres pueden cambiar un poco según el modelo del gateway. Te va a pedir el Device Access Code de la etiqueta del gateway.")},
-      verizon:{where:t("Your router → Ethernet → Fios ONT","Tu router → Ethernet → ONT de Fios"), set:t("Router plugged straight into the ONT","Router conectado directo al ONT"), note:t("Works on internet-only plans. With Fios TV, keep the Verizon router and put yours in bridge / access point mode instead (see the row below).","Funciona en planes de solo internet. Si tienes Fios TV, deja el router de Verizon y pon el tuyo en modo bridge / access point (ver la línea de abajo).")},
-      spectrum:{where:t("Your router → Ethernet → Spectrum modem","Tu router → Ethernet → módem de Spectrum"), set:t("Replace the Spectrum router","Reemplaza el router de Spectrum"), note:t("Spectrum usually gives a separate modem and router. Unplug their router, connect yours to the modem, then restart the modem (unplug it 2 minutes).","Spectrum normalmente da un módem y un router aparte. Desconecta el router de ellos, conecta el tuyo al módem y reinicia el módem (desconéctalo 2 minutos).")},
-      tmobile:{where:t("T-Mobile gateway","Gateway de T-Mobile"), set:t("No bridge mode","No tiene bridge mode"), note:t("The gateway can't be bridged, so a router behind it is always double NAT. Plug the PC straight into the gateway, or put your router in bridge / access point mode (row below).","El gateway no se puede poner en bridge, así que un router detrás siempre queda con doble NAT. Conecta la PC directo al gateway, o pon tu router en modo bridge / access point (línea de abajo).")},
-      starlink:{where:"Starlink app → Settings → Bypass mode", set:"On", note:t("Turns off the Starlink router so yours does the work. To undo it you have to factory reset the Starlink router.","Apaga el router de Starlink para que el tuyo haga el trabajo. Para deshacerlo tienes que hacerle factory reset al router de Starlink.")},
-      other_isp:{where:t("Your provider's modem/gateway settings","Settings del módem/gateway de tu proveedor"), set:"Bridge mode / IP Passthrough", note:t("Search your gateway model with 'bridge mode'. If it doesn't have it, use the row below.","Busca el modelo de tu gateway con 'bridge mode'. Si no lo tiene, usa la línea de abajo.")}
-    }[state.isp||"other_isp"];
-    R.push(Object.assign({what:t("Make your router the only router","Que tu router sea el único")},fix));
-    if(state.router==="eero") R.push({where:"eero app → Settings → Advanced networking → DHCP & NAT", what:t("Other option: eero in bridge mode","Otra opción: eero en bridge mode"), set:t("Only if the step above isn't possible","Solo si no puedes hacer lo de arriba"), note:t("Then the provider's box is the router and eero only does Wi‑Fi. You lose eero Plus features (security, ad blocking, filters).","Así el equipo del proveedor es el router y el eero solo hace el Wi‑Fi. Pierdes las funciones de eero Plus (seguridad, bloqueo de anuncios, filtros).")});
-    else R.push({where:t("Your router's settings → Operation mode","Settings de tu router → modo de operación"), what:t("Other option: your router in access point mode","Otra opción: tu router en modo access point"), set:t("Only if the step above isn't possible","Solo si no puedes hacer lo de arriba"), note:t("Then the provider's box is the only router and yours only does Wi‑Fi.","Así el equipo del proveedor es el único router y el tuyo solo hace el Wi‑Fi.")});
-  } else if(state.router==="isp") R.push({where:t("Only your provider's gateway","Solo el gateway de tu proveedor"), what:t("No double NAT","Sin doble NAT"), set:t("Nothing to do","No tienes que hacer nada"), note:t("With a single box there's only one router. Just check UPnP below.","Con un solo equipo hay un solo router. Solo revisa el UPnP abajo.")});
+      xfinity: {
+        where: "http://10.0.0.1 → Gateway → At a Glance → Bridge Mode",
+        set: "Enable",
+        note: t(
+          "Log in as admin (password on the gateway's sticker). The gateway's Wi‑Fi turns off and your router becomes the only one. Not available with Xfinity CyberSecure or Xfinity WiFi Extenders. To turn it off later you need a device on cable. If your modem is your own (no Wi‑Fi), skip this.",
+          "Entra como admin (la contraseña está en la etiqueta del gateway). El Wi‑Fi del gateway se apaga y tu router queda como el único. No está disponible con Xfinity CyberSecure ni con los Xfinity WiFi Extenders. Para apagarlo después necesitas un equipo conectado por cable. Si el módem es tuyo (sin Wi‑Fi), sáltate esto."
+        ),
+      },
+      att: {
+        where: "http://192.168.1.254 → Firewall → IP Passthrough",
+        set: "Allocation Mode: Passthrough · DHCPS-fixed",
+        note: t(
+          "Pick your router as the passthrough device (by its MAC address), save and restart. Menu names can change a little by gateway model. You'll need the Device Access Code on the gateway's sticker.",
+          "Escoge tu router como el equipo de passthrough (por su MAC address), guarda y reinicia. Los nombres pueden cambiar un poco según el modelo del gateway. Te va a pedir el Device Access Code de la etiqueta del gateway."
+        ),
+      },
+      verizon: {
+        where: t("Your router → Ethernet → Fios ONT", "Tu router → Ethernet → ONT de Fios"),
+        set: t("Router plugged straight into the ONT", "Router conectado directo al ONT"),
+        note: t(
+          "Works on internet-only plans. With Fios TV, keep the Verizon router and put yours in bridge / access point mode instead (see the row below).",
+          "Funciona en planes de solo internet. Si tienes Fios TV, deja el router de Verizon y pon el tuyo en modo bridge / access point (ver la línea de abajo)."
+        ),
+      },
+      spectrum: {
+        where: t("Your router → Ethernet → Spectrum modem", "Tu router → Ethernet → módem de Spectrum"),
+        set: t("Replace the Spectrum router", "Reemplaza el router de Spectrum"),
+        note: t(
+          "Spectrum usually gives a separate modem and router. Unplug their router, connect yours to the modem, then restart the modem (unplug it 2 minutes).",
+          "Spectrum normalmente da un módem y un router aparte. Desconecta el router de ellos, conecta el tuyo al módem y reinicia el módem (desconéctalo 2 minutos)."
+        ),
+      },
+      tmobile: {
+        where: t("T-Mobile gateway", "Gateway de T-Mobile"),
+        set: t("No bridge mode", "No tiene bridge mode"),
+        note: t(
+          "The gateway can't be bridged, so a router behind it is always double NAT. Plug the PC straight into the gateway, or put your router in bridge / access point mode (row below).",
+          "El gateway no se puede poner en bridge, así que un router detrás siempre queda con doble NAT. Conecta la PC directo al gateway, o pon tu router en modo bridge / access point (línea de abajo)."
+        ),
+      },
+      starlink: {
+        where: "Starlink app → Settings → Bypass mode",
+        set: "On",
+        note: t(
+          "Turns off the Starlink router so yours does the work. To undo it you have to factory reset the Starlink router.",
+          "Apaga el router de Starlink para que el tuyo haga el trabajo. Para deshacerlo tienes que hacerle factory reset al router de Starlink."
+        ),
+      },
+      other_isp: {
+        where: t("Your provider's modem/gateway settings", "Settings del módem/gateway de tu proveedor"),
+        set: "Bridge mode / IP Passthrough",
+        note: t(
+          "Search your gateway model with 'bridge mode'. If it doesn't have it, use the row below.",
+          "Busca el modelo de tu gateway con 'bridge mode'. Si no lo tiene, usa la línea de abajo."
+        ),
+      },
+    }[state.isp || "other_isp"];
+    R.push(Object.assign({ what: t("Make your router the only router", "Que tu router sea el único") }, fix));
+    if (state.router === "eero")
+      R.push({
+        where: "eero app → Settings → Advanced networking → DHCP & NAT",
+        what: t("Other option: eero in bridge mode", "Otra opción: eero en bridge mode"),
+        set: t("Only if the step above isn't possible", "Solo si no puedes hacer lo de arriba"),
+        note: t(
+          "Then the provider's box is the router and eero only does Wi‑Fi. You lose eero Plus features (security, ad blocking, filters).",
+          "Así el equipo del proveedor es el router y el eero solo hace el Wi‑Fi. Pierdes las funciones de eero Plus (seguridad, bloqueo de anuncios, filtros)."
+        ),
+      });
+    else
+      R.push({
+        where: t("Your router's settings → Operation mode", "Settings de tu router → modo de operación"),
+        what: t(
+          "Other option: your router in access point mode",
+          "Otra opción: tu router en modo access point"
+        ),
+        set: t("Only if the step above isn't possible", "Solo si no puedes hacer lo de arriba"),
+        note: t(
+          "Then the provider's box is the only router and yours only does Wi‑Fi.",
+          "Así el equipo del proveedor es el único router y el tuyo solo hace el Wi‑Fi."
+        ),
+      });
+  } else if (state.router === "isp")
+    R.push({
+      where: t("Only your provider's gateway", "Solo el gateway de tu proveedor"),
+      what: t("No double NAT", "Sin doble NAT"),
+      set: t("Nothing to do", "No tienes que hacer nada"),
+      note: t(
+        "With a single box there's only one router. Just check UPnP below.",
+        "Con un solo equipo hay un solo router. Solo revisa el UPnP abajo."
+      ),
+    });
 
   // 3) Router settings
-  R.push({h:t("Router settings","Settings del router")});
+  R.push({ h: t("Router settings", "Settings del router") });
   const upnp = {
-    eero:["eero app → Settings → Advanced networking → UPnP", t("On by default; just confirm.","Viene activado; solo confírmalo.")],
-    nest:["Google Home app → Wifi → Settings → Advanced Networking → UPnP", ""],
-    netgear:["http://routerlogin.net → ADVANCED → Advanced Setup → UPnP → Turn UPnP On", t("Orbi and the Nighthawk app can show it in a different place.","En Orbi y en la app Nighthawk puede estar en otro lugar.")],
-    asus:["Router page → WAN → Internet Connection → Basic Config → Enable UPnP", ""],
-    tplink:["Archer: http://tplinkwifi.net → Advanced → NAT Forwarding → UPnP · Deco app → More → Advanced → NAT Forwarding → UPnP", ""],
-    isp:[t("Your gateway's app or settings page → UPnP","App o página de settings del gateway → UPnP"), t("The name and place change by provider.","El nombre y el lugar cambian según el proveedor.")],
-    other_router:[t("Your router's app or settings page → UPnP","App o página de settings del router → UPnP"), ""]
-  }[state.router||"other_router"];
-  R.push({where:upnp[0], what:t("UPnP (gives you Open NAT)","UPnP (te da NAT Open)"), set:"On", note:(upnp[1]?upnp[1]+" ":"")+t("Lets the game open its own ports, so you connect faster and party/chat work.","Deja que el juego abra sus puertos, para que conecte más rápido y el party y el chat funcionen.")});
-  if(state.router==="asus") R.push({where:"Router page → Adaptive QoE → QoS Switch → Gaming Mode", what:t("Prioritize games","Prioridad a los juegos"), set:"On", note:t("Older firmware calls it Adaptive QoS → Games. Helps when someone else at home is streaming or downloading.","En firmware viejo se llama Adaptive QoS → Games. Ayuda cuando alguien más en la casa está viendo videos o bajando cosas.")});
-  else R.push({where:t("Your router → QoS / Smart Queue / SQM (if it has it)","Tu router → QoS / Smart Queue / SQM (si lo tiene)"), what:t("Prioritize games","Prioridad a los juegos"), set:t("Only if the test below gives C or worse","Solo si la prueba de abajo da C o peor"), note:t("Not every router has it. If yours doesn't and the test is bad, ask before buying anything.","No todos los routers lo tienen. Si el tuyo no lo tiene y la prueba sale mal, pregunta antes de comprar algo.")});
+    eero: [
+      "eero app → Settings → Advanced networking → UPnP",
+      t("On by default; just confirm.", "Viene activado; solo confírmalo."),
+    ],
+    nest: ["Google Home app → Wifi → Settings → Advanced Networking → UPnP", ""],
+    netgear: [
+      "http://routerlogin.net → ADVANCED → Advanced Setup → UPnP → Turn UPnP On",
+      t(
+        "Orbi and the Nighthawk app can show it in a different place.",
+        "En Orbi y en la app Nighthawk puede estar en otro lugar."
+      ),
+    ],
+    asus: ["Router page → WAN → Internet Connection → Basic Config → Enable UPnP", ""],
+    tplink: [
+      "Archer: http://tplinkwifi.net → Advanced → NAT Forwarding → UPnP · Deco app → More → Advanced → NAT Forwarding → UPnP",
+      "",
+    ],
+    isp: [
+      t("Your gateway's app or settings page → UPnP", "App o página de settings del gateway → UPnP"),
+      t("The name and place change by provider.", "El nombre y el lugar cambian según el proveedor."),
+    ],
+    other_router: [
+      t("Your router's app or settings page → UPnP", "App o página de settings del router → UPnP"),
+      "",
+    ],
+  }[state.router || "other_router"];
+  R.push({
+    where: upnp[0],
+    what: t("UPnP (gives you Open NAT)", "UPnP (te da NAT Open)"),
+    set: "On",
+    note:
+      (upnp[1] ? upnp[1] + " " : "") +
+      t(
+        "Lets the game open its own ports, so you connect faster and party/chat work.",
+        "Deja que el juego abra sus puertos, para que conecte más rápido y el party y el chat funcionen."
+      ),
+  });
+  if (state.router === "asus")
+    R.push({
+      where: "Router page → Adaptive QoE → QoS Switch → Gaming Mode",
+      what: t("Prioritize games", "Prioridad a los juegos"),
+      set: "On",
+      note: t(
+        "Older firmware calls it Adaptive QoS → Games. Helps when someone else at home is streaming or downloading.",
+        "En firmware viejo se llama Adaptive QoS → Games. Ayuda cuando alguien más en la casa está viendo videos o bajando cosas."
+      ),
+    });
+  else
+    R.push({
+      where: t(
+        "Your router → QoS / Smart Queue / SQM (if it has it)",
+        "Tu router → QoS / Smart Queue / SQM (si lo tiene)"
+      ),
+      what: t("Prioritize games", "Prioridad a los juegos"),
+      set: t("Only if the test below gives C or worse", "Solo si la prueba de abajo da C o peor"),
+      note: t(
+        "Not every router has it. If yours doesn't and the test is bad, ask before buying anything.",
+        "No todos los routers lo tienen. Si el tuyo no lo tiene y la prueba sale mal, pregunta antes de comprar algo."
+      ),
+    });
 
   // 4) Test
-  R.push({h:t("Test it","Pruébalo")},
-   {where:t("Google: Waveform bufferbloat test","Google: Waveform bufferbloat test"), what:t("Ping under load","Ping con la red ocupada"), set:t("Grade A or B","Nota A o B"), note:t("C or worse means your ping jumps when someone at home uses the internet. That's what QoS fixes.","C o peor quiere decir que el ping se dispara cuando alguien en la casa usa el internet. Eso es lo que arregla el QoS.")},
-   {where:t("In the game → network / telemetry settings","En el juego → settings de red / telemetría"), what:t("NAT type and packet loss","Tipo de NAT y pérdida de paquetes"), set:t("NAT Open · 0% packet loss","NAT Open · 0% de pérdida"), note:t("Packet loss on cable with everything above done = call your provider.","Si pierdes paquetes por cable después de hacer todo esto, llama a tu proveedor.")},
-   {where:t("Before you play","Antes de jugar"), what:t("Pause big downloads","Pausa las descargas grandes"), set:t("Launchers, OneDrive/iCloud, Windows Update","Launchers, OneDrive/iCloud, Windows Update"), note:t("Speed matters less than you think: 20–30 Mbps is plenty for online games.","La velocidad importa menos de lo que crees: 20–30 Mbps sobran para jugar en línea.")},
-   {where:t("Don't bother","No pierdas el tiempo"), what:t("Changing DNS, 'game boosters', gaming VPNs","Cambiar el DNS, 'game boosters', VPNs para gaming"), set:t("Skip","Sáltalo"), note:t("They don't lower your in-game ping.","No te bajan el ping en el juego.")});
+  R.push(
+    { h: t("Test it", "Pruébalo") },
+    {
+      where: t("Google: Waveform bufferbloat test", "Google: Waveform bufferbloat test"),
+      what: t("Ping under load", "Ping con la red ocupada"),
+      set: t("Grade A or B", "Nota A o B"),
+      note: t(
+        "C or worse means your ping jumps when someone at home uses the internet. That's what QoS fixes.",
+        "C o peor quiere decir que el ping se dispara cuando alguien en la casa usa el internet. Eso es lo que arregla el QoS."
+      ),
+    },
+    {
+      where: t("In the game → network / telemetry settings", "En el juego → settings de red / telemetría"),
+      what: t("NAT type and packet loss", "Tipo de NAT y pérdida de paquetes"),
+      set: t("NAT Open · 0% packet loss", "NAT Open · 0% de pérdida"),
+      note: t(
+        "Packet loss on cable with everything above done = call your provider.",
+        "Si pierdes paquetes por cable después de hacer todo esto, llama a tu proveedor."
+      ),
+    },
+    {
+      where: t("Before you play", "Antes de jugar"),
+      what: t("Pause big downloads", "Pausa las descargas grandes"),
+      set: t("Launchers, OneDrive/iCloud, Windows Update", "Launchers, OneDrive/iCloud, Windows Update"),
+      note: t(
+        "Speed matters less than you think: 20–30 Mbps is plenty for online games.",
+        "La velocidad importa menos de lo que crees: 20–30 Mbps sobran para jugar en línea."
+      ),
+    },
+    {
+      where: t("Don't bother", "No pierdas el tiempo"),
+      what: t(
+        "Changing DNS, 'game boosters', gaming VPNs",
+        "Cambiar el DNS, 'game boosters', VPNs para gaming"
+      ),
+      set: t("Skip", "Sáltalo"),
+      note: t("They don't lower your in-game ping.", "No te bajan el ping en el juego."),
+    }
+  );
   return R;
 }
-function internetAlerts(){
-  const A=[];
-  if(state.isp==="tmobile"||state.isp==="starlink") A.push(["info",t("<b>"+ispName()+" usually shares one public IP among many customers (CGNAT).</b> You may see Moderate NAT even with everything set right. It's the provider, not your setup.","<b>"+ispName()+" normalmente comparte una IP pública entre muchos clientes (CGNAT).</b> Puede que te salga NAT Moderate aunque todo esté bien configurado. Es el proveedor, no tu equipo.")]);
+function internetAlerts() {
+  const A = [];
+  if (state.isp === "tmobile" || state.isp === "starlink")
+    A.push([
+      "info",
+      t(
+        "<b>" +
+          ispName() +
+          " usually shares one public IP among many customers (CGNAT).</b> You may see Moderate NAT even with everything set right. It's the provider, not your setup.",
+        "<b>" +
+          ispName() +
+          " normalmente comparte una IP pública entre muchos clientes (CGNAT).</b> Puede que te salga NAT Moderate aunque todo esté bien configurado. Es el proveedor, no tu equipo."
+      ),
+    ]);
   return A;
 }
 
-// ---------- BIOS (safe settings only: no overclocking, no voltages) ----------
-function isRaptorLake(){ return /Intel Core i[579]-1[34]\d{3}/.test(state.cpu||""); }
-function biosRows(){
-  const b=parseBoard(state.board), brand=b&&b.brand, cv=cpuVendor()||(b&&b.vendor);
-  const prof = cv==="AMD" ? "EXPO" : cv==="Intel" ? "XMP" : "EXPO / XMP";
-  const nv=(state.gpu||"").startsWith("NVIDIA");
-  const R=[];
+// BIOS (safe settings only: no overclocking, no voltages)
+function isRaptorLake() {
+  return /Intel Core i[579]-1[34]\d{3}/.test(state.cpu || "");
+}
+function biosRows() {
+  const b = parseBoard(state.board),
+    brand = b && b.brand,
+    cv = cpuVendor() || (b && b.vendor);
+  const prof = cv === "AMD" ? "EXPO" : cv === "Intel" ? "XMP" : "EXPO / XMP";
+  const nv = (state.gpu || "").startsWith("NVIDIA");
+  const R = [];
   // How to get in
-  R.push({h:t("Before you start","Antes de empezar")},
-   {where:t("Restart the PC and tap Delete","Reinicia la PC y dale a Delete varias veces"), what:t("Enter the BIOS","Entrar al BIOS"), set:brand==="ASRock"?"Delete / F2":"Delete",
-    note:(brand==="ASUS"?t("It opens in EZ Mode; F7 switches to Advanced Mode. ","Abre en EZ Mode; F7 cambia a Advanced Mode. "):"")+t("F10 saves and restarts.","F10 guarda y reinicia.")},
-   {where:t("If the PC doesn't start after a change","Si la PC no prende después de un cambio"), what:t("Your safety net","Tu red de seguridad"), set:"Clear CMOS", tag:"warn",
-    note:t("Use the Clear CMOS button on the back (if it has one) or the jumper in the manual. It puts the BIOS back to defaults. Change one thing at a time so you know what caused it.","Usa el botón Clear CMOS de atrás (si tiene) o el jumper del manual. Pone el BIOS en default. Cambia una cosa a la vez para saber qué fue.")});
+  R.push(
+    { h: t("Before you start", "Antes de empezar") },
+    {
+      where: t("Restart the PC and tap Delete", "Reinicia la PC y dale a Delete varias veces"),
+      what: t("Enter the BIOS", "Entrar al BIOS"),
+      set: brand === "ASRock" ? "Delete / F2" : "Delete",
+      note:
+        (brand === "ASUS"
+          ? t(
+              "It opens in EZ Mode; F7 switches to Advanced Mode. ",
+              "Abre en EZ Mode; F7 cambia a Advanced Mode. "
+            )
+          : "") + t("F10 saves and restarts.", "F10 guarda y reinicia."),
+    },
+    {
+      where: t("If the PC doesn't start after a change", "Si la PC no prende después de un cambio"),
+      what: t("Your safety net", "Tu red de seguridad"),
+      set: "Clear CMOS",
+      tag: "warn",
+      note: t(
+        "Use the Clear CMOS button on the back (if it has one) or the jumper in the manual. It puts the BIOS back to defaults. Change one thing at a time so you know what caused it.",
+        "Usa el botón Clear CMOS de atrás (si tiene) o el jumper del manual. Pone el BIOS en default. Cambia una cosa a la vez para saber qué fue."
+      ),
+    }
+  );
   // RAM profile
   const ram = {
-    ASUS:["EZ Mode → "+prof+" → Enabled  ·  Advanced (F7) → Ai Tweaker → Ai Overclock Tuner → "+prof+" I", t("If your kit is the other type (XMP on AMD or EXPO on Intel), pick DOCP.","Si tus memorias son del otro tipo (XMP en AMD o EXPO en Intel), escoge DOCP.")],
-    MSI:["EZ Mode → Memory → "+prof+" Profile 1  ·  Advanced → OC → DRAM Settings → A-XMP / EXPO → Profile 1", ""],
-    Gigabyte:["Tweaker → Extreme Memory Profile (X.M.P.) → Profile 1", t("On AMD boards it can say EXPO.","En boards AMD puede decir EXPO.")],
-    ASRock:["OC Tweaker → DRAM Configuration → Load "+prof+" Setting → Profile 1", t("EZ Mode also has it under DRAM Information.","En EZ Mode también está en DRAM Information.")]
-  }[brand] || [t("Look for "+prof+" (EZ Mode) or the memory / overclocking tab","Busca "+prof+" (EZ Mode) o la pestaña de memoria / overclocking"), t("Put your motherboard on the left to see the exact menu.","Pon tu motherboard a la izquierda para ver el menú exacto.")];
-  R.push({h:t("RAM at its rated speed","RAM a su velocidad real")},
-   {where:ram[0], what:prof+t(" profile"," (perfil de memoria)"), set:"Profile 1 / "+prof+" I", note:(ram[1]?ram[1]+" ":"")+t("Check after: Task Manager → Performance → Memory → Speed should match your kit. If the PC won't start, Clear CMOS.","Revisa después: Task Manager → Performance → Memory → Speed tiene que ser la de tus memorias. Si la PC no prende, Clear CMOS.")},
-   {where:"Task Manager → Performance → Memory → Slots used", what:t("Dual channel","Dual channel"), set:t("2 sticks in the right slots","2 memorias en los slots correctos"), note:t("With 2 sticks on a 4-slot board, they usually go in the 2nd and 4th slot from the CPU (A2/B2). Check your manual.","Con 2 memorias en una board de 4 slots, normalmente van en el 2do y 4to slot desde el CPU (A2/B2). Revisa tu manual.")});
+    ASUS: [
+      "EZ Mode → " + prof + " → Enabled  ·  Advanced (F7) → Ai Tweaker → Ai Overclock Tuner → " + prof + " I",
+      t(
+        "If your kit is the other type (XMP on AMD or EXPO on Intel), pick DOCP.",
+        "Si tus memorias son del otro tipo (XMP en AMD o EXPO en Intel), escoge DOCP."
+      ),
+    ],
+    MSI: [
+      "EZ Mode → Memory → " +
+        prof +
+        " Profile 1  ·  Advanced → OC → DRAM Settings → A-XMP / EXPO → Profile 1",
+      "",
+    ],
+    Gigabyte: [
+      "Tweaker → Extreme Memory Profile (X.M.P.) → Profile 1",
+      t("On AMD boards it can say EXPO.", "En boards AMD puede decir EXPO."),
+    ],
+    ASRock: [
+      "OC Tweaker → DRAM Configuration → Load " + prof + " Setting → Profile 1",
+      t("EZ Mode also has it under DRAM Information.", "En EZ Mode también está en DRAM Information."),
+    ],
+  }[brand] || [
+    t(
+      "Look for " + prof + " (EZ Mode) or the memory / overclocking tab",
+      "Busca " + prof + " (EZ Mode) o la pestaña de memoria / overclocking"
+    ),
+    t(
+      "Put your motherboard on the left to see the exact menu.",
+      "Pon tu motherboard a la izquierda para ver el menú exacto."
+    ),
+  ];
+  R.push(
+    { h: t("RAM at its rated speed", "RAM a su velocidad real") },
+    {
+      where: ram[0],
+      what: prof + t(" profile", " (perfil de memoria)"),
+      set: "Profile 1 / " + prof + " I",
+      note:
+        (ram[1] ? ram[1] + " " : "") +
+        t(
+          "Check after: Task Manager → Performance → Memory → Speed should match your kit. If the PC won't start, Clear CMOS.",
+          "Revisa después: Task Manager → Performance → Memory → Speed tiene que ser la de tus memorias. Si la PC no prende, Clear CMOS."
+        ),
+    },
+    {
+      where: "Task Manager → Performance → Memory → Slots used",
+      what: t("Dual channel", "Dual channel"),
+      set: t("2 sticks in the right slots", "2 memorias en los slots correctos"),
+      note: t(
+        "With 2 sticks on a 4-slot board, they usually go in the 2nd and 4th slot from the CPU (A2/B2). Check your manual.",
+        "Con 2 memorias en una board de 4 slots, normalmente van en el 2do y 4to slot desde el CPU (A2/B2). Revisa tu manual."
+      ),
+    }
+  );
   // Resizable BAR
   const rebar = {
-    ASUS:["EZ Mode → Resize BAR → On", t("If it won't turn on: Boot → Launch CSM → Disabled.","Si no se activa: Boot → Launch CSM → Disabled.")],
-    ASRock:["Boot → CSM → Disabled, then Advanced → Chipset Configuration → Above 4G Decoding → Enabled → C.A.M. → Enabled", t("ASRock calls it C.A.M. (Clever Access Memory).","ASRock le dice C.A.M. (Clever Access Memory).")],
-    MSI:["Settings → Advanced → PCI Subsystem Settings → Above 4G memory + Re-Size BAR Support → Enabled", t("CSM must be off. If you don't see it there, search the manual for 'Re-Size BAR'.","El CSM tiene que estar apagado. Si no lo ves ahí, busca 'Re-Size BAR' en el manual.")],
-    Gigabyte:["Settings → IO Ports → Above 4G Decoding + Re-Size BAR Support → Enabled", t("CSM must be off (Boot tab). If you don't see it there, search the manual for 'Re-Size BAR'.","El CSM tiene que estar apagado (pestaña Boot). Si no lo ves ahí, busca 'Re-Size BAR' en el manual.")]
-  }[brand] || [t("Turn CSM off, then Above 4G Decoding + Re-Size BAR Support → Enabled","Apaga el CSM y después Above 4G Decoding + Re-Size BAR Support → Enabled"), t("AMD calls it Smart Access Memory; ASRock, C.A.M.","AMD le dice Smart Access Memory; ASRock, C.A.M.")];
-  R.push({h:"Resizable BAR"},
-   {where:nv?"NVIDIA Control Panel → Help → System Information → Resizable BAR":"GPU-Z → Resizable BAR", what:t("Check first: maybe it's already on","Revisa primero: puede que ya esté activado"), set:t("Yes / Enabled = skip this part","Yes / Enabled = sáltate esta parte")},
-   {where:"Win+R → msinfo32 → BIOS Mode", what:t("Must say UEFI before touching CSM","Tiene que decir UEFI antes de tocar el CSM"), set:"UEFI", tag:"warn",
-    note:t("If it says Legacy, STOP: turning CSM off will make the PC not find Windows. Leave Resizable BAR alone.","Si dice Legacy, PARA: si apagas el CSM la PC no va a encontrar Windows. Deja el Resizable BAR quieto.")},
-   {where:rebar[0], what:t("Turn on Resizable BAR","Activa el Resizable BAR"), set:"On", note:rebar[1]+" "+t("Older cards (before RTX 30 / RX 6000) don't support it.","Las tarjetas viejas (antes de RTX 30 / RX 6000) no lo soportan.")});
+    ASUS: [
+      "EZ Mode → Resize BAR → On",
+      t(
+        "If it won't turn on: Boot → Launch CSM → Disabled.",
+        "Si no se activa: Boot → Launch CSM → Disabled."
+      ),
+    ],
+    ASRock: [
+      "Boot → CSM → Disabled, then Advanced → Chipset Configuration → Above 4G Decoding → Enabled → C.A.M. → Enabled",
+      t("ASRock calls it C.A.M. (Clever Access Memory).", "ASRock le dice C.A.M. (Clever Access Memory)."),
+    ],
+    MSI: [
+      "Settings → Advanced → PCI Subsystem Settings → Above 4G memory + Re-Size BAR Support → Enabled",
+      t(
+        "CSM must be off. If you don't see it there, search the manual for 'Re-Size BAR'.",
+        "El CSM tiene que estar apagado. Si no lo ves ahí, busca 'Re-Size BAR' en el manual."
+      ),
+    ],
+    Gigabyte: [
+      "Settings → IO Ports → Above 4G Decoding + Re-Size BAR Support → Enabled",
+      t(
+        "CSM must be off (Boot tab). If you don't see it there, search the manual for 'Re-Size BAR'.",
+        "El CSM tiene que estar apagado (pestaña Boot). Si no lo ves ahí, busca 'Re-Size BAR' en el manual."
+      ),
+    ],
+  }[brand] || [
+    t(
+      "Turn CSM off, then Above 4G Decoding + Re-Size BAR Support → Enabled",
+      "Apaga el CSM y después Above 4G Decoding + Re-Size BAR Support → Enabled"
+    ),
+    t("AMD calls it Smart Access Memory; ASRock, C.A.M.", "AMD le dice Smart Access Memory; ASRock, C.A.M."),
+  ];
+  R.push(
+    { h: "Resizable BAR" },
+    {
+      where: nv
+        ? "NVIDIA Control Panel → Help → System Information → Resizable BAR"
+        : "GPU-Z → Resizable BAR",
+      what: t("Check first: maybe it's already on", "Revisa primero: puede que ya esté activado"),
+      set: t("Yes / Enabled = skip this part", "Yes / Enabled = sáltate esta parte"),
+    },
+    {
+      where: "Win+R → msinfo32 → BIOS Mode",
+      what: t("Must say UEFI before touching CSM", "Tiene que decir UEFI antes de tocar el CSM"),
+      set: "UEFI",
+      tag: "warn",
+      note: t(
+        "If it says Legacy, STOP: turning CSM off will make the PC not find Windows. Leave Resizable BAR alone.",
+        "Si dice Legacy, PARA: si apagas el CSM la PC no va a encontrar Windows. Deja el Resizable BAR quieto."
+      ),
+    },
+    {
+      where: rebar[0],
+      what: t("Turn on Resizable BAR", "Activa el Resizable BAR"),
+      set: "On",
+      note:
+        rebar[1] +
+        " " +
+        t(
+          "Older cards (before RTX 30 / RX 6000) don't support it.",
+          "Las tarjetas viejas (antes de RTX 30 / RX 6000) no lo soportan."
+        ),
+    }
+  );
   // BIOS update
-  const flash = {ASUS:"Tool → ASUS EZ Flash", MSI:"M-FLASH", Gigabyte:"Q-Flash", ASRock:"Instant Flash"}[brand];
-  R.push({h:t("BIOS update","Actualizar el BIOS")},
-   {where:t("msinfo32 → BIOS Version/Date","msinfo32 → BIOS Version/Date"), what:t("When to update","Cuándo actualizar"), set:t("Older than ~1 year, or problems","Más de ~1 año, o si tienes problemas"), note: isRaptorLake() ? t("Your Intel 13th/14th gen CPU needs a BIOS with Intel's stability fix (microcode 0x12F or newer). Do this one.","Tu CPU Intel de 13ra/14ta gen necesita un BIOS con el arreglo de estabilidad de Intel (microcode 0x12F o más nuevo). Este sí hazlo.") : t("If everything works fine, you don't have to.","Si todo funciona bien, no tienes que hacerlo."), tag:isRaptorLake()?"warn":""},
-   {where:(flash?flash+t(" (in the BIOS)"," (en el BIOS)")+" · ":"")+t("download from the maker's support page for your exact model","bájalo de la página de soporte del fabricante, de tu modelo exacto"), what:t("How","Cómo"), set:t("USB drive (FAT32)","USB (FAT32)"), tag:"warn",
-    note:t("Never turn off the PC while it updates. It resets your BIOS settings, so turn EXPO/XMP and Resizable BAR on again after. Skip beta versions.","Nunca apagues la PC mientras actualiza. Te resetea los settings del BIOS, así que vuelve a activar EXPO/XMP y Resizable BAR después. No uses versiones beta.")});
+  const flash = {
+    ASUS: "Tool → ASUS EZ Flash",
+    MSI: "M-FLASH",
+    Gigabyte: "Q-Flash",
+    ASRock: "Instant Flash",
+  }[brand];
+  R.push(
+    { h: t("BIOS update", "Actualizar el BIOS") },
+    {
+      where: t("msinfo32 → BIOS Version/Date", "msinfo32 → BIOS Version/Date"),
+      what: t("When to update", "Cuándo actualizar"),
+      set: t("Older than ~1 year, or problems", "Más de ~1 año, o si tienes problemas"),
+      note: isRaptorLake()
+        ? t(
+            "Your Intel 13th/14th gen CPU needs a BIOS with Intel's stability fix (microcode 0x12F or newer). Do this one.",
+            "Tu CPU Intel de 13ra/14ta gen necesita un BIOS con el arreglo de estabilidad de Intel (microcode 0x12F o más nuevo). Este sí hazlo."
+          )
+        : t("If everything works fine, you don't have to.", "Si todo funciona bien, no tienes que hacerlo."),
+      tag: isRaptorLake() ? "warn" : "",
+    },
+    {
+      where:
+        (flash ? flash + t(" (in the BIOS)", " (en el BIOS)") + " · " : "") +
+        t(
+          "download from the maker's support page for your exact model",
+          "bájalo de la página de soporte del fabricante, de tu modelo exacto"
+        ),
+      what: t("How", "Cómo"),
+      set: t("USB drive (FAT32)", "USB (FAT32)"),
+      tag: "warn",
+      note: t(
+        "Never turn off the PC while it updates. It resets your BIOS settings, so turn EXPO/XMP and Resizable BAR on again after. Skip beta versions.",
+        "Nunca apagues la PC mientras actualiza. Te resetea los settings del BIOS, así que vuelve a activar EXPO/XMP y Resizable BAR después. No uses versiones beta."
+      ),
+    }
+  );
   // Leave alone
-  R.push({h:t("Leave alone","No lo toques")},
-   {where:t("Overclocking, PBO, undervolting, voltages","Overclock, PBO, undervolt, voltajes"), what:t("Not part of this guide","No es parte de esta guía"), set:"Auto", note:t("Small gains, real risk of crashes or damage. Everything above is safe; this isn't.","Ganas poco y te arriesgas a que se cuelgue o se dañe algo. Todo lo de arriba es seguro; esto no.")});
+  R.push(
+    { h: t("Leave alone", "No lo toques") },
+    {
+      where: t("Overclocking, PBO, undervolting, voltages", "Overclock, PBO, undervolt, voltajes"),
+      what: t("Not part of this guide", "No es parte de esta guía"),
+      set: "Auto",
+      note: t(
+        "Small gains, real risk of crashes or damage. Everything above is safe; this isn't.",
+        "Ganas poco y te arriesgas a que se cuelgue o se dañe algo. Todo lo de arriba es seguro; esto no."
+      ),
+    }
+  );
   return R;
 }
-function biosAlerts(){
-  const A=[], b=parseBoard(state.board);
-  if(!b||!b.brand) A.push(["info",t("<b>Add your motherboard on the left</b> to see the exact menus for ASUS, MSI, Gigabyte or ASRock. Without it you get the general names.","<b>Pon tu motherboard a la izquierda</b> para ver los menús exactos de ASUS, MSI, Gigabyte o ASRock. Sin eso te salen los nombres generales.")]);
-  A.push(["info",t("Menu names change a little between BIOS versions. If something isn't where it says, search your manual for that setting's name.","Los nombres de los menús cambian un poco entre versiones del BIOS. Si algo no está donde dice, busca el nombre del setting en el manual.")]);
+function biosAlerts() {
+  const A = [],
+    b = parseBoard(state.board);
+  if (!b || !b.brand)
+    A.push([
+      "info",
+      t(
+        "<b>Add your motherboard on the left</b> to see the exact menus for ASUS, MSI, Gigabyte or ASRock. Without it you get the general names.",
+        "<b>Pon tu motherboard a la izquierda</b> para ver los menús exactos de ASUS, MSI, Gigabyte o ASRock. Sin eso te salen los nombres generales."
+      ),
+    ]);
+  A.push([
+    "info",
+    t(
+      "Menu names change a little between BIOS versions. If something isn't where it says, search your manual for that setting's name.",
+      "Los nombres de los menús cambian un poco entre versiones del BIOS. Si algo no está donde dice, busca el nombre del setting en el manual."
+    ),
+  ]);
   return A;
 }
 
-// ---------- Advanced (opt-in, at your own risk) ----------
-function isRyzenCO(){ return /AMD Ryzen \d (5\d{3}|7\d{3}|9\d{3})/.test(state.cpu||"") && !/Ryzen \d 5\d{3}G|Ryzen \d 8\d{3}G/.test(state.cpu||""); }
-function advancedRows(){
-  const g=state.gpu||"", nv=g.startsWith("NVIDIA"), amdG=g.startsWith("AMD"), cv=cpuVendor();
-  const b=parseBoard(state.board), brand=b&&b.brand;
-  const R=[];
+// Advanced (opt-in, at your own risk)
+function isRyzenCO() {
+  return (
+    /AMD Ryzen \d (5\d{3}|7\d{3}|9\d{3})/.test(state.cpu || "") &&
+    !/Ryzen \d 5\d{3}G|Ryzen \d 8\d{3}G/.test(state.cpu || "")
+  );
+}
+function advancedRows() {
+  const g = state.gpu || "",
+    nv = g.startsWith("NVIDIA"),
+    amdG = g.startsWith("AMD"),
+    cv = cpuVendor();
+  const b = parseBoard(state.board),
+    brand = b && b.brand;
+  const R = [];
   // 1) GPU: one-click, the vendor tests it for you
-  R.push({h:t("Graphics card: automatic (lowest risk)","Tarjeta de video: automático (lo menos riesgoso)")});
-  if(nv) R.push(
-    {where:"NVIDIA App → Performance → Automatic tuning", what:t("NVIDIA tests your card and applies a stable overclock","NVIDIA prueba tu tarjeta y le pone un overclock estable"), set:"On",
-     note:t("Takes a while (the screen may flicker); don't game during the scan. It re-checks itself every month. Turn it off to go back to stock.","Se tarda un rato (la pantalla puede parpadear); no juegues mientras escanea. Se revisa sola cada mes. Apágalo para volver a como venía.")},
-    {where:"NVIDIA App → Performance → Performance Limits", what:t("Power / temperature sliders","Sliders de energía / temperatura"), set:t("Leave them alone","No los toques"), note:t("They change the card right away, even with automatic tuning off. More heat and power for little gain.","Cambian la tarjeta al instante, aunque el automatic tuning esté apagado. Más calor y consumo por poca ganancia.")});
-  else if(amdG) R.push(
-    {where:"AMD Software: Adrenalin → Performance → Tuning → GPU", what:t("Automatic tuning","Tuning automático"), set:"Undervolt GPU", note:t("Lower voltage, same clocks: cooler and often a bit faster. 'Overclock GPU' also exists but gives less. Skip 'Overclock VRAM'. Pick Default to undo.","Menos voltaje, misma velocidad: más fría y muchas veces un poco más rápida. También está 'Overclock GPU' pero da menos. No uses 'Overclock VRAM'. Escoge Default para deshacerlo.")});
-  else R.push({where:g?t("Intel Graphics Software","Intel Graphics Software"):t("Pick your graphics card on the left","Escoge tu tarjeta a la izquierda"), what:t("No automatic tuning recommended here","Aquí no recomendamos tuning automático"), set:t("Leave at default","Déjalo en default")});
+  R.push({
+    h: t("Graphics card: automatic (lowest risk)", "Tarjeta de video: automático (lo menos riesgoso)"),
+  });
+  if (nv)
+    R.push(
+      {
+        where: "NVIDIA App → Performance → Automatic tuning",
+        what: t(
+          "NVIDIA tests your card and applies a stable overclock",
+          "NVIDIA prueba tu tarjeta y le pone un overclock estable"
+        ),
+        set: "On",
+        note: t(
+          "Takes a while (the screen may flicker); don't game during the scan. It re-checks itself every month. Turn it off to go back to stock.",
+          "Se tarda un rato (la pantalla puede parpadear); no juegues mientras escanea. Se revisa sola cada mes. Apágalo para volver a como venía."
+        ),
+      },
+      {
+        where: "NVIDIA App → Performance → Performance Limits",
+        what: t("Power / temperature sliders", "Sliders de energía / temperatura"),
+        set: t("Leave them alone", "No los toques"),
+        note: t(
+          "They change the card right away, even with automatic tuning off. More heat and power for little gain.",
+          "Cambian la tarjeta al instante, aunque el automatic tuning esté apagado. Más calor y consumo por poca ganancia."
+        ),
+      }
+    );
+  else if (amdG)
+    R.push({
+      where: "AMD Software: Adrenalin → Performance → Tuning → GPU",
+      what: t("Automatic tuning", "Tuning automático"),
+      set: "Undervolt GPU",
+      note: t(
+        "Lower voltage, same clocks: cooler and often a bit faster. 'Overclock GPU' also exists but gives less. Skip 'Overclock VRAM'. Pick Default to undo.",
+        "Menos voltaje, misma velocidad: más fría y muchas veces un poco más rápida. También está 'Overclock GPU' pero da menos. No uses 'Overclock VRAM'. Escoge Default para deshacerlo."
+      ),
+    });
+  else
+    R.push({
+      where: g
+        ? t("Intel Graphics Software", "Intel Graphics Software")
+        : t("Pick your graphics card on the left", "Escoge tu tarjeta a la izquierda"),
+      what: t("No automatic tuning recommended here", "Aquí no recomendamos tuning automático"),
+      set: t("Leave at default", "Déjalo en default"),
+    });
 
   // 2) CPU
-  R.push({h:t("Processor","Procesador")});
-  if(cv==="AMD" && isRyzenCO()){
-    const co = {
-      ASUS:"Advanced (F7) → Ai Tweaker → Precision Boost Overdrive → Curve Optimizer → All Cores",
-      MSI:"Overclocking → Advanced CPU Configuration → AMD Overclocking → Precision Boost Overdrive → Advanced → Curve Optimizer"
-    }[brand] || t("BIOS → AMD Overclocking / Precision Boost Overdrive → Curve Optimizer → All Cores","BIOS → AMD Overclocking / Precision Boost Overdrive → Curve Optimizer → All Cores");
+  R.push({ h: t("Processor", "Procesador") });
+  if (cv === "AMD" && isRyzenCO()) {
+    const co =
+      {
+        ASUS: "Advanced (F7) → Ai Tweaker → Precision Boost Overdrive → Curve Optimizer → All Cores",
+        MSI: "Overclocking → Advanced CPU Configuration → AMD Overclocking → Precision Boost Overdrive → Advanced → Curve Optimizer",
+      }[brand] ||
+      t(
+        "BIOS → AMD Overclocking / Precision Boost Overdrive → Curve Optimizer → All Cores",
+        "BIOS → AMD Overclocking / Precision Boost Overdrive → Curve Optimizer → All Cores"
+      );
     R.push(
-     {where:co, what:t("Curve Optimizer (undervolt): runs cooler, can hold boost a bit longer","Curve Optimizer (undervolt): corre más frío y puede sostener la velocidad un poco más"), set:t("Sign: Negative · Magnitude: 10","Sign: Negative · Magnitude: 10"), tag:"warn",
-      note:(brand==="ASUS"||brand==="MSI"?"":t("Gigabyte and ASRock put it under their AMD Overclocking / PBO menu; check your manual. ","Gigabyte y ASRock lo ponen en su menú de AMD Overclocking / PBO; revisa tu manual. "))+t("Start at 10. Only negative, never positive. Leave every other PBO option on Auto.","Empieza en 10. Solo negativo, nunca positivo. Deja todo lo demás de PBO en Auto.")},
-     {where:t("After each change","Después de cada cambio"), what:t("Test before going further","Prueba antes de seguir"), set:t("10 → 15 → 20 (max 30)","10 → 15 → 20 (máximo 30)"),
-      note:t("Run Cinebench R23 for 10 minutes, then CoreCycler (tests one core at a time, leave it a few hours), then play normally for several days. Light use and idle can crash too, not just heavy loads.","Corre Cinebench R23 por 10 minutos, después CoreCycler (prueba un núcleo a la vez, déjalo unas horas), y después juega normal varios días. También se puede colgar sin estar haciendo nada pesado, no solo con carga.")},
-     {where:"Event Viewer → Windows Logs → System → WHEA-Logger", what:t("Signs it's too much","Señales de que te pasaste"), set:t("Back off 5","Baja 5"),
-      note:t("Crashes, random restarts, games closing, or WHEA-Logger errors here = go back 5 (e.g. from 20 to 15). If it won't boot, Clear CMOS.","Crashes, reinicios solos, juegos que se cierran o errores de WHEA-Logger aquí = baja 5 (ej. de 20 a 15). Si no prende, Clear CMOS.")});
-  } else if(cv==="Intel") R.push({where:t("BIOS → CPU / power settings","BIOS → settings de CPU / energía"), what:t("No CPU tuning for Intel in this guide","Esta guía no ajusta CPUs Intel"), set:isRaptorLake()?"Intel Default Settings":"Auto",
-     note:isRaptorLake()?t("On 13th/14th gen, keep Intel's default power profile and an updated BIOS. Undervolting or raising limits here is where the instability problems came from.","En 13ra/14ta gen, deja el perfil de energía default de Intel y el BIOS al día. Bajar voltaje o subir límites aquí es de donde vinieron los problemas de estabilidad."):t("Gains in games are small and it's easy to make the PC unstable.","En juegos se gana poco y es fácil dejar la PC inestable.")});
-  else R.push({where:t("Pick your CPU on the left","Escoge tu CPU a la izquierda"), what:t("CPU tuning depends on your processor","El ajuste del CPU depende de tu procesador"), set:"—"});
+      {
+        where: co,
+        what: t(
+          "Curve Optimizer (undervolt): runs cooler, can hold boost a bit longer",
+          "Curve Optimizer (undervolt): corre más frío y puede sostener la velocidad un poco más"
+        ),
+        set: t("Sign: Negative · Magnitude: 10", "Sign: Negative · Magnitude: 10"),
+        tag: "warn",
+        note:
+          (brand === "ASUS" || brand === "MSI"
+            ? ""
+            : t(
+                "Gigabyte and ASRock put it under their AMD Overclocking / PBO menu; check your manual. ",
+                "Gigabyte y ASRock lo ponen en su menú de AMD Overclocking / PBO; revisa tu manual. "
+              )) +
+          t(
+            "Start at 10. Only negative, never positive. Leave every other PBO option on Auto.",
+            "Empieza en 10. Solo negativo, nunca positivo. Deja todo lo demás de PBO en Auto."
+          ),
+      },
+      {
+        where: t("After each change", "Después de cada cambio"),
+        what: t("Test before going further", "Prueba antes de seguir"),
+        set: t("10 → 15 → 20 (max 30)", "10 → 15 → 20 (máximo 30)"),
+        note: t(
+          "Run Cinebench R23 for 10 minutes, then CoreCycler (tests one core at a time, leave it a few hours), then play normally for several days. Light use and idle can crash too, not just heavy loads.",
+          "Corre Cinebench R23 por 10 minutos, después CoreCycler (prueba un núcleo a la vez, déjalo unas horas), y después juega normal varios días. También se puede colgar sin estar haciendo nada pesado, no solo con carga."
+        ),
+      },
+      {
+        where: "Event Viewer → Windows Logs → System → WHEA-Logger",
+        what: t("Signs it's too much", "Señales de que te pasaste"),
+        set: t("Back off 5", "Baja 5"),
+        note: t(
+          "Crashes, random restarts, games closing, or WHEA-Logger errors here = go back 5 (e.g. from 20 to 15). If it won't boot, Clear CMOS.",
+          "Crashes, reinicios solos, juegos que se cierran o errores de WHEA-Logger aquí = baja 5 (ej. de 20 a 15). Si no prende, Clear CMOS."
+        ),
+      }
+    );
+  } else if (cv === "Intel")
+    R.push({
+      where: t("BIOS → CPU / power settings", "BIOS → settings de CPU / energía"),
+      what: t("No CPU tuning for Intel in this guide", "Esta guía no ajusta CPUs Intel"),
+      set: isRaptorLake() ? "Intel Default Settings" : "Auto",
+      note: isRaptorLake()
+        ? t(
+            "On 13th/14th gen, keep Intel's default power profile and an updated BIOS. Undervolting or raising limits here is where the instability problems came from.",
+            "En 13ra/14ta gen, deja el perfil de energía default de Intel y el BIOS al día. Bajar voltaje o subir límites aquí es de donde vinieron los problemas de estabilidad."
+          )
+        : t(
+            "Gains in games are small and it's easy to make the PC unstable.",
+            "En juegos se gana poco y es fácil dejar la PC inestable."
+          ),
+    });
+  else
+    R.push({
+      where: t("Pick your CPU on the left", "Escoge tu CPU a la izquierda"),
+      what: t("CPU tuning depends on your processor", "El ajuste del CPU depende de tu procesador"),
+      set: "—",
+    });
 
   // 3) Rules
-  R.push({h:t("Rules","Reglas")},
-   {where:t("One change at a time","Un cambio a la vez"), what:t("So you know what broke it","Así sabes qué fue lo que lo rompió"), set:t("Always","Siempre")},
-   {where:t("Temperatures while testing","Temperaturas mientras pruebas"), what:t("Watch them (HWiNFO, or the vendor's overlay)","Vigílalas (HWiNFO, o el overlay de la marca)"), set:t("CPU under ~85°C · GPU under ~80°C","CPU bajo ~85°C · GPU bajo ~80°C"), note:t("Rough comfort zones, not limits. If it gets hotter than before you started, undo the change.","Zonas cómodas aproximadas, no límites. Si se calienta más que antes de empezar, deshaz el cambio.")});
+  R.push(
+    { h: t("Rules", "Reglas") },
+    {
+      where: t("One change at a time", "Un cambio a la vez"),
+      what: t("So you know what broke it", "Así sabes qué fue lo que lo rompió"),
+      set: t("Always", "Siempre"),
+    },
+    {
+      where: t("Temperatures while testing", "Temperaturas mientras pruebas"),
+      what: t("Watch them (HWiNFO, or the vendor's overlay)", "Vigílalas (HWiNFO, o el overlay de la marca)"),
+      set: t("CPU under ~85°C · GPU under ~80°C", "CPU bajo ~85°C · GPU bajo ~80°C"),
+      note: t(
+        "Rough comfort zones, not limits. If it gets hotter than before you started, undo the change.",
+        "Zonas cómodas aproximadas, no límites. Si se calienta más que antes de empezar, deshaz el cambio."
+      ),
+    }
+  );
   return R;
 }
-function advancedGateHtml(){
-  return '<div class="alert bad" style="margin:4px 0 12px">'+t(
-    "<b>This part is at your own risk.</b> These changes can make your PC crash or restart, and results change from chip to chip. AMD's warranty doesn't cover damage from overclocking, PBO included. In games it usually gives a few percent, much less than everything in the other tabs. Do those first.",
-    "<b>Esta parte es a tu riesgo.</b> Estos cambios pueden hacer que la PC se cuelgue o se reinicie, y el resultado cambia de un chip a otro. La garantía de AMD no cubre daños por overclock, PBO incluido. En juegos normalmente da un pequeño porcentaje, mucho menos que todo lo de las otras pestañas. Haz eso primero.")+
-    '</div><button type="button" class="copy" id="advOk" style="margin:0">'+t("I understand, show me","Entiendo, enséñamelo")+'</button>';
+function advancedGateHtml() {
+  return (
+    '<div class="alert bad" style="margin:4px 0 12px">' +
+    t(
+      "<b>This part is at your own risk.</b> These changes can make your PC crash or restart, and results change from chip to chip. AMD's warranty doesn't cover damage from overclocking, PBO included. In games it usually gives a few percent, much less than everything in the other tabs. Do those first.",
+      "<b>Esta parte es a tu riesgo.</b> Estos cambios pueden hacer que la PC se cuelgue o se reinicie, y el resultado cambia de un chip a otro. La garantía de AMD no cubre daños por overclock, PBO incluido. En juegos normalmente da un pequeño porcentaje, mucho menos que todo lo de las otras pestañas. Haz eso primero."
+    ) +
+    '</div><button type="button" class="copy" id="advOk" style="margin:0">' +
+    t("I understand, show me", "Entiendo, enséñamelo") +
+    "</button>"
+  );
 }
