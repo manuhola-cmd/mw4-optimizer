@@ -7,7 +7,7 @@ A free guide to get more FPS out of your PC, based on the hardware you actually 
 
 Includes step-by-step help to find your specs (motherboard, chipset, RAM speed, Windows, disk), plus one PowerShell command that shows them all.
 
-Made by Sofrito (WOLF Pack).
+Made by Sofrito.
 
 Live: https://manuhola-cmd.github.io/mw4-optimizer/
 
