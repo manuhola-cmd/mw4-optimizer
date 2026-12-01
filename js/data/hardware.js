@@ -21,6 +21,7 @@ const GPUS = [
   ["NVIDIA RTX 3060 Ti", 8, 68],
   ["NVIDIA RTX 3060", 12, 52],
   ["NVIDIA RTX 2070 Super", 8, 56],
+  ["NVIDIA RTX 2070", 8, 50],
   ["NVIDIA RTX 2060", 6, 40],
   ["NVIDIA GTX 1660 Super", 6, 32],
   ["AMD RX 9070 XT", 16, 133],
