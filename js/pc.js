@@ -496,15 +496,27 @@ function pcAlerts() {
 }
 
 // Internet
+// third field is the country group shown in the dropdown
 const ISPS = [
-  ["xfinity", "Xfinity"],
-  ["att", "AT&T"],
-  ["verizon", "Verizon Fios"],
-  ["spectrum", "Spectrum"],
-  ["tmobile", "T-Mobile Home Internet"],
-  ["starlink", "Starlink"],
-  ["other_isp", null],
+  ["xfinity", "Xfinity", "us"],
+  ["att", "AT&T", "us"],
+  ["verizon", "Verizon Fios", "us"],
+  ["spectrum", "Spectrum", "us"],
+  ["tmobile", "T-Mobile Home Internet", "us"],
+  ["rogers", "Rogers", "ca"],
+  ["bell", "Bell", "ca"],
+  ["bt", "BT", "uk"],
+  ["virgin", "Virgin Media", "uk"],
+  ["sky", "Sky", "uk"],
+  ["starlink", "Starlink", "any"],
+  ["other_isp", null, "any"],
 ];
+const ISP_GROUPS = {
+  us: ["United States", "Estados Unidos"],
+  ca: ["Canada", "Canadá"],
+  uk: ["United Kingdom", "Reino Unido"],
+  any: ["Any country", "Cualquier país"],
+};
 const ROUTERS = [
   ["isp", null],
   ["eero", "eero"],
@@ -628,6 +640,46 @@ function internetRows() {
         note: t(
           "Turns off the Starlink router so yours does the work. To undo it you have to factory reset the Starlink router.",
           "Apaga el router de Starlink para que el tuyo haga el trabajo. Para deshacerlo tienes que hacerle factory reset al router de Starlink."
+        ),
+      },
+      rogers: {
+        where: "http://10.0.0.1 → Gateway → At a Glance → Bridge Mode",
+        set: "Enable",
+        note: t(
+          "Log in as admin (password on the gateway's sticker) and wait about 90 seconds. The gateway's Wi‑Fi and WiFi Boost Pods turn off and only one of its Ethernet ports keeps working. If your Rogers TV boxes use the gateway's Wi‑Fi, don't bridge: use the row below instead.",
+          "Entra como admin (la contraseña está en la etiqueta del gateway) y espera unos 90 segundos. El Wi‑Fi del gateway y los WiFi Boost Pods se apagan, y solo uno de sus puertos Ethernet sigue funcionando. Si tus cajas de TV de Rogers usan el Wi‑Fi del gateway, no lo pongas en bridge: usa la línea de abajo."
+        ),
+      },
+      bell: {
+        where: t("Hub settings page: http://192.168.2.1", "Página de settings del hub: http://192.168.2.1"),
+        set: "Advanced DMZ: On → " + t("pick your router", "escoge tu router"),
+        note: t(
+          "The Giga Hub has no bridge mode; Advanced DMZ is the closest thing. Turn off the hub's Wi‑Fi and leave your router's internet login blank (automatic IP). If it drops, reboot both. Check that your Fibe TV boxes still work. Another way: enter your Bell 'b1' username and password in your router as PPPoE.",
+          "El Giga Hub no tiene bridge mode; lo más parecido es Advanced DMZ. Apaga el Wi‑Fi del hub y deja en blanco el login de internet de tu router (IP automática). Si se cae, reinicia los dos. Revisa que las cajas de Fibe TV sigan funcionando. Otra forma: pon tu usuario 'b1' y la contraseña de Bell en tu router como PPPoE."
+        ),
+      },
+      virgin: {
+        where: "http://192.168.0.1 → Super Hub → Modem Mode → Enable Modem Mode → Apply Changes",
+        set: "Modem Mode",
+        note: t(
+          "Use the settings password on the base of the Hub, not the Wi‑Fi one. Works on Hub 3, 4 and 5 (not 5x). After that the Hub is at 192.168.100.1. Intelligent WiFi and Pods stop working until you turn it off.",
+          "Usa la contraseña de settings que está en la base del Hub, no la del Wi‑Fi. Funciona en el Hub 3, 4 y 5 (no en el 5x). Después el Hub queda en 192.168.100.1. El Intelligent WiFi y los Pods dejan de funcionar hasta que lo apagues."
+        ),
+      },
+      bt: {
+        where: t("Your router → Internet / WAN settings", "Tu router → settings de Internet / WAN"),
+        set: "PPPoE · bthomehub@btbroadband.com · " + t("password: BT", "contraseña: BT"),
+        note: t(
+          "The BT hub has no bridge mode, so your router replaces it. Full Fibre: plug your router straight into the fibre box (ONT). Part fibre needs a router with a VDSL modem and VLAN 101. If you need the BT phone service, keep the hub and use the row below.",
+          "El hub de BT no tiene bridge mode, así que tu router lo reemplaza. Full Fibre: conecta tu router directo a la caja de fibra (ONT). Part fibre necesita un router con módem VDSL y VLAN 101. Si usas el teléfono de BT, deja el hub y usa la línea de abajo."
+        ),
+      },
+      sky: {
+        where: t("Your router → Internet / WAN settings", "Tu router → settings de Internet / WAN"),
+        set: "Automatic IP + DHCP Option 61",
+        note: t(
+          "Sky hubs have no modem mode, so your router replaces the hub, and it has to support DHCP Option 61 (most ASUS and NETGEAR do). Sky's help forum explains how to get your Option 61 login. You lose the Sky Talk landline; if you need it, keep the hub and use the row below.",
+          "Los hubs de Sky no tienen modo módem, así que tu router reemplaza el hub y tiene que aceptar DHCP Option 61 (la mayoría de ASUS y NETGEAR lo aceptan). En el foro de ayuda de Sky explican cómo sacar tu login de Option 61. Pierdes el teléfono de Sky Talk; si lo necesitas, deja el hub y usa la línea de abajo."
         ),
       },
       other_isp: {

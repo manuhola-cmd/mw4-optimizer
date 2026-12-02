@@ -81,7 +81,23 @@ function fillNet() {
       "</option>" +
       list.map(([v, n]) => '<option value="' + v + '">' + (n || blank[v]) + "</option>").join("");
   };
-  opt($("isp"), ISPS, { other_isp: t("Other", "Otro") });
+  // providers grouped by country
+  $("isp").innerHTML =
+    '<option value="">' +
+    t("Select…", "Seleccionar…") +
+    "</option>" +
+    Object.entries(ISP_GROUPS)
+      .map(
+        ([g, label]) =>
+          '<optgroup label="' +
+          t(label[0], label[1]) +
+          '">' +
+          ISPS.filter((i) => i[2] === g)
+            .map(([v, n]) => '<option value="' + v + '">' + (n || t("Other", "Otro")) + "</option>")
+            .join("") +
+          "</optgroup>"
+      )
+      .join("");
   opt($("router"), ROUTERS, {
     isp: t("Only my provider's gateway", "Solo el gateway de mi proveedor"),
     other_router: t("Other", "Otro"),
@@ -650,11 +666,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.11.28.6";
+const VERSION = "2026.12.02.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "2 dic",
+          "Me están entrando de otros países, así que añadí Rogers y Bell (Canadá), y BT, Virgin Media y Sky (Reino Unido) en la parte de internet. También la RTX 2070, que alguien no la encontraba.",
+        ],
         [
           "28 nov",
           'Le cambié el look, le puse un logo y la sección de por qué la hice. También metí los avisos que no eran urgentes en un "Más info", que eso parecía un manual.',
@@ -677,6 +697,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 2",
+          "People are showing up from other countries, so I added Rogers and Bell (Canada), and BT, Virgin Media and Sky (UK) to the internet section. Also the RTX 2070, because someone couldn't find it.",
+        ],
         [
           "Nov 28",
           'New look, a logo and a section on why I made this. I also moved the non-urgent notes into "More info", it was reading like a manual.',
