@@ -23,7 +23,7 @@ function P(tr, a, b, c, d) {
 }
 function upscaler() {
   const g = state.gpu || "";
-  return g.startsWith("NVIDIA") ? "NVIDIA DLSS" : g.startsWith("Intel") ? "Intel XeSS" : "AMD FSR";
+  return hasDLSS() ? "NVIDIA DLSS" : g.startsWith("Intel") ? "Intel XeSS" : "AMD FSR";
 }
 function upPreset(tr) {
   return P(tr, "Quality", "Quality", "Balanced", +state.res === 2160 ? "Ultra Performance" : "Performance");

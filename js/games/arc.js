@@ -41,9 +41,9 @@ GAMES.arc = {
       ],
       [
         "Resolution Scaling Method",
-        nv ? "NVIDIA DLSS" : "AMD FSR 3",
+        hasDLSS() ? "NVIDIA DLSS" : "AMD FSR 3",
         "—",
-        nv ? t("DLSS model: CNN (lighter).", "Modelo de DLSS: CNN (más liviano).") : "",
+        hasDLSS() ? t("DLSS model: CNN (lighter).", "Modelo de DLSS: CNN (más liviano).") : "",
       ],
       [t("Upscaling quality", "Calidad del upscaler"), upPreset(tr), "—", "", L(tr)],
       ["Frame Generation", "Off", "—", t("Adds input lag.", "Añade input lag.")],
@@ -158,7 +158,7 @@ GAMES.arc = {
       ),
     ]);
     return {
-      stats: betaStats(tr, (nv ? "NVIDIA DLSS" : "AMD FSR 3") + " " + trV(upPreset(tr))),
+      stats: betaStats(tr, (hasDLSS() ? "NVIDIA DLSS" : "AMD FSR 3") + " " + trV(upPreset(tr))),
       alerts: A,
       rows: { display, graphics, other },
     };
