@@ -305,8 +305,8 @@ const NOTE_ES = {
   "The in-game DLSS handles it": "El DLSS del juego se encarga",
   "Fewer stutters while the game compiles shaders": "Menos stutters cuando el juego compila shaders",
   "You already use DLSS": "Ya usas DLSS",
-  "Newest DLSS model: sharper, costs a few FPS (you have room)":
-    "Modelo de DLSS más nuevo: más nítido, cuesta algunos FPS (te sobran)",
+  "Newest DLSS model: sharper, costs a few FPS":
+    "Modelo de DLSS más nuevo: más nítido, cuesta algunos FPS",
   "Don't force the newest model: it costs FPS. The in-game DLSS Model setting handles it":
     "No fuerces el modelo más nuevo: cuesta FPS. El ajuste DLSS Model del juego se encarga",
   "Adds input lag": "Añade input lag",

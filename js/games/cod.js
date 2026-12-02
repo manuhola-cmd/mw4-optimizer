@@ -39,9 +39,25 @@ function startLevels() {
   if (!hasDLSS()) s.dlssm = 1; // DLSS model only exists on RTX cards
   return s;
 }
-// DLSS/FSR Quality looks closer to native the higher the resolution
-function upCost() {
+// Visual costs that depend on the PC
+function setCosts() {
+  // DLSS/FSR Quality looks closer to native the higher the resolution
   KNOBS.up.c[0] = { 1080: 4, 1440: 2, 2160: 1 }[state.res];
+}
+// On RTX 50, Transformer at a lower preset beats CNN at a higher one.
+// My 5060 Ti: Transformer + Performance holds 140–142, CNN + Balanced ~135.
+// So on those cards CNN is the last thing to drop, after everything else.
+function cnnLast() {
+  return /^NVIDIA RTX 50/.test(state.gpu || "");
+}
+
+// is there anything besides the DLSS model left to lower?
+function canLowerOther(L) {
+  return KEYS.some((k) => {
+    if (k === "dlssm") return false;
+    const max = k === "up" && +state.res !== 2160 ? 3 : KNOBS[k].lv.length - 1;
+    return L[k] < max;
+  });
 }
 
 function gpuFps(base, L) {
@@ -70,7 +86,7 @@ function estimate() {
   const target = Math.max(30, state.hz || 60);
   const cpuLimited = cpuCap < target;
   const lo = cpuLimited ? Math.floor(cpuCap) : target; // aim: meta … meta+5
-  upCost();
+  setCosts();
   const start = startLevels(),
     L = Object.assign({}, start);
   const eff = (L2) => Math.min(gpuFps(base, L2), cpuCap);
@@ -85,6 +101,7 @@ function estimate() {
         i = L[k];
       if (i >= K.lv.length - 1) return;
       if (k === "up" && i >= 3 && +state.res !== 2160) return; // Ultra Performance only looks OK at 4K
+      if (k === "dlssm" && cnnLast() && canLowerOther(L)) return;
       const T = Object.assign({}, L);
       T[k] = i + 1;
       const f = eff(T),
@@ -343,7 +360,7 @@ function build(e) {
               "DLSS Override – Model Presets",
               "Latest",
               "Default",
-              "Newest DLSS model: sharper, costs a few FPS (you have room)",
+              "Newest DLSS model: sharper, costs a few FPS",
             ]
           : [
               "DLSS Override – Model Presets",
