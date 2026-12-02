@@ -67,8 +67,8 @@ GAMES.fortnite = {
     else
       graphics = [
         ["Quality Presets", "Custom", "—"],
-        ["Anti-Aliasing & Super Resolution", nv ? "NVIDIA DLSS" : "TSR", "—"],
-        [nv ? "NVIDIA DLSS" : "Temporal Super Resolution", upPreset(tr), "—", "", L(tr)],
+        ["Anti-Aliasing & Super Resolution", hasDLSS() ? "NVIDIA DLSS" : "TSR", "—"],
+        [hasDLSS() ? "NVIDIA DLSS" : "Temporal Super Resolution", upPreset(tr), "—", "", L(tr)],
         ["3D Resolution", "100%", "—"],
         [
           "Nanite Virtualized Geometry",
@@ -129,7 +129,7 @@ GAMES.fortnite = {
         tr,
         perf
           ? t("Performance mode", "Modo Performance")
-          : (nv ? "NVIDIA DLSS" : "TSR") + " " + trV(upPreset(tr))
+          : (hasDLSS() ? "NVIDIA DLSS" : "TSR") + " " + trV(upPreset(tr))
       ),
       alerts: A,
       rows: { display, graphics },

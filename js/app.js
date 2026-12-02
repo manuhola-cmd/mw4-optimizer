@@ -673,7 +673,7 @@ function newsHtml() {
     ? [
         [
           "2 dic",
-          "Me están entrando de otros países, así que añadí Rogers y Bell (Canadá), y BT, Virgin Media y Sky (Reino Unido) en la parte de internet. También la RTX 2070, que alguien no la encontraba.",
+          "Me están entrando de otros países, así que añadí Rogers y Bell (Canadá), y BT, Virgin Media y Sky (Reino Unido) en la parte de internet. También la RTX 2070 y la serie GTX 10 (1060 a 1080 Ti), pa los que se pasan de consola con una PC usada. Las GTX no tienen DLSS, así que el app les pone FSR.",
         ],
         [
           "28 nov",
@@ -699,7 +699,7 @@ function newsHtml() {
     : [
         [
           "Dec 2",
-          "People are showing up from other countries, so I added Rogers and Bell (Canada), and BT, Virgin Media and Sky (UK) to the internet section. Also the RTX 2070, because someone couldn't find it.",
+          "People are showing up from other countries, so I added Rogers and Bell (Canada), and BT, Virgin Media and Sky (UK) to the internet section. Also the RTX 2070 and the GTX 10 series (1060 to 1080 Ti), for people coming over from console with a used PC. GTX cards don't have DLSS, so the app gives them FSR instead.",
         ],
         [
           "Nov 28",

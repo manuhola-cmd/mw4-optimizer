@@ -36,7 +36,7 @@ const KEYS = Object.keys(KNOBS);
 function startLevels() {
   const s = {};
   KEYS.forEach((k) => (s[k] = 0));
-  if (!(state.gpu || "").startsWith("NVIDIA")) s.dlssm = 1; // DLSS model only exists on NVIDIA
+  if (!hasDLSS()) s.dlssm = 1; // DLSS model only exists on RTX cards
   return s;
 }
 // DLSS/FSR Quality looks closer to native the higher the resolution
@@ -141,10 +141,11 @@ function build(e) {
   const L = e.L,
     lv = (k) => KNOBS[k].lv[L[k]];
   const nv = state.gpu.startsWith("NVIDIA"),
+    dl = hasDLSS(),
     intel = state.gpu.startsWith("Intel");
-  const upName = nv ? "NVIDIA DLSS" : intel ? "Intel XeSS" : "AMD FSR";
+  const upName = dl ? "NVIDIA DLSS" : intel ? "Intel XeSS" : "AMD FSR";
   const upMode = {
-    aa: nv ? "DLAA (native quality)" : "Native AA",
+    aa: dl ? "DLAA (native quality)" : "Native AA",
     q: "Quality",
     b: "Balanced",
     p: "Performance",
@@ -240,7 +241,7 @@ function build(e) {
     ["Ray Tracing", "Off", "Off"],
     ["Advanced Quality Settings", "See «Advanced Quality» tab", "—"],
     ["Resolution Scaling Technique", upName + " → " + upMode, "Filmic SMAA T2X", "", low("up")],
-    ...(nv
+    ...(dl
       ? [
           [
             "NVIDIA DLSS Model",
@@ -334,7 +335,7 @@ function build(e) {
     ["Inverted Flashbang", "On", "Off"],
   ];
   // COD-only NVIDIA App profile (global driver settings live in the "Your PC" section)
-  const nvapp = nv
+  const nvapp = dl
     ? [
         ["#NVIDIA App → Graphics → Program Settings → Call of Duty"],
         lv("dlssm") === "Transformer"
@@ -401,7 +402,7 @@ GAMES.cod = {
       ["view", "View", "Vista"],
       ["iface", "Interface", "Interfaz"],
     ];
-    if (state.gpu.startsWith("NVIDIA")) T.push(["nvapp", "NVIDIA App", "NVIDIA App"]);
+    if (hasDLSS()) T.push(["nvapp", "NVIDIA App", "NVIDIA App"]);
     return T;
   },
   compute() {
@@ -510,12 +511,12 @@ GAMES.cod = {
         "<b>This is a starting point.</b> Still under " +
           e.target +
           "? Lower the <b>DLSS/upscaler</b> one step" +
-          (nv ? ", then <b>DLSS Model → CNN</b>" : "") +
+          (hasDLSS() ? ", then <b>DLSS Model → CNN</b>" : "") +
           ", then <b>Shader Quality → Low</b>, then <b>Texture Resolution → Normal</b>. One at a time, play a match after each. And do <b>Your PC → Before you play</b> first, that's where I found most of my FPS.",
         "<b>Esto es un punto de partida.</b> ¿Todavía no llegas a " +
           e.target +
           "? Baja el <b>DLSS/upscaler</b> un paso" +
-          (nv ? ", después <b>DLSS Model → CNN</b>" : "") +
+          (hasDLSS() ? ", después <b>DLSS Model → CNN</b>" : "") +
           ", después <b>Shader Quality → Low</b> y después <b>Texture Resolution → Normal</b>. Uno a la vez, y juega una partida después de cada uno. Y haz primero <b>Tu PC → Antes de jugar</b>, que ahí fue donde yo encontré la mayoría de mis FPS."
       ),
     ]);

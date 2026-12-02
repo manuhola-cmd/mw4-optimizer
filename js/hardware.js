@@ -35,6 +35,10 @@ function parseBoard(raw) {
     socket: chip ? chip[2] : null,
   };
 }
+// DLSS needs an RTX card; GTX cards use FSR instead
+function hasDLSS() {
+  return /^NVIDIA RTX/.test(state.gpu || "");
+}
 function cpuVendor() {
   return (state.cpu || "").startsWith("AMD") ? "AMD" : (state.cpu || "").startsWith("Intel") ? "Intel" : null;
 }
