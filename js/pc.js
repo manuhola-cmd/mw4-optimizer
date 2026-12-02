@@ -286,7 +286,8 @@ function driverRows() {
       ["Shader Cache Size", "Unlimited", "Driver Default", "Fewer stutters while the game compiles shaders"],
       ["Image Scaling", "Off", "Off", "Use the game's DLSS instead"],
       ["Monitor Technology", state.vrr ? "G-SYNC Compatible" : "Fixed Refresh", "—"],
-      ["Preferred Refresh Rate", "Highest available", "Application-controlled"],
+      // NVIDIA hides this one when G-SYNC is on, and it isn't needed then
+      ...(state.vrr ? [] : [["Preferred Refresh Rate", "Highest available", "Application-controlled"]]),
       ["#NVIDIA Control Panel → Display"],
       [
         "Set up G-SYNC",
