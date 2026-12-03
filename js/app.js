@@ -547,6 +547,7 @@ function run() {
 const THANKS = [
   ["Chimi", "RTX 5060 · Warzone"],
   ["MBP", "RTX 2070 Super · Warzone"],
+  ["ElCompay", "RTX 5060 Ti · Warzone"],
 ];
 function aboutHtml() {
   const es = state.lang === "es";
