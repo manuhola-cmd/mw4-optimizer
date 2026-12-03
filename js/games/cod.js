@@ -180,7 +180,7 @@ function estimate() {
     start,
     fps,
     lowered,
-    cpuLimited,
+    cpuLimited: cpuLimited && !maxed, // if the GPU can't even reach the CPU's ceiling, the GPU is the limit
     maxed,
     look: lookLevel(L, start),
     reached: eff(L) >= lo,
