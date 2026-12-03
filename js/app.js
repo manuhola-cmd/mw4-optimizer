@@ -601,8 +601,8 @@ function aboutHtml() {
     "</p>" +
     '<p class="note" style="font-size:12.5px">' +
     t(
-      "I count visits with GoatCounter (no cookies, no personal data) so I know if people are using this. The specs you enter stay in your browser.",
-      "Cuento las visitas con GoatCounter (sin cookies ni datos personales) pa saber si la gente la está usando. Las specs que pones se quedan en tu navegador."
+      "Nothing you enter here is saved or sent anywhere. Everything stays on your own device.",
+      "Nada de lo que pones aquí se guarda ni se envía a ningún lado. Todo se queda en tu propio equipo."
     ) +
     "</p></div></div>"
   );
