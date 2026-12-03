@@ -666,11 +666,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.02.1";
+const VERSION = "2026.12.03.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "3 dic",
+          "El app no es solo de FPS. Arriba ahora sale tu meta (los Hz de tu monitor), cómo se va a ver el juego y, más chiquito, el estimado de FPS. Si tu PC no llega a los Hz de tu monitor, ya no te pone todo en el piso: busca lo máximo que puede sin que el juego se vea mal.",
+        ],
         [
           "2 dic",
           "Me están entrando de otros países, así que añadí Rogers y Bell (Canadá), y BT, Virgin Media y Sky (Reino Unido) en la parte de internet. También la RTX 2070 y la serie GTX 10 (1060 a 1080 Ti), pa los que se pasan de consola con una PC usada. Las GTX no tienen DLSS, así que el app les pone FSR. Y en las RTX 50 ahora deja el DLSS en Transformer y baja otras cosas primero: en mi 5060 Ti, Transformer en Performance me da 140–142 y CNN en Balanced me daba ~135.",
@@ -697,6 +701,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 3",
+          "The app isn't just about FPS. The top now shows your goal (your monitor's Hz), how the game will look and, smaller, the FPS estimate. If your PC can't reach your monitor's Hz, it no longer puts everything on the floor: it goes for the most it can while the game still looks good.",
+        ],
         [
           "Dec 2",
           "People are showing up from other countries, so I added Rogers and Bell (Canada), and BT, Virgin Media and Sky (UK) to the internet section. Also the RTX 2070 and the GTX 10 series (1060 to 1080 Ti), for people coming over from console with a used PC. GTX cards don't have DLSS, so the app gives them FSR instead. And on RTX 50 cards the app now keeps DLSS on Transformer and lowers other stuff first: on my 5060 Ti, Transformer on Performance gives me 140–142 and CNN on Balanced gave me ~135.",

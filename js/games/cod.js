@@ -77,21 +77,10 @@ function fovGpu() {
 function fovCpu() {
   return 1 - (fovClamp() - 105) * 0.0015;
 } // 120 ≈ -2%
-function estimate() {
-  const g = GPUS.find((x) => x[0] === state.gpu) || GPUS[0],
-    c = CPUS.find((x) => x[0] === state.cpu) || CPUS[0];
-  const vram = g[1],
-    base = g[2] * CAL * RES_F[state.res] * (state.mode === "wz" ? 0.9 : 1) * fovGpu();
-  const cpuCap = c[1] * (state.mode === "mp" ? 1.3 : 1) * ramFactor() * fovCpu();
-  const target = Math.max(30, state.hz || 60);
-  const cpuLimited = cpuCap < target;
-  const lo = cpuLimited ? Math.floor(cpuCap) : target; // aim: meta … meta+5
-  setCosts();
-  const start = startLevels(),
-    L = Object.assign({}, start);
-  const eff = (L2) => Math.min(gpuFps(base, L2), cpuCap);
-
-  // 1) lower settings until we reach the meta (cheapest visual loss first)
+// Lower settings until we reach `lo` (cheapest visual loss first),
+// then give back quality while staying at or above it (most visible first).
+function lowerTo(lo, start, eff) {
+  const L = Object.assign({}, start);
   let guard = 0;
   while (eff(L) < lo && guard++ < 100) {
     let bestReach = null,
@@ -117,7 +106,6 @@ function estimate() {
     else if (bestRatio) L[bestRatio.k]++;
     else break;
   }
-  // 2) tighten: give back quality while staying ≥ meta (most valuable visuals first)
   let changed = true;
   guard = 0;
   while (changed && guard++ < 100) {
@@ -135,6 +123,44 @@ function estimate() {
       }
     }
   }
+  return L;
+}
+
+// How much of the look we gave up: sum of the visual cost of every step lowered.
+function lookLevel(L, start) {
+  let cost = 0;
+  KEYS.forEach((k) => {
+    for (let i = start[k]; i < L[k]; i++) cost += KNOBS[k].c[i];
+  });
+  return cost;
+}
+
+// Cards tested on a real PC. Everything else is scaled from these.
+const CALIBRATED = ["NVIDIA RTX 5060 Ti 16GB"];
+
+function estimate() {
+  const g = GPUS.find((x) => x[0] === state.gpu) || GPUS[0],
+    c = CPUS.find((x) => x[0] === state.cpu) || CPUS[0];
+  const vram = g[1],
+    base = g[2] * CAL * RES_F[state.res] * (state.mode === "wz" ? 0.9 : 1) * fovGpu();
+  const cpuCap = c[1] * (state.mode === "mp" ? 1.3 : 1) * ramFactor() * fovCpu();
+  const target = Math.max(30, state.hz || 60);
+  const cpuLimited = cpuCap < target;
+  const want = cpuLimited ? Math.floor(cpuCap) : target;
+  setCosts();
+  const start = startLevels();
+  const eff = (L2) => Math.min(gpuFps(base, L2), cpuCap);
+
+  // First try to hit the monitor (or the CPU's ceiling).
+  let lo = want,
+    L = lowerTo(lo, start, eff);
+  // Can't get there even with everything low? Then don't wreck the look for a few frames:
+  // aim a bit under the most this PC can do, and give back what looks good and costs little.
+  const maxed = eff(L) < lo;
+  if (maxed) {
+    lo = Math.floor(eff(L) * 0.9);
+    L = lowerTo(lo, start, eff);
+  }
   const fps = Math.round(eff(L));
   const lowered = KEYS.filter((k) => L[k] > start[k]);
   return {
@@ -149,6 +175,8 @@ function estimate() {
     fps,
     lowered,
     cpuLimited,
+    maxed,
+    look: lookLevel(L, start),
     reached: eff(L) >= lo,
     gpuBound: gpuFps(base, L) < cpuCap,
   };
@@ -425,38 +453,40 @@ GAMES.cod = {
   compute() {
     const e = estimate(),
       b = build(e),
-      over = e.fps - e.target,
       nv = state.gpu.startsWith("NVIDIA");
+    const lookName =
+      e.look <= 15 ? t("High", "Alto") : e.look <= 45 ? t("Balanced", "Equilibrado") : t("Competitive", "Competitivo");
+    const calibrated = CALIBRATED.includes(state.gpu);
     const stats = {
-      fps: "~" + e.fps,
-      fpsOk: e.reached && !e.cpuLimited,
-      fpsSub: e.cpuLimited
+      // card 1: the goal
+      cap: e.cpuLimited ? "~" + Math.floor(e.cpuCap) : e.maxed ? t("Max", "Máx") : b.cap,
+      capSub: e.cpuLimited
         ? t(
-            "Your CPU tops out at ~" + Math.floor(e.cpuCap) + " here; target " + e.target,
-            "Tu CPU no pasa de ~" + Math.floor(e.cpuCap) + " aquí; meta " + e.target
+            "Your CPU tops out around here, under your " + e.target + " Hz",
+            "Tu CPU llega hasta aquí, por debajo de tus " + e.target + " Hz"
           )
-        : e.reached
-          ? t("Target ", "Meta ") +
-            e.target +
-            " · " +
-            (over >= 0 ? "+" : "") +
-            over +
-            t(" headroom", " de colchón")
-          : t(
-              "Can't reach " + e.target + " even at lowest",
-              "No llegas a " + e.target + " ni en lo más bajo"
-            ),
-      adj: e.lowered.length ? e.lowered.length + t(" lowered", " bajados") : t("All maxed", "Todo al máximo"),
+        : e.maxed
+          ? t(
+              "Your PC can't hold " + e.target + " here, so it aims for the most it can while still looking good",
+              "Tu PC no aguanta " + e.target + " aquí, así que busca lo máximo que puede sin que se vea mal"
+            )
+          : t("Your monitor's " + e.target + " Hz (frame limit)", "Los " + e.target + " Hz de tu monitor (límite de FPS)"),
+      // card 2: how it looks
+      adj: lookName,
       adjSub:
-        (e.lowered.length
-          ? t("Everything else maxed", "El resto al máximo")
-          : t("FPS to spare", "Te sobran FPS")) +
-        " · " +
         b.upName +
         " " +
-        trV(b.upMode),
-      cap: b.cap,
-      capSub: "Custom Frame Rate Limit",
+        trV(b.upMode) +
+        " · " +
+        (e.lowered.length
+          ? e.lowered.length + t(" settings lowered", " settings bajados")
+          : t("everything maxed", "todo al máximo")),
+      // card 3: the estimate, kept small
+      fps: "~" + e.fps,
+      fpsOk: !e.maxed && !e.cpuLimited,
+      fpsSub: calibrated
+        ? t("Tested on a real PC with this card", "Probado en una PC real con esta tarjeta")
+        : t("Estimate: send me your real FPS", "Estimado: mándame tus FPS reales"),
     };
     const A = [];
     if (+state.ramGb < 16)
@@ -481,17 +511,21 @@ GAMES.cod = {
             (state.mode === "wz" ? "En Multiplayer el CPU trabaja menos y sí llegas." : "")
         ),
       ]);
-    else if (!e.reached)
+    else if (e.maxed)
       A.push([
         "warn",
         t(
-          "<b>Even with everything low you can't reach " +
+          "<b>Your PC can't hold " +
             e.target +
-            " fps.</b> Lower the resolution or set the cap to ",
-          "<b>Ni con todo bajo llegas a " + e.target + " fps.</b> Baja la resolución o pon el límite en "
-        ) +
-          Math.max(30, Math.floor(e.fps / 5) * 5) +
-          ".",
+            " fps in MW4.</b> Instead of putting everything on the floor for a few extra frames, I aimed for about " +
+            e.fps +
+            " and kept what makes the game look good. Want every last frame? Lower Detail Quality, Shader Quality and Terrain Quality one step each. With G-Sync/FreeSync on, the uneven fps will still feel smooth.",
+          "<b>Tu PC no aguanta " +
+            e.target +
+            " fps en MW4.</b> En vez de poner todo en el piso por unos pocos frames más, apunté a unos " +
+            e.fps +
+            " y dejé lo que hace que el juego se vea bien. ¿Quieres hasta el último frame? Baja Detail Quality, Shader Quality y Terrain Quality un paso cada uno. Con G-Sync/FreeSync prendido, aunque los fps no estén parejos se siente suave."
+        ),
       ]);
     {
       const f = Math.min(e.fps, e.target),

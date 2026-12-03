@@ -31,8 +31,8 @@ const STATIC_ES = {
   empty:
     "Llena todos los campos de la izquierda (GPU, CPU, RAM, resolución, Hz y FOV) para ver los settings que tienes que cambiar.",
   k_fps: "FPS estimados",
-  k_adj: "Ajustes",
-  k_cap: "Límite de FPS",
+  k_adj: "Cómo se ve",
+  k_cap: "Tu meta",
   t_display: "Pantalla",
   t_quality: "Calidad",
   t_advanced: "Calidad avanzada",
