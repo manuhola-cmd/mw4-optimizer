@@ -545,7 +545,7 @@ function run() {
 // Add people who send real FPS here: ["Nickname","game"]
 // [name, what they tested]
 const THANKS = [
-  ["Chimi", "RTX 5060 · Warzone"],
+  ["Chimichurri", "RTX 5060 · Warzone"],
   ["MBP", "RTX 2070 Super · Warzone"],
   ["ElCompay", "RTX 5060 Ti · Warzone"],
 ];
