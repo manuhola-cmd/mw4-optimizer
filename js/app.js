@@ -543,7 +543,11 @@ function run() {
 
 // About: why I made this, thanks, contact
 // Add people who send real FPS here: ["Nickname","game"]
-const THANKS = [];
+// [name, what they tested]
+const THANKS = [
+  ["Chimi", "RTX 5060 · Warzone"],
+  ["Miguel", "RTX 2070 Super · Warzone"],
+];
 function aboutHtml() {
   const es = state.lang === "es";
   const story = es
@@ -551,13 +555,13 @@ function aboutHtml() {
         "Tengo un Ryzen 7 7800X3D con una RTX 5060 Ti y un monitor de 144Hz. Con esa PC estaba jugando MW4 a 95–105 FPS, y eso no tenía sentido.",
         "Me puse a buscar y encontré tres cosas: <b>Discord estaba grabando clips en el fondo</b> (en el Task Manager, Video Encode estaba en 13%), el <b>DLSS estaba en Quality con el modelo Transformer</b>, y <b>la memoria de la tarjeta estaba llena</b>.",
         "Apagué los clips, puse el DLSS en Balanced con CNN y bajé el VRAM Scale a 70. <b>Subí a 135.</b>",
-        "Ninguna guía me dijo todo eso junto, así que hice esta. Los números de COD están calibrados con mi PC. Los otros juegos todavía no, por eso dicen Beta.",
+        "Ninguna guía me dijo todo eso junto, así que hice esta. Los números de COD están calibrados con mi PC y con pruebas reales de Warzone que me mandaron. Los otros juegos todavía no, por eso dicen Beta.",
       ]
     : [
         "I've got a Ryzen 7 7800X3D, an RTX 5060 Ti and a 144Hz monitor. With that PC I was playing MW4 at 95–105 FPS, and that made no sense.",
         "I started digging and found three things: <b>Discord was recording clips in the background</b> (Task Manager showed Video Encode at 13%), <b>DLSS was on Quality with the Transformer model</b>, and <b>the card's memory was full</b>.",
         "I turned off clips, set DLSS to Balanced with CNN and dropped VRAM Scale to 70. <b>Went up to 135.</b>",
-        "No guide told me all of that together, so I made this one. The COD numbers are calibrated on my PC. The other games aren't yet, that's why they say Beta.",
+        "No guide told me all of that together, so I made this one. The COD numbers are calibrated on my PC and on real Warzone tests people sent me. The other games aren't yet, that's why they say Beta.",
       ];
   const thanks = THANKS.length
     ? THANKS.map((x) => "<b>" + x[0] + "</b>" + (x[1] ? " (" + x[1] + ")" : "")).join(" · ")
