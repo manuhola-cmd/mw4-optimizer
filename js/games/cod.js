@@ -303,10 +303,15 @@ function build(e) {
                   "Transformer looks a bit sharper but costs FPS; CNN is lighter",
                   "Transformer se ve un poco más nítido pero cuesta FPS; CNN es más liviano"
                 )
-              : t(
-                  "You have FPS to spare, so use the sharper model",
-                  "Te sobran FPS, así que usa el modelo más nítido"
-                ),
+              : cnnLast()
+                ? t(
+                    "On RTX 50 the sharper model costs little; lower the preset before switching to CNN",
+                    "En las RTX 50 el modelo más nítido cuesta poco; baja el preset antes de cambiar a CNN"
+                  )
+                : t(
+                    "You have FPS to spare, so use the sharper model",
+                    "Te sobran FPS, así que usa el modelo más nítido"
+                  ),
             low("dlssm"),
           ],
         ]
