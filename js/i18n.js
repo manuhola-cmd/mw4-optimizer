@@ -27,6 +27,10 @@ const STATIC_ES = {
   play: "Cómo juegas",
   fov: "Campo de visión (FOV)",
   mode: "Modo",
+  prio: "Qué te importa más",
+  p_perf: "Rendimiento",
+  p_bal: "Equilibrado",
+  p_look: "Gráficos",
   empty_t: "Ya casi",
   empty:
     "Llena todos los campos de la izquierda (GPU, CPU, RAM, resolución, Hz y FOV) para ver los settings que tienes que cambiar.",

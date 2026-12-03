@@ -11,6 +11,7 @@ let state = {
   dual: false,
   fov: 0,
   mode: "mp",
+  prio: "bal", // perf | bal | look
   tab: "display",
   lang: "",
   board: "",
@@ -143,6 +144,21 @@ function bindUI() {
   $("isp").value = state.isp;
   $("router").value = state.router;
   [...$("mode").children].forEach((b) => b.classList.toggle("on", b.dataset.v === state.mode));
+  [...$("prio").children].forEach((b) => b.classList.toggle("on", b.dataset.v === state.prio));
+  $("prioNote").textContent = {
+    perf: t(
+      "Your monitor's Hz first, even if the game looks plainer. Best for competitive.",
+      "Primero los Hz de tu monitor, aunque el juego se vea más sencillo. Lo mejor para competitivo."
+    ),
+    bal: t(
+      "Reach your monitor's Hz and keep the game looking as good as possible.",
+      "Llegar a los Hz de tu monitor y que el juego se vea lo mejor posible."
+    ),
+    look: t(
+      "The game looks better and you settle for fewer FPS: about 70% of your Hz, never under 60.",
+      "El juego se ve mejor y te conformas con menos FPS: como un 70% de tus Hz, nunca menos de 60."
+    ),
+  }[state.prio];
   [...$("view").children].forEach((b) => b.classList.toggle("on", b.dataset.v === state.view));
   [...$("lang").children].forEach((b) => {
     if (b.dataset.v) b.classList.toggle("on", b.dataset.v === state.lang);
@@ -174,6 +190,13 @@ $("vrr").addEventListener("change", (e) => {
 $("dual").addEventListener("change", (e) => {
   state.dual = e.target.checked;
   run();
+});
+$("prio").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (b && b.dataset.v) {
+    state.prio = b.dataset.v;
+    run();
+  }
 });
 $("mode").addEventListener("click", (e) => {
   const b = e.target.closest("button");
@@ -666,11 +689,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.03.1";
+const VERSION = "2026.12.03.2";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "3 dic",
+          "Nuevo: debajo del juego escoges qué te importa más. Rendimiento (los Hz de tu monitor aunque se vea más sencillo), Equilibrado (llegar a tus Hz y que se vea lo mejor posible) o Gráficos (que se vea mejor con menos FPS, como un 70% de tus Hz). Funciona en todos los juegos.",
+        ],
         [
           "3 dic",
           "El app no es solo de FPS. Arriba ahora sale tu meta (los Hz de tu monitor), cómo se va a ver el juego y, más chiquito, el estimado de FPS. Si tu PC no llega a los Hz de tu monitor, ya no te pone todo en el piso: busca lo máximo que puede sin que el juego se vea mal.",
@@ -701,6 +728,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 3",
+          "New: under the game you pick what matters more to you. Performance (your monitor's Hz even if it looks plainer), Balanced (reach your Hz and look as good as possible) or Visuals (looks better with fewer FPS, about 70% of your Hz). Works for every game.",
+        ],
         [
           "Dec 3",
           "The app isn't just about FPS. The top now shows your goal (your monitor's Hz), how the game will look and, smaller, the FPS estimate. If your PC can't reach your monitor's Hz, it no longer puts everything on the floor: it goes for the most it can while the game still looks good.",
