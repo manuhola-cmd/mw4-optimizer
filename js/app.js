@@ -546,7 +546,7 @@ function run() {
 // [name, what they tested]
 const THANKS = [
   ["Chimi", "RTX 5060 · Warzone"],
-  ["Miguel", "RTX 2070 Super · Warzone"],
+  ["MBP", "RTX 2070 Super · Warzone"],
 ];
 function aboutHtml() {
   const es = state.lang === "es";
