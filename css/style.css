@@ -677,3 +677,7 @@ details.more .alert {
 .stat.est .v {
   font-size: 24px;
 }
+
+.discord a {
+  color: var(--accent);
+}

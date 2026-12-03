@@ -600,6 +600,11 @@ function aboutHtml() {
       "Añádeme como amigo con ese usuario (el punto al final es parte del nombre)."
     ) +
     "</p>" +
+    '<p class="discord">' +
+    t("Want people to play with? Join ", "¿Buscas con quién jugar? Únete a ") +
+    '<a href="https://discord.gg/NXvGs2F2x5" target="_blank" rel="noopener"><b>WOLF Pack</b></a>' +
+    t(" on Discord.", " en Discord.") +
+    "</p>" +
     '<p class="note" style="font-size:12.5px">' +
     t(
       "Nothing you enter here is saved or sent anywhere. Everything stays on your own device.",
