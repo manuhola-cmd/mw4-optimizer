@@ -1,5 +1,7 @@
 // Call of Duty MW4 / Warzone. Calibrated on my PC (5060 Ti, 1080p).
-const RES_F = { 1080: 1.42, 1440: 1, 2160: 0.55 };
+// GPU speed by resolution, relative. 1080 is calibrated on my PC; 1440 raised 10% after
+// Chimi's Warzone test (RTX 5060 at 1440p did ~121, the app said ~105). DLSS narrows the gap.
+const RES_F = { 1080: 1.42, 1440: 1.1, 2160: 0.55 };
 const ALL_MAX = 0.8 / 1.04 / 1.02; // everything maxed incl. reflections
 const WINDOW = 5; // land between meta and meta+5
 // Real-world calibration: an RTX 5060 Ti 16GB + 7800X3D at 1080p (Multiplayer, GPU at 98%)
