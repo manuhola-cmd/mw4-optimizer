@@ -144,7 +144,9 @@ function estimate() {
   const vram = g[1],
     base = g[2] * CAL * RES_F[state.res] * (state.mode === "wz" ? 0.9 : 1) * fovGpu();
   const cpuCap = c[1] * (state.mode === "mp" ? 1.3 : 1) * ramFactor() * fovCpu();
-  const target = Math.max(30, state.hz || 60);
+  const hz = Math.max(30, state.hz || 60);
+  // Visuals first: settle for ~70% of the monitor, never under 60 (or the monitor if it's slower)
+  const target = state.prio === "look" ? Math.min(hz, Math.max(60, Math.round(hz * 0.7))) : hz;
   const cpuLimited = cpuCap < target;
   const want = cpuLimited ? Math.floor(cpuCap) : target;
   setCosts();
@@ -157,8 +159,11 @@ function estimate() {
   // Can't get there even with everything low? Then don't wreck the look for a few frames:
   // aim a bit under the most this PC can do, and give back what looks good and costs little.
   const maxed = eff(L) < lo;
-  if (maxed) {
-    lo = Math.floor(eff(L) * 0.9);
+  // Performance first keeps every frame; otherwise don't wreck the look for the last few
+  if (maxed && state.prio !== "perf") {
+    const max = eff(L);
+    // visuals first gives up a bit more, but tries not to drop under 60
+    lo = Math.floor(state.prio === "look" ? Math.max(max * 0.8, Math.min(60, max * 0.9)) : max * 0.9);
     L = lowerTo(lo, start, eff);
   }
   const fps = Math.round(eff(L));
@@ -169,6 +174,7 @@ function estimate() {
     vram,
     cpuCap,
     target,
+    hz,
     lo,
     L,
     start,
@@ -459,18 +465,31 @@ GAMES.cod = {
     const calibrated = CALIBRATED.includes(state.gpu);
     const stats = {
       // card 1: the goal
-      cap: e.cpuLimited ? "~" + Math.floor(e.cpuCap) : e.maxed ? t("Max", "Máx") : b.cap,
+      cap: e.cpuLimited
+        ? "~" + Math.floor(e.cpuCap)
+        : e.maxed
+          ? t("Max", "Máx")
+          : state.prio === "look"
+            ? e.target
+            : b.cap,
       capSub: e.cpuLimited
         ? t(
-            "Your CPU tops out around here, under your " + e.target + " Hz",
-            "Tu CPU llega hasta aquí, por debajo de tus " + e.target + " Hz"
+            "Your CPU tops out around here, under your " + e.hz + " Hz",
+            "Tu CPU llega hasta aquí, por debajo de tus " + e.hz + " Hz"
           )
         : e.maxed
-          ? t(
-              "Your PC can't hold " + e.target + " here, so it aims for the most it can while still looking good",
-              "Tu PC no aguanta " + e.target + " aquí, así que busca lo máximo que puede sin que se vea mal"
-            )
-          : t("Your monitor's " + e.target + " Hz (frame limit)", "Los " + e.target + " Hz de tu monitor (límite de FPS)"),
+          ? state.prio === "perf"
+            ? t(
+                "Your PC can't hold " + e.target + " here, so everything that costs FPS goes down",
+                "Tu PC no aguanta " + e.target + " aquí, así que baja todo lo que cuesta FPS"
+              )
+            : t(
+                "Your PC can't hold " + e.target + " here, so it aims for the most it can while still looking good",
+                "Tu PC no aguanta " + e.target + " aquí, así que busca lo máximo que puede sin que se vea mal"
+              )
+          : state.prio === "look"
+            ? t("Visuals first: about 70% of your " + e.hz + " Hz", "Gráficos primero: como un 70% de tus " + e.hz + " Hz")
+            : t("Your monitor's " + e.hz + " Hz (frame limit)", "Los " + e.hz + " Hz de tu monitor (límite de FPS)"),
       // card 2: how it looks
       adj: lookName,
       adjSub:
@@ -511,7 +530,7 @@ GAMES.cod = {
             (state.mode === "wz" ? "En Multiplayer el CPU trabaja menos y sí llegas." : "")
         ),
       ]);
-    else if (e.maxed)
+    else if (e.maxed && state.prio !== "perf")
       A.push([
         "warn",
         t(
@@ -526,6 +545,18 @@ GAMES.cod = {
             e.fps +
             " y dejé lo que hace que el juego se vea bien. ¿Quieres hasta el último frame? Baja Detail Quality, Shader Quality y Terrain Quality un paso cada uno. Con G-Sync/FreeSync prendido, aunque los fps no estén parejos se siente suave."
         ),
+      ]);
+    else if (e.maxed)
+      A.push([
+        "warn",
+        t(
+          "<b>Even with everything low you can't reach " +
+            e.target +
+            " fps.</b> Lower the resolution, or set the frame limit to ",
+          "<b>Ni con todo bajo llegas a " + e.target + " fps.</b> Baja la resolución, o pon el límite de FPS en "
+        ) +
+          Math.max(30, Math.floor(e.fps / 5) * 5) +
+          ".",
       ]);
     {
       const f = Math.min(e.fps, e.target),

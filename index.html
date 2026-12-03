@@ -316,6 +316,13 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
           <h2 style="margin-top: 20px" data-i18n="yourgame">Your game</h2>
           <label for="game" data-i18n="game">Game</label>
           <select id="game"></select>
+          <label data-i18n="prio">What matters more to you</label>
+          <div class="seg" id="prio">
+            <button data-v="perf" data-i18n="p_perf">Performance</button>
+            <button data-v="bal" data-i18n="p_bal">Balanced</button>
+            <button data-v="look" data-i18n="p_look">Visuals</button>
+          </div>
+          <p class="note" id="prioNote"></p>
           <div id="codInputs">
             <label for="fov" data-i18n="fov">Field of View (FOV)</label>
             <input

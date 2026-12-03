@@ -7,7 +7,9 @@ function betaTier(weight) {
   if (!g) return "competitive";
   const idx = g[2] * 0.7 * (BETA_RES[state.res] || 1) * weight; // same 0.70 calibration as COD
   const r = idx / Math.max(30, state.hz || 60);
-  return r >= 1.25 ? "high" : r >= 0.95 ? "balanced" : r >= 0.7 ? "competitive" : "max";
+  let i = r >= 1.25 ? 0 : r >= 0.95 ? 1 : r >= 0.7 ? 2 : 3;
+  i += { perf: 1, look: -1 }[state.prio] || 0; // what the player cares about more
+  return TIERS[Math.max(0, Math.min(3, i))];
 }
 function tierName(tr) {
   return {
