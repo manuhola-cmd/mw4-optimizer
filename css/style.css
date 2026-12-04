@@ -704,3 +704,8 @@ table.show-keep tr.keep-row {
   color: var(--muted);
   border: 1px solid var(--line);
 }
+
+#about a.join {
+  color: var(--accent);
+  font-weight: 700;
+}

@@ -610,11 +610,18 @@ function aboutHtml() {
     t("Something wrong?", "¿Algo está mal?") +
     "</h3><p>" +
     t(
-      "A menu moved, a setting doesn't exist anymore, your FPS don't match, or you want to send me your numbers? DM me on Discord.",
-      "¿Un menú cambió de lugar, un setting ya no existe, tus FPS no cuadran o me quieres mandar tus números? Escríbeme por Discord."
+      "A menu moved, a setting doesn't exist anymore or your FPS don't match? Post it in <b>#help-and-bugs</b>. Want to send me your numbers? Drop them in <b>#share-your-results</b>. Updates go in <b>#dialed-in-updates</b>. It's all in the <b>DIALED IN</b> section of the WOLF Pack Discord.",
+      "¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Ponlo en <b>#help-and-bugs</b>. ¿Me quieres mandar tus números? Déjalos en <b>#share-your-results</b>. Los updates salen en <b>#dialed-in-updates</b>. Todo está en la sección <b>DIALED IN</b> del Discord de WOLF Pack."
     ) +
     "</p>" +
-    '<p class="discord">Discord: <b>Sofrito</b> · ' +
+    '<p><a class="join" href="https://discord.gg/NXvGs2F2x5" target="_blank" rel="noopener">' +
+    t("Join the Discord", "Únete al Discord") +
+    "</a>. " +
+    t("And if you want people to play with, it's the same server.", "Y si buscas con quién jugar, es el mismo server.") +
+    "</p>" +
+    '<p class="discord">' +
+    t("Or DM me: ", "O escríbeme directo: ") +
+    "<b>Sofrito</b> · " +
     t("username", "usuario") +
     ' <code id="dcUser">manuhola.</code> <button type="button" class="copy small" id="copyDc">' +
     t("Copy username", "Copiar usuario") +
@@ -624,11 +631,6 @@ function aboutHtml() {
       "Add me as a friend with that username (the dot at the end is part of it).",
       "Añádeme como amigo con ese usuario (el punto al final es parte del nombre)."
     ) +
-    "</p>" +
-    '<p class="discord">' +
-    t("Want people to play with? Join ", "¿Buscas con quién jugar? Únete a ") +
-    '<a href="https://discord.gg/NXvGs2F2x5" target="_blank" rel="noopener"><b>WOLF Pack</b></a>' +
-    t(" on Discord.", " en Discord.") +
     "</p>" +
     '<p class="note" style="font-size:12.5px">' +
     t(
