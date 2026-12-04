@@ -543,11 +543,12 @@ function run() {
 
 // About: why I made this, thanks, contact
 // Add people who send real FPS here: ["Nickname","game"]
-// [name, what they tested]
+// [name, what they did, Spanish version if it needs one]
 const THANKS = [
   ["Chimichurri", "RTX 5060 · Warzone"],
   ["MBP", "RTX 2070 Super · Warzone"],
   ["ElCompay", "RTX 5060 Ti · Warzone"],
+  ["chem_z", "NVIDIA settings idea", "idea de los settings de NVIDIA"],
 ];
 function aboutHtml() {
   const es = state.lang === "es";
@@ -565,7 +566,7 @@ function aboutHtml() {
         "No guide told me all of that together, so I made this one. The COD numbers are calibrated on my PC and on real Warzone tests people sent me. The other games aren't yet, that's why they say Beta.",
       ];
   const thanks = THANKS.length
-    ? THANKS.map((x) => "<b>" + x[0] + "</b>" + (x[1] ? " (" + x[1] + ")" : "")).join(" · ")
+    ? THANKS.map((x) => "<b>" + x[0] + "</b>" + (x[1] ? " (" + ((es && x[2]) || x[1]) + ")" : "")).join(" · ")
     : t(
         "Nobody yet. Send me your real FPS and your name goes here.",
         "Nadie todavía. Mándame tus FPS reales y tu nombre va aquí."
