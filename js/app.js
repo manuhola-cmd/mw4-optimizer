@@ -552,16 +552,6 @@ function run() {
   renderPc();
   renderGame();
   $("about").innerHTML = aboutHtml();
-  $("copyDc").addEventListener("click", () => {
-    navigator.clipboard
-      .writeText("manuhola.")
-      .then(() => {
-        $("copyDc").textContent = t("Copied!", "¡Copiado!");
-      })
-      .catch(() => {
-        $("copyDc").textContent = t("Copy it by hand", "Cópialo a mano");
-      });
-  });
   $("newsBtn").textContent = t("What's new", "Novedades");
 }
 
@@ -617,20 +607,7 @@ function aboutHtml() {
     '<p><a class="join" href="https://discord.gg/NXvGs2F2x5" target="_blank" rel="noopener">' +
     t("Join the Discord", "Únete al Discord") +
     "</a>. " +
-    t("And if you want people to play with, it's the same server.", "Y si buscas con quién jugar, es el mismo server.") +
-    "</p>" +
-    '<p class="discord">' +
-    t("Or DM me: ", "O escríbeme directo: ") +
-    "<b>Sofrito</b> · " +
-    t("username", "usuario") +
-    ' <code id="dcUser">manuhola.</code> <button type="button" class="copy small" id="copyDc">' +
-    t("Copy username", "Copiar usuario") +
-    "</button></p>" +
-    '<p class="note" style="font-size:12.5px">' +
-    t(
-      "Add me as a friend with that username (the dot at the end is part of it).",
-      "Añádeme como amigo con ese usuario (el punto al final es parte del nombre)."
-    ) +
+    t("You'll also find people to play with there.", "Ahí también encuentras gente para jugar.") +
     "</p>" +
     '<p class="note" style="font-size:12.5px">' +
     t(
