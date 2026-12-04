@@ -731,6 +731,10 @@ function newsHtml() {
     ? [
         [
           "3 dic",
+          "Ya hay monitores ultrawide: 2560×1080 y 3440×1440. Los FPS en ultrawide son estimados hasta que alguien me mande pruebas reales.",
+        ],
+        [
+          "3 dic",
           "Nuevo: debajo del juego escoges qué te importa más. Rendimiento (los Hz de tu monitor aunque se vea más sencillo), Equilibrado (llegar a tus Hz y que se vea lo mejor posible) o Gráficos (que se vea mejor con menos FPS, como un 70% de tus Hz). Funciona en todos los juegos.",
         ],
         [
@@ -763,6 +767,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 3",
+          "Ultrawide monitors are in: 2560×1080 and 3440×1440. Ultrawide FPS are estimates until someone sends me real tests.",
+        ],
         [
           "Dec 3",
           "New: under the game you pick what matters more to you. Performance (your monitor's Hz even if it looks plainer), Balanced (reach your Hz and look as good as possible) or Visuals (looks better with fewer FPS, about 70% of your Hz). Works for every game.",
