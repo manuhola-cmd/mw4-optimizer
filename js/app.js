@@ -55,11 +55,18 @@ if (!GAMES[state.game]) state.game = "cod";
   o.dataset.i18n = "select";
   sel.appendChild(o);
 });
-GPUS.forEach((g) => {
-  const o = document.createElement("option");
-  o.textContent = g[0];
-  $("gpu").appendChild(o);
-});
+{
+  const desk = document.createElement("optgroup"),
+    lap = document.createElement("optgroup");
+  desk.label = "Desktop";
+  lap.label = "Laptop";
+  GPUS.forEach((g) => {
+    const o = document.createElement("option");
+    o.textContent = g[0];
+    (/Laptop/.test(g[0]) ? lap : desk).appendChild(o);
+  });
+  $("gpu").append(desk, lap);
+}
 {
   const groups = {};
   CPUS.forEach((c) => {
@@ -437,7 +444,7 @@ function renderPc() {
         ? internetAlerts()
         : state.pctab === "bios"
           ? biosAlerts()
-          : state.pctab === "advanced" && state.advOk
+          : state.pctab === "advanced" && state.advOk && !isLaptop()
             ? [
                 [
                   "bad",
@@ -451,7 +458,7 @@ function renderPc() {
     )
   );
   $("pcTabs").innerHTML = tabsHtml(PC_TABS, state.pctab);
-  if (state.pctab === "advanced" && !state.advOk) {
+  if (state.pctab === "advanced" && !state.advOk && !isLaptop()) {
     $("pcBody").innerHTML = '<tr><td colspan="4">' + advancedGateHtml() + "</td></tr>";
     $("advOk").addEventListener("click", () => {
       state.advOk = true;
@@ -703,11 +710,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.03.2";
+const VERSION = "2026.12.04.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "4 dic",
+          "Ya funciona con laptops. Añadí las tarjetas de laptop (RTX 30, 40 y 50) y los CPUs de laptop de Intel y AMD. Si escoges una, el app te da los pasos de laptop: jugar conectado, el modo Turbo/Performance del app del fabricante, el MUX switch, la ventilación, y BIOS y RAM como son en un laptop. Los FPS de laptop son estimados: la misma tarjeta rinde distinto según el laptop, así que mándame tus FPS reales.",
+        ],
         [
           "3 dic",
           "Ya hay monitores ultrawide: 2560×1080 y 3440×1440. Los FPS en ultrawide son estimados hasta que alguien me mande pruebas reales.",
@@ -746,6 +757,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 4",
+          "Laptops are in. I added laptop graphics cards (RTX 30, 40 and 50) and Intel and AMD laptop CPUs. Pick one and the app gives you laptop steps: play plugged in, the Turbo/Performance mode in the maker's app, the MUX switch, airflow, and BIOS and RAM the way they work on a laptop. Laptop FPS are estimates: the same card runs differently from one laptop to another, so send me your real FPS.",
+        ],
         [
           "Dec 3",
           "Ultrawide monitors are in: 2560×1080 and 3440×1440. Ultrawide FPS are estimates until someone sends me real tests.",
