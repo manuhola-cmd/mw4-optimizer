@@ -40,6 +40,8 @@ const GPUS = [
   ["AMD RX 7600", 8, 58],
   ["AMD RX 6800 XT", 16, 100],
   ["AMD RX 6700 XT", 12, 72],
+  ["AMD RX 6650 XT", 8, 56],
+  ["AMD RX 6600 XT", 8, 54],
   ["AMD RX 6600", 8, 48],
   ["Intel Arc B580", 12, 70],
   ["Intel Arc A770", 16, 58],
