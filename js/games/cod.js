@@ -1,7 +1,8 @@
 // Call of Duty MW4 / Warzone. Calibrated on my PC (5060 Ti, 1080p).
 // GPU speed by resolution, relative. 1080 is calibrated on my PC; 1440 raised 10% after
 // Chimi's Warzone test (RTX 5060 at 1440p did ~121, the app said ~105). DLSS narrows the gap.
-const RES_F = { 1080: 1.42, 1440: 1.1, 2160: 0.55 };
+// Ultrawides (2560×1080, 3440×1440) sit in between by pixel count; not tested on a real PC yet.
+const RES_F = { 1080: 1.42, 2560: 1.25, 1440: 1.1, 3440: 0.86, 2160: 0.55 };
 const ALL_MAX = 0.8 / 1.04 / 1.02; // everything maxed incl. reflections
 const WINDOW = 5; // land between meta and meta+5
 // Real-world calibration: an RTX 5060 Ti 16GB + 7800X3D at 1080p (Multiplayer, GPU at 98%)
@@ -44,7 +45,7 @@ function startLevels() {
 // Visual costs that depend on the PC
 function setCosts() {
   // DLSS/FSR Quality looks closer to native the higher the resolution
-  KNOBS.up.c[0] = { 1080: 4, 1440: 2, 2160: 1 }[state.res];
+  KNOBS.up.c[0] = { 1080: 4, 2560: 3, 1440: 2, 3440: 2, 2160: 1 }[state.res];
 }
 // On RTX 50, Transformer at a lower preset beats CNN at a higher one.
 // My 5060 Ti: Transformer + Performance holds 140–142, CNN + Balanced ~135.
@@ -246,7 +247,7 @@ function build(e) {
     [
       "Display Resolution",
       t("Native (", "Nativa (") +
-        { 1080: "1920×1080", 1440: "2560×1440", 2160: "3840×2160" }[state.res] +
+        { 1080: "1920×1080", 2560: "2560×1080", 1440: "2560×1440", 3440: "3440×1440", 2160: "3840×2160" }[state.res] +
         ")",
       "Auto",
     ],
@@ -379,11 +380,16 @@ function build(e) {
       "Field of View (FOV)",
       String(fovClamp()),
       "95",
-      fovClamp() > 110
-        ? "Wider view; the app already accounts for the fps it costs"
-        : fovClamp() < 100
-          ? "Bigger enemies, but less peripheral view"
-          : "",
+      +state.res === 2560 || +state.res === 3440
+        ? t(
+            "Ultrawide already shows more on the sides; around 95–105 usually feels right",
+            "El ultrawide ya enseña más a los lados; entre 95 y 105 se siente bien"
+          )
+        : fovClamp() > 110
+          ? "Wider view; the app already accounts for the fps it costs"
+          : fovClamp() < 100
+            ? "Bigger enemies, but less peripheral view"
+            : "",
     ],
     ["Enhanced FOV", "Off", "Off"],
     ["ADS Field of View", "Affected", "Affected"],
