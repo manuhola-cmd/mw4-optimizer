@@ -548,7 +548,7 @@ const THANKS = [
   ["Chimichurri", "RTX 5060 · Warzone"],
   ["MBP", "RTX 2070 Super · Warzone"],
   ["ElCompay", "RTX 5060 Ti · Warzone"],
-  ["chem_z", "NVIDIA settings idea", "idea de los settings de NVIDIA"],
+  ["chem_z", "RTX 4060 Ti · Warzone · NVIDIA settings idea", "RTX 4060 Ti · Warzone · idea de los settings de NVIDIA"],
 ];
 function aboutHtml() {
   const es = state.lang === "es";
