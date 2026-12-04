@@ -75,10 +75,10 @@ function betaAlert(game) {
     t(
       "<b>Beta.</b> I put these together from current guides (" +
         game +
-        ") and matched them to your PC, but I haven't tested them on real PCs yet, so no FPS estimate. Try them and DM me your FPS.",
+        ") and matched them to your PC, but I haven't tested them on real PCs yet, so no FPS estimate. Try them and post your FPS in #share-your-results on the Discord.",
       "<b>Beta.</b> Esto lo armé con guías actuales (" +
         game +
-        ") y lo ajusté a tu PC, pero todavía no lo he probado en PCs reales, así que no hay FPS estimado. Pruébalo y mándame tus FPS por DM."
+        ") y lo ajusté a tu PC, pero todavía no lo he probado en PCs reales, así que no hay FPS estimado. Pruébalo y pon tus FPS en #share-your-results en el Discord."
     ),
   ];
 }

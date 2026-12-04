@@ -710,11 +710,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.04.1";
+const VERSION = "2026.12.04.2";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "4 dic",
+          "Forza Horizon 6 en Beta. Ray tracing apagado, texturas según tu VRAM (las tarjetas de 8 GB se llenan rápido en este juego) y la meta en máximo 120 FPS, porque en carreras no necesitas más. Si lo juegas, pon tus FPS en #share-your-results.",
+        ],
         [
           "4 dic",
           "Ya funciona con laptops. Añadí las tarjetas de laptop (RTX 30, 40 y 50) y los CPUs de laptop de Intel y AMD. Si escoges una, el app te da los pasos de laptop: jugar conectado, el modo Turbo/Performance del app del fabricante, el MUX switch, la ventilación, y BIOS y RAM como son en un laptop. Los FPS de laptop son estimados: la misma tarjeta rinde distinto según el laptop, así que mándame tus FPS reales.",
@@ -757,6 +761,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 4",
+          "Forza Horizon 6 is in Beta. Ray tracing off, textures based on your VRAM (8 GB cards fill up fast in this game) and the goal capped at 120 FPS, because racing doesn't need more. If you play it, post your FPS in #share-your-results.",
+        ],
         [
           "Dec 4",
           "Laptops are in. I added laptop graphics cards (RTX 30, 40 and 50) and Intel and AMD laptop CPUs. Pick one and the app gives you laptop steps: play plugged in, the Turbo/Performance mode in the maker's app, the MUX switch, airflow, and BIOS and RAM the way they work on a laptop. Laptop FPS are estimates: the same card runs differently from one laptop to another, so send me your real FPS.",
