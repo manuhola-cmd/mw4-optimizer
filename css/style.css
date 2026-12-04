@@ -681,3 +681,26 @@ details.more .alert {
 .discord a {
   color: var(--accent);
 }
+
+/* NVIDIA settings to leave alone: hidden until the button is pressed */
+tr.keep-row {
+  display: none;
+}
+table.show-keep tr.keep-row {
+  display: table-row;
+}
+.keep-btn {
+  background: none;
+  border: 1px dashed var(--line);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tag.keep {
+  background: var(--panel2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}

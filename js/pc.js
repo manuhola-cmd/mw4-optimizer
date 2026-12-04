@@ -288,6 +288,67 @@ function driverRows() {
       ["Monitor Technology", state.vrr ? "G-SYNC Compatible" : "Fixed Refresh", "—"],
       // NVIDIA hides this one when G-SYNC is on, and it isn't needed then
       ...(state.vrr ? [] : [["Preferred Refresh Rate", "Highest available", "Application-controlled"]]),
+      // Shown behind a button: settings people ask about that are best left alone
+      ["#keep", "keep"],
+      [
+        "Antialiasing – FXAA",
+        "Off",
+        "Off",
+        t(
+          "Blurs the image; today's games have better AA (DLSS, TAA)",
+          "Pone la imagen borrosa; los juegos de ahora traen mejor AA (DLSS, TAA)"
+        ),
+        "keep",
+      ],
+      [
+        "Ambient Occlusion",
+        "Off",
+        "Off",
+        t("Only works in some older games and costs FPS", "Solo funciona en algunos juegos viejos y cuesta FPS"),
+        "keep",
+      ],
+      [
+        "Background Application Max Frame Rate",
+        "Off",
+        "Off",
+        t("Only caps FPS when the game is minimized", "Solo limita los FPS cuando el juego está minimizado"),
+        "keep",
+      ],
+      [
+        "CUDA – Sysmem Fallback Policy",
+        "Driver Default",
+        "Driver Default",
+        t("For AI apps, not games", "Es para programas de IA, no para juegos"),
+        "keep",
+      ],
+      [
+        "DSR – Factors",
+        "Off",
+        "Off",
+        t(
+          "Renders above your monitor's resolution; costs a lot of FPS",
+          "Pone el juego más alto que tu monitor; cuesta muchos FPS"
+        ),
+        "keep",
+      ],
+      [
+        "Threaded Optimization",
+        "Auto",
+        "Auto",
+        t(
+          "The driver decides per game; forcing it can cause stutters",
+          "El driver decide por juego; forzarlo puede dar tirones"
+        ),
+        "keep",
+      ],
+      ["Triple buffering", "Off", "Off", t("Only for OpenGL games", "Solo para juegos OpenGL"), "keep"],
+      [
+        "Vulkan/OpenGL present method",
+        "Auto",
+        "Auto",
+        t("The driver picks the best one per game", "El driver escoge lo mejor para cada juego"),
+        "keep",
+      ],
       ["#NVIDIA Control Panel → Display"],
       [
         "Set up G-SYNC",

@@ -191,6 +191,16 @@ $("dual").addEventListener("change", (e) => {
   state.dual = e.target.checked;
   run();
 });
+// open/close the "leave these alone" rows
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".keep-btn");
+  if (!b) return;
+  const open = b.closest("table").classList.toggle("show-keep"),
+    k = b.dataset.n;
+  b.textContent = open
+    ? t("Hide them", "Esconderlos")
+    : t("Show " + k + " settings you can leave as they come", "Ver " + k + " settings que puedes dejar como vienen");
+});
 $("prio").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (b && b.dataset.v) {
@@ -291,31 +301,45 @@ function rowsHtml(rows) {
         "</td></tr>";
       return;
     }
+    if (r[0] === "#keep") {
+      // a button that opens the "leave these alone" rows
+      const k = rows.filter((x) => Array.isArray(x) && x[4] === "keep").length;
+      html +=
+        '<tr class="sub keep-toggle"><td colspan="4"><button type="button" class="keep-btn" data-n="' +
+        k +
+        '">' +
+        t("Show " + k + " settings you can leave as they come", "Ver " + k + " settings que puedes dejar como vienen") +
+        "</button></td></tr>";
+      pendingHeader = null;
+      return;
+    }
     if (r[0].startsWith("#")) {
       pendingHeader = trH(r[0].slice(1));
       return;
     }
     const known = r[2] && r[2] !== "—",
       change = known && r[1] !== r[2],
-      fps = r[4] === "fps";
-    if (known && !change && !fps) return; // already at the right value by default → skip
+      fps = r[4] === "fps",
+      keep = r[4] === "keep"; // shown on purpose, behind the button
+    if (known && !change && !fps && !keep) return; // already at the right value by default → skip
     if (pendingHeader) {
       html += '<tr class="sub"><td colspan="4">' + pendingHeader + "</td></tr>";
       pendingHeader = null;
     }
-    n++;
+    if (!keep) n++;
     const tag = fps
       ? '<span class="tag chg" style="background:var(--warn)">' +
         t("Lowered for FPS", "Bajado por FPS") +
         "</span>"
       : change
         ? '<span class="tag chg">' + t("Change", "Cambiar") + "</span>"
-        : "";
+        : keep
+          ? '<span class="tag keep">' + t("Leave it", "Déjalo") + "</span>"
+          : "";
     const nm = trN(r[0]),
       en = state.lang === "es" && nm !== r[0] ? '<div class="en-name">' + r[0] + "</div>" : "";
     html +=
-      '<tr><td class="n">' +
-      n +
+      (keep ? '<tr class="keep-row"><td class="n">·' : '<tr><td class="n">' + n) +
       "</td><td>" +
       nm +
       en +
