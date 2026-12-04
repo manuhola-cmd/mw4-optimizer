@@ -43,6 +43,22 @@ const GPUS = [
   ["AMD RX 6600", 8, 48],
   ["Intel Arc B580", 12, 70],
   ["Intel Arc A770", 16, 58],
+  // Laptops: estimates for a full-power gaming laptop (the same chip runs slower in thin ones).
+  // Not tested on a real laptop yet.
+  ["NVIDIA RTX 5090 Laptop", 24, 118],
+  ["NVIDIA RTX 5080 Laptop", 16, 100],
+  ["NVIDIA RTX 5070 Ti Laptop", 12, 80],
+  ["NVIDIA RTX 5070 Laptop", 8, 66],
+  ["NVIDIA RTX 5060 Laptop", 8, 58],
+  ["NVIDIA RTX 5050 Laptop", 8, 45],
+  ["NVIDIA RTX 4090 Laptop", 16, 102],
+  ["NVIDIA RTX 4080 Laptop", 12, 86],
+  ["NVIDIA RTX 4070 Laptop", 8, 60],
+  ["NVIDIA RTX 4060 Laptop", 8, 54],
+  ["NVIDIA RTX 4050 Laptop", 6, 42],
+  ["NVIDIA RTX 3080 Laptop", 8, 60],
+  ["NVIDIA RTX 3070 Laptop", 8, 52],
+  ["NVIDIA RTX 3060 Laptop", 6, 42],
 ];
 const CPUS = [
   ["AMD Ryzen 7 9850X3D", 180, "AMD Ryzen 9000"],
@@ -147,6 +163,29 @@ const CPUS = [
   ["Intel Core i7-8700", 78, "Intel 8th Gen"],
   ["Intel Core i5-8600K", 74, "Intel 8th Gen"],
   ["Intel Core i5-8400", 68, "Intel 8th Gen"],
+  // Laptops: lower clocks and power than the desktop chips. Estimates, not tested yet.
+  ["AMD Ryzen 9 9955HX3D", 150, "AMD laptop"],
+  ["AMD Ryzen 9 9955HX", 130, "AMD laptop"],
+  ["AMD Ryzen 9 7945HX3D", 145, "AMD laptop"],
+  ["AMD Ryzen 9 7945HX", 125, "AMD laptop"],
+  ["AMD Ryzen AI 9 HX 370", 105, "AMD laptop"],
+  ["AMD Ryzen 9 8945HS", 105, "AMD laptop"],
+  ["AMD Ryzen 7 8845HS", 102, "AMD laptop"],
+  ["AMD Ryzen 7 7840HS", 100, "AMD laptop"],
+  ["Intel Core Ultra 9 275HX", 130, "Intel laptop"],
+  ["Intel Core Ultra 7 255HX", 120, "Intel laptop"],
+  ["Intel Core Ultra 9 285H", 105, "Intel laptop"],
+  ["Intel Core Ultra 7 255H / 155H", 95, "Intel laptop"],
+  ["Intel Core i9-14900HX", 130, "Intel laptop"],
+  ["Intel Core i7-14700HX", 120, "Intel laptop"],
+  ["Intel Core i7-14650HX", 115, "Intel laptop"],
+  ["Intel Core i5-14500HX", 105, "Intel laptop"],
+  ["Intel Core i9-13980HX / 13900HX", 125, "Intel laptop"],
+  ["Intel Core i7-13700HX", 112, "Intel laptop"],
+  ["Intel Core i7-13650HX", 108, "Intel laptop"],
+  ["Intel Core i5-13450HX", 98, "Intel laptop"],
+  ["Intel Core i7-12700H", 92, "Intel laptop"],
+  ["Intel Core i5-12500H", 85, "Intel laptop"],
 ];
 
 // Chipset → platform. Longest names first so "B650E" wins over "B650".

@@ -14,11 +14,62 @@ function gameExe() {
   return g ? g.exe : t("your game", "tu juego");
 }
 
+// Laptop: power, GPU mode and heat come first, they matter more than any setting
+const LAPTOP_APPS =
+  "ASUS: Armoury Crate · Lenovo: Vantage / Legion Space · MSI: MSI Center · HP: OMEN Gaming Hub · Alienware: Command Center · Acer: NitroSense / PredatorSense. ";
+function laptopRows() {
+  const nv = (state.gpu || "").startsWith("NVIDIA");
+  return [
+    { h: "Laptop" },
+    {
+      where: t("The charger", "El cargador"),
+      what: t("Play plugged in", "Juega conectada"),
+      set: t("Always", "Siempre"),
+      tag: "warn",
+      note: t(
+        "On battery the graphics card runs at a fraction of its power. Use the charger that came with it; a weaker USB-C charger can also hold it back.",
+        "En batería la tarjeta corre con una fracción de su energía. Usa el cargador que vino con ella; un cargador USB-C más débil también la puede frenar."
+      ),
+    },
+    {
+      where: t("Your laptop maker's app", "El app del fabricante de tu laptop"),
+      what: t("Performance mode", "Modo de rendimiento"),
+      set: "Turbo / Performance",
+      note: LAPTOP_APPS + t(
+        "The highest mode it has. This is what raises the power the CPU and graphics card can use, and the fans. It makes more noise; that's normal.",
+        "El modo más alto que tenga. Eso es lo que sube la energía que pueden usar el CPU y la tarjeta, y los abanicos. Hace más ruido; eso es normal."
+      ),
+    },
+    ...(nv
+      ? [
+          {
+            where:
+              "NVIDIA Control Panel → 3D Settings → Manage Display Mode / Manage Power and Display Settings → Display multiplexer",
+            what: t("GPU mode (MUX switch)", "Modo de GPU (MUX switch)"),
+            set: "NVIDIA GPU only",
+            note: t(
+              "The laptop screen goes straight to the graphics card instead of through the integrated graphics: more FPS and less lag. It can also be in the maker's app (ASUS: GPU Mode → Ultimate · MSI: Discrete Graphics Mode · Lenovo: turn off Hybrid Mode). Not there? Your laptop doesn't have one; move on. Restart after. Uses more battery, so switch back when you're not gaming.",
+              "La pantalla del laptop va directo a la tarjeta en vez de pasar por la gráfica integrada: más FPS y menos lag. También puede estar en el app del fabricante (ASUS: GPU Mode → Ultimate · MSI: Discrete Graphics Mode · Lenovo: apaga Hybrid Mode). ¿No sale? Tu laptop no lo tiene; sigue. Reinicia después. Gasta más batería, así que cámbialo de vuelta cuando no estés jugando."
+            ),
+          },
+        ]
+      : []),
+    {
+      where: t("Under the laptop", "Debajo del laptop"),
+      what: t("Airflow", "Ventilación"),
+      set: t("Hard flat surface", "Superficie dura y plana"),
+      note: t(
+        "Not on the bed or a blanket. Raising the back a little helps. Hot laptop = it slows itself down.",
+        "No en la cama ni en una frisa. Levantarle la parte de atrás un poco ayuda. Laptop caliente = se pone lenta sola."
+      ),
+    },
+  ];
+}
 function windowsRows() {
   const w10 = state.win === "10",
     gpu = state.gpu || t("your graphics card", "tu tarjeta de video");
   const hz = state.hz >= 30 ? state.hz + " Hz" : t("Highest available", "La más alta disponible");
-  const R = [];
+  const R = isLaptop() ? laptopRows() : [];
   if (w10) {
     R.push(
       { h: "Windows 10" },
@@ -217,7 +268,26 @@ function driverRows() {
           ),
     },
   ];
-  if (cv === "AMD")
+  if (cv && isLaptop())
+    R.push({
+      where: t(
+        "Your laptop maker's support page → your exact model → Drivers",
+        "Página de soporte del fabricante de tu laptop → tu modelo exacto → Drivers"
+      ),
+      what: t("Chipset driver", "Driver de chipset"),
+      set: t("Latest version", "Versión más reciente"),
+      note: isDualCcdX3D()
+        ? t(
+            "Very important on your CPU: it's what sends games to the cores with the 3D V-Cache. Also keep Xbox Game Bar installed and updated.",
+            "Muy importante con tu CPU: es lo que manda los juegos a los núcleos con el 3D V-Cache. También deja el Xbox Game Bar instalado y actualizado."
+          )
+        : t(
+            "On a laptop, get it from the maker: their version is made for your model.",
+            "En laptop, bájalo del fabricante: su versión está hecha pa tu modelo."
+          ),
+      tag: isDualCcdX3D() ? "warn" : "",
+    });
+  else if (cv === "AMD")
     R.push({
       where:
         "amd.com → Drivers & Support → Chipsets" +
@@ -448,14 +518,34 @@ function checkRows() {
       what: t("Graphics adapter", "Adaptador de gráficos"),
       set: gpu,
     },
-    {
-      where: t("Back of the PC", "Detrás de la PC"),
-      what: t("Monitor cable", "Cable del monitor"),
-      set: t("In the graphics card, not the motherboard", "En la tarjeta de video, no en la motherboard"),
-      note: t("Same for every monitor you have.", "Lo mismo para todos los monitores que tengas."),
-    },
+    isLaptop()
+      ? {
+          where: t("Side or back of the laptop", "El lado o la parte de atrás del laptop"),
+          what: t("External monitor", "Monitor externo"),
+          set: "HDMI / USB-C (DisplayPort)",
+          note: t(
+            "If you use one. On many gaming laptops the HDMI port goes straight to the graphics card; check your laptop's manual for which ports do.",
+            "Si usas uno. En muchos laptops de gaming el puerto HDMI va directo a la tarjeta; el manual de tu laptop dice cuáles puertos lo hacen."
+          ),
+        }
+      : {
+          where: t("Back of the PC", "Detrás de la PC"),
+          what: t("Monitor cable", "Cable del monitor"),
+          set: t("In the graphics card, not the motherboard", "En la tarjeta de video, no en la motherboard"),
+          note: t("Same for every monitor you have.", "Lo mismo para todos los monitores que tengas."),
+        },
     { h: t("RAM", "RAM") },
-    {
+    isLaptop()
+      ? {
+          where: "Task Manager → Performance → Memory",
+          what: t("Slots used", "Slots usados"),
+          set: t("2 of 2 (dual channel)", "2 de 2 (dual channel)"),
+          note: t(
+            "Laptops don't let you change RAM speed, it runs at what the maker set. What does matter: one stick only (1 of 2) runs a lot slower. If yours says 1 of 2, adding a matching second stick is the best upgrade you can make.",
+            "Los laptops no te dejan cambiar la velocidad de la RAM, corre a lo que puso el fabricante. Lo que sí importa: con una sola memoria (1 of 2) corre bastante más lenta. Si la tuya dice 1 of 2, ponerle una segunda igual es lo mejor que le puedes hacer."
+          ),
+        }
+      : {
       where: "BIOS → EXPO (AMD) / XMP (Intel)",
       what: t("RAM at its rated speed", "RAM a su velocidad real"),
       set: "On",
@@ -470,6 +560,20 @@ function checkRows() {
           ),
       tag: ramOk ? "" : "warn",
     },
+    ...(isLaptop()
+      ? [
+          {
+            where: "Task Manager → Performance → GPU 0 / GPU 1",
+            what: t("Which GPU is busy in game", "Cuál GPU trabaja en el juego"),
+            set: state.gpu || "NVIDIA / AMD",
+            note: t(
+              "Laptops have two: the integrated one and your graphics card. If the integrated one is at 90%+ and the other near 0, the game is on the wrong one (see Windows → Which GPU the game uses).",
+              "Los laptops tienen dos: la integrada y tu tarjeta. Si la integrada está en 90%+ y la otra casi en 0, el juego está en la que no es (mira Windows → Qué GPU usa el juego)."
+            ),
+            tag: "warn",
+          },
+        ]
+      : []),
     { h: t("Check while you play", "Revisa mientras juegas") },
     {
       where: "Task Manager (Ctrl+Shift+Esc) → Performance → GPU",
@@ -508,7 +612,15 @@ function pcAlerts() {
         "<b>Tus juegos están en un disco duro (HDD).</b> Los juegos nuevos (Call of Duty incluido) necesitan un SSD; en un HDD vas a tener tirones y texturas que cargan tarde, no importa los settings."
       ),
     ]);
-  if (state.ramType === "ddr5" && state.ramSpeed && state.ramSpeed < 6000)
+  if (isLaptop())
+    A.push([
+      "info",
+      t(
+        "<b>Laptop:</b> the same graphics card runs at very different power from one laptop to another (thin ones use less), so the FPS estimate assumes a gaming laptop plugged in and on its top mode. Send me your real FPS so I can fix it.",
+        "<b>Laptop:</b> la misma tarjeta corre con energía muy distinta de un laptop a otro (las finitas usan menos), así que el FPS estimado asume un laptop de gaming conectado y en su modo más alto. Mándame tus FPS reales pa ajustarlo."
+      ),
+    ]);
+  if (!isLaptop() && state.ramType === "ddr5" && state.ramSpeed && state.ramSpeed < 6000)
     A.push([
       "warn",
       t(
@@ -520,7 +632,7 @@ function pcAlerts() {
           " MT/s.</b> Si tus memorias son de 6000, activa <b>EXPO</b> (AMD) o <b>XMP</b> (Intel) en el BIOS. Es rendimiento gratis."
       ),
     ]);
-  if (state.ramType === "ddr4" && state.ramSpeed && state.ramSpeed < 3200)
+  if (!isLaptop() && state.ramType === "ddr4" && state.ramSpeed && state.ramSpeed < 3200)
     A.push([
       "warn",
       t(
@@ -534,7 +646,7 @@ function pcAlerts() {
     ]);
   const b = parseBoard(state.board),
     cv = cpuVendor();
-  if (b && b.vendor && cv && b.vendor !== cv)
+  if (!isLaptop() && b && b.vendor && cv && b.vendor !== cv)
     A.push([
       "warn",
       t(
@@ -915,7 +1027,55 @@ function internetAlerts() {
 function isRaptorLake() {
   return /Intel Core i[579]-1[34]\d{3}/.test(state.cpu || "");
 }
+function laptopBiosRows() {
+  return [
+    { h: t("Laptop BIOS", "BIOS del laptop") },
+    {
+      where: t("Restart the laptop and tap the key", "Reinicia el laptop y dale a la tecla varias veces"),
+      what: t("Enter the BIOS", "Entrar al BIOS"),
+      set: "F2",
+      note: t(
+        "Most laptops use F2. HP uses F10, Lenovo can also use the small Novo button. Laptop BIOS menus have very few options, and that's fine: almost everything is in Windows and the maker's app.",
+        "La mayoría de los laptops usan F2. HP usa F10, en Lenovo también puede ser el botoncito Novo. Los BIOS de laptop tienen muy pocas opciones, y está bien: casi todo está en Windows y en el app del fabricante."
+      ),
+    },
+    {
+      where: t("BIOS → Graphics / Display mode (if it's there)", "BIOS → Graphics / Display mode (si sale)"),
+      what: t("GPU mode", "Modo de GPU"),
+      set: "Discrete / dGPU",
+      note: t(
+        "Some laptops put the MUX switch here instead of the app. Not there? Use the one in Windows → Laptop.",
+        "Algunos laptops ponen el MUX switch aquí en vez del app. ¿No sale? Usa el de Windows → Laptop."
+      ),
+    },
+    { h: t("Update the BIOS?", "¿Actualizar el BIOS?") },
+    {
+      where: t(
+        "Maker's app (MyASUS, Lenovo Vantage, HP Support Assistant, Dell SupportAssist, MSI Center) or the support page for your exact model",
+        "App del fabricante (MyASUS, Lenovo Vantage, HP Support Assistant, Dell SupportAssist, MSI Center) o la página de soporte de tu modelo exacto"
+      ),
+      what: t("BIOS update", "Actualización del BIOS"),
+      set: t("Plugged in, battery charged", "Conectado, batería cargada"),
+      tag: "warn",
+      note: t(
+        "Only from the maker. Don't unplug it or close the lid while it updates. If everything works fine, you don't have to.",
+        "Solo del fabricante. No lo desconectes ni lo cierres mientras actualiza. Si todo funciona bien, no tienes que hacerlo."
+      ),
+    },
+    { h: t("Leave alone", "No lo toques") },
+    {
+      where: t("Overclocking, undervolting, voltages", "Overclock, undervolt, voltajes"),
+      what: t("Not part of this guide", "No es parte de esta guía"),
+      set: "Auto",
+      note: t(
+        "A laptop is already limited by heat, and if it won't start you can't just clear the CMOS like on a desktop.",
+        "Un laptop ya está limitado por el calor, y si no prende no es tan fácil resetear el CMOS como en una PC."
+      ),
+    },
+  ];
+}
 function biosRows() {
+  if (isLaptop()) return laptopBiosRows();
   const b = parseBoard(state.board),
     brand = b && b.brand,
     cv = cpuVendor() || (b && b.vendor);
@@ -1125,7 +1285,7 @@ function biosRows() {
 function biosAlerts() {
   const A = [],
     b = parseBoard(state.board);
-  if (!b || !b.brand)
+  if (!isLaptop() && (!b || !b.brand))
     A.push([
       "info",
       t(
@@ -1150,7 +1310,59 @@ function isRyzenCO() {
     !/Ryzen \d 5\d{3}G|Ryzen \d 8\d{3}G/.test(state.cpu || "")
   );
 }
+function laptopAdvancedRows() {
+  return [
+    { h: t("Laptop", "Laptop") },
+    {
+      where: t("Your laptop maker's app", "El app del fabricante de tu laptop"),
+      what: t("Fan / performance mode", "Modo de abanicos / rendimiento"),
+      set: "Turbo / Performance",
+      note: LAPTOP_APPS + t(
+        "On a laptop this is the safe 'overclock': the maker already tested it. Some apps also have a manual mode with sliders; if you touch them, small steps and watch temperatures.",
+        "En un laptop este es el 'overclock' seguro: el fabricante ya lo probó. Algunos apps también tienen un modo manual con sliders; si los tocas, poquito a poco y vigila las temperaturas."
+      ),
+    },
+    {
+      where: t("Graphics card and CPU tuning", "Ajustes de la tarjeta y el CPU"),
+      what: t("Not recommended on a laptop", "No lo recomiendo en un laptop"),
+      set: t("Leave at default", "Déjalo en default"),
+      note: t(
+        "A laptop is limited by heat and power, not by clocks. Pushing it harder usually means more heat and it slows itself down anyway.",
+        "Un laptop está limitado por el calor y la energía, no por la velocidad. Empujarlo más normalmente es más calor y se pone lento solo de todas formas."
+      ),
+    },
+    { h: t("What really helps", "Lo que de verdad ayuda") },
+    {
+      where: t("Laptop cooling pad, or raise the back", "Base con abanicos, o levántale la parte de atrás"),
+      what: t("More air underneath", "Más aire por debajo"),
+      set: t("Recommended", "Recomendado"),
+      note: t(
+        "Cooler laptop = holds its speed longer.",
+        "Laptop más fría = aguanta su velocidad más tiempo."
+      ),
+    },
+    {
+      where: t("Fan vents", "Las rejillas de los abanicos"),
+      what: t("Dust", "Polvo"),
+      set: t("Clean every few months", "Límpialas cada par de meses"),
+      note: t(
+        "Compressed air in short bursts with the laptop off. If it's still under warranty, don't open it.",
+        "Aire comprimido en ráfagas cortas con el laptop apagado. Si todavía tiene garantía, no lo abras."
+      ),
+    },
+    {
+      where: t("Temperatures while playing", "Temperaturas mientras juegas"),
+      what: t("Watch them (HWiNFO, or the maker's app)", "Vigílalas (HWiNFO, o el app del fabricante)"),
+      set: t("CPU and GPU under ~90°C", "CPU y GPU bajo ~90°C"),
+      note: t(
+        "Laptops run hotter than desktops; that's normal. Always near the top? Clean the vents and check the airflow.",
+        "Los laptops corren más calientes que una PC; eso es normal. ¿Siempre cerca del tope? Limpia las rejillas y revisa la ventilación."
+      ),
+    },
+  ];
+}
 function advancedRows() {
+  if (isLaptop()) return laptopAdvancedRows();
   const g = state.gpu || "",
     nv = g.startsWith("NVIDIA"),
     amdG = g.startsWith("AMD"),

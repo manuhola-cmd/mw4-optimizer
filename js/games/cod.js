@@ -520,7 +520,9 @@ GAMES.cod = {
       fpsOk: !e.maxed && !e.cpuLimited,
       fpsSub: calibrated
         ? t("Tested on a real PC with this card", "Probado en una PC real con esta tarjeta")
-        : t("Estimate: send me your real FPS", "Estimado: mándame tus FPS reales"),
+        : isLaptop()
+          ? t("Laptop estimate: depends on its wattage", "Estimado de laptop: depende de su wattage")
+          : t("Estimate: send me your real FPS", "Estimado: mándame tus FPS reales"),
     };
     const A = [];
     if (+state.ramGb < 16)

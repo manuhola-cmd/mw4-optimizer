@@ -42,7 +42,12 @@ function hasDLSS() {
 function cpuVendor() {
   return (state.cpu || "").startsWith("AMD") ? "AMD" : (state.cpu || "").startsWith("Intel") ? "Intel" : null;
 }
+// A laptop if either the graphics card or the CPU picked is a laptop one
+function isLaptop() {
+  const c = CPUS.find((x) => x[0] === state.cpu);
+  return /Laptop/.test(state.gpu || "") || !!(c && /laptop/.test(c[2]));
+}
 // Dual-CCD X3D chips need the AMD chipset driver + Xbox Game Bar to put games on the V-Cache cores
 function isDualCcdX3D() {
-  return /Ryzen 9 (7950X3D|7900X3D|9950X3D|9900X3D)/.test(state.cpu || "");
+  return /Ryzen 9 (7950X3D|7900X3D|9950X3D|9900X3D|9955HX3D|7945HX3D)/.test(state.cpu || "");
 }
