@@ -1075,3 +1075,21 @@ td.val .tag {
     gap: 10px;
   }
 }
+#about .social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+#about .pill {
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+#about .pill:hover {
+  border-color: var(--accent);
+}

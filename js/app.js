@@ -705,6 +705,12 @@ const THANKS = [
   ["ElCompay", "RTX 5060 Ti · Warzone"],
   ["chem_z", "RTX 4060 Ti · Warzone · NVIDIA settings idea", "RTX 4060 Ti · Warzone · idea de los settings de NVIDIA"],
 ];
+// Where to find me (Discord profile goes here once I have the user ID)
+const SOCIAL = [
+  ["Facebook", "https://www.facebook.com/share/1A33Z5dCBH/"],
+  ["Instagram", "https://www.instagram.com/manuhola/"],
+  ["WOLF Pack Discord", "https://discord.gg/NXvGs2F2x5"],
+];
 function aboutHtml() {
   const es = state.lang === "es";
   const story = es
@@ -749,7 +755,13 @@ function aboutHtml() {
     t("Join the Discord", "Únete al Discord") +
     "</a>. " +
     t("You'll also find people to play with there.", "Ahí también encuentras gente para jugar.") +
-    "</p></div></div>" +
+    "</p>" +
+    '<div class="social">' +
+    SOCIAL.map(
+      ([n, u]) => '<a class="pill" href="' + u + '" target="_blank" rel="noopener">' + n + "</a>"
+    ).join("") +
+    "</div>" +
+    "</div></div>" +
     '<p class="note priv2">' +
     t(
       "Nothing you enter here is saved or sent anywhere. Everything stays on your own device.",
