@@ -1117,16 +1117,6 @@ function biosRows() {
               "Abre en EZ Mode; F7 cambia a Advanced Mode. "
             )
           : "") + t("F10 saves and restarts.", "F10 guarda y reinicia."),
-    },
-    {
-      where: t("If the PC doesn't start after a change", "Si la PC no prende después de un cambio"),
-      what: t("Your safety net", "Tu red de seguridad"),
-      set: "Clear CMOS",
-      tag: "warn",
-      note: t(
-        "Use the Clear CMOS button on the back (if it has one) or the jumper in the manual. It puts the BIOS back to defaults. Change one thing at a time so you know what caused it.",
-        "Usa el botón Clear CMOS de atrás (si tiene) o el jumper del manual. Pone el BIOS en default. Cambia una cosa a la vez para saber qué fue."
-      ),
     }
   );
   // RAM profile
@@ -1306,6 +1296,15 @@ function biosRows() {
 function biosAlerts() {
   const A = [],
     b = parseBoard(state.board);
+  // Safety net first: it applies to every step on this page, so it's a note, not a step
+  if (!isLaptop())
+    A.push([
+      "warn",
+      t(
+        "<b>If the PC doesn't start after a change:</b> use the <b>Clear CMOS</b> button on the back (if it has one) or the jumper in your motherboard manual. It puts the BIOS back to defaults. Change one thing at a time so you know what caused it.",
+        "<b>Si la PC no prende después de un cambio:</b> usa el botón <b>Clear CMOS</b> de atrás (si tiene) o el jumper del manual de tu motherboard. Pone el BIOS en default. Cambia una cosa a la vez para saber qué fue."
+      ),
+    ]);
   if (!isLaptop() && (!b || !b.brand))
     A.push([
       "info",
