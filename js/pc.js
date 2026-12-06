@@ -545,8 +545,8 @@ function checkRows() {
           what: t("External monitor", "Monitor externo"),
           set: "HDMI / USB-C (DisplayPort)",
           note: t(
-            "If you use one. On many gaming laptops the HDMI port goes straight to the graphics card; check your laptop's manual for which ports do.",
-            "Si usas uno. En muchos laptops de gaming el puerto HDMI va directo a la tarjeta; el manual de tu laptop dice cuáles puertos lo hacen."
+            "If you use one. Use the HDMI port, or a USB-C port with a small DisplayPort or Thunderbolt icon next to it. To check: Windows Settings → System → Display → Advanced display; the refresh rate should show your monitor's full Hz.",
+            "Si usas uno. Usa el puerto HDMI, o un USB-C que tenga al lado el iconito de DisplayPort o de Thunderbolt. Para revisar: Settings de Windows → System → Display → Advanced display; el refresh rate tiene que salir con todos los Hz de tu monitor."
           ),
         }
       : {
@@ -1170,8 +1170,8 @@ function biosRows() {
       what: t("Dual channel", "Dual channel"),
       set: t("2 sticks in the right slots", "2 memorias en los slots correctos"),
       note: t(
-        "With 2 sticks on a 4-slot board, they usually go in the 2nd and 4th slot from the CPU (A2/B2). Check your manual.",
-        "Con 2 memorias en una board de 4 slots, normalmente van en el 2do y 4to slot desde el CPU (A2/B2). Revisa tu manual."
+        "With 2 sticks on a 4-slot board, they go in the 2nd and 4th slot counting from the CPU. The board has the names printed next to the slots: look for A2 and B2 (or DIMM_A2 / DIMM_B2).",
+        "Con 2 memorias en una board de 4 slots, van en el 2do y 4to slot contando desde el CPU. La board tiene los nombres impresos al lado de los slots: busca A2 y B2 (o DIMM_A2 / DIMM_B2)."
       ),
     }
   );
@@ -1191,15 +1191,15 @@ function biosRows() {
     MSI: [
       "Settings → Advanced → PCI Subsystem Settings → Above 4G memory + Re-Size BAR Support → Enabled",
       t(
-        "CSM must be off. If you don't see it there, search the manual for 'Re-Size BAR'.",
-        "El CSM tiene que estar apagado. Si no lo ves ahí, busca 'Re-Size BAR' en el manual."
+        "CSM must be off. If you don't see it there, send a photo of your BIOS screen in <b>#help-and-bugs</b> on the Discord and I'll tell you where it is.",
+        "El CSM tiene que estar apagado. Si no lo ves ahí, manda una foto de la pantalla del BIOS en <b>#help-and-bugs</b> en el Discord y te digo dónde está."
       ),
     ],
     Gigabyte: [
       "Settings → IO Ports → Above 4G Decoding + Re-Size BAR Support → Enabled",
       t(
-        "CSM must be off (Boot tab). If you don't see it there, search the manual for 'Re-Size BAR'.",
-        "El CSM tiene que estar apagado (pestaña Boot). Si no lo ves ahí, busca 'Re-Size BAR' en el manual."
+        "CSM must be off (Boot tab). If you don't see it there, send a photo of your BIOS screen in <b>#help-and-bugs</b> on the Discord and I'll tell you where it is.",
+        "El CSM tiene que estar apagado (pestaña Boot). Si no lo ves ahí, manda una foto de la pantalla del BIOS en <b>#help-and-bugs</b> en el Discord y te digo dónde está."
       ),
     ],
   }[brand] || [
@@ -1301,8 +1301,8 @@ function biosAlerts() {
     A.push([
       "warn",
       t(
-        "<b>If the PC doesn't start after a change:</b> use the <b>Clear CMOS</b> button on the back (if it has one) or the jumper in your motherboard manual. It puts the BIOS back to defaults. Change one thing at a time so you know what caused it.",
-        "<b>Si la PC no prende después de un cambio:</b> usa el botón <b>Clear CMOS</b> de atrás (si tiene) o el jumper del manual de tu motherboard. Pone el BIOS en default. Cambia una cosa a la vez para saber qué fue."
+        "<b>If the PC doesn't start after a change:</b> turn it off and unplug it. If the back of the PC has a button labeled <b>CLR CMOS</b> (or Clear CMOS), hold it for 5 seconds. If it doesn't have one, take out the round coin battery on the motherboard, wait 5 minutes and put it back. That puts the BIOS back to defaults. Change one thing at a time so you know what caused it.",
+        "<b>Si la PC no prende después de un cambio:</b> apágala y desconéctala. Si atrás tiene un botón que dice <b>CLR CMOS</b> (o Clear CMOS), déjalo apretado 5 segundos. Si no tiene, sácale a la motherboard la batería redonda como de reloj, espera 5 minutos y vuélvela a poner. Eso pone el BIOS en default. Cambia una cosa a la vez para saber qué fue."
       ),
     ]);
   if (!isLaptop() && (!b || !b.brand))
@@ -1316,8 +1316,8 @@ function biosAlerts() {
   A.push([
     "info",
     t(
-      "Menu names change a little between BIOS versions. If something isn't where it says, search your manual for that setting's name.",
-      "Los nombres de los menús cambian un poco entre versiones del BIOS. Si algo no está donde dice, busca el nombre del setting en el manual."
+      "Menu names change a little between BIOS versions. If something isn't where it says, send a photo of your BIOS screen in <b>#help-and-bugs</b> on the Discord and I'll tell you where it is.",
+      "Los nombres de los menús cambian un poco entre versiones del BIOS. Si algo no está donde dice, manda una foto de la pantalla del BIOS en <b>#help-and-bugs</b> en el Discord y te digo dónde está."
     ),
   ]);
   return A;
@@ -1444,6 +1444,8 @@ function advancedRows() {
       {
         ASUS: "Advanced (F7) → Ai Tweaker → Precision Boost Overdrive → Curve Optimizer → All Cores",
         MSI: "Overclocking → Advanced CPU Configuration → AMD Overclocking → Precision Boost Overdrive → Advanced → Curve Optimizer",
+        Gigabyte: "Tweaker → Precision Boost Overdrive → Curve Optimizer",
+        ASRock: "Advanced → AMD Overclocking → Precision Boost Overdrive → Curve Optimizer",
       }[brand] ||
       t(
         "BIOS → AMD Overclocking / Precision Boost Overdrive → Curve Optimizer → All Cores",
@@ -1461,10 +1463,7 @@ function advancedRows() {
         note:
           (brand === "ASUS" || brand === "MSI"
             ? ""
-            : t(
-                "Gigabyte and ASRock put it under their AMD Overclocking / PBO menu; check your manual. ",
-                "Gigabyte y ASRock lo ponen en su menú de AMD Overclocking / PBO; revisa tu manual. "
-              )) +
+            : t("If it isn't exactly there, " + "send a photo of your BIOS screen in <b>#help-and-bugs</b> on the Discord and I'll tell you where it is. ", "Si no está exactamente ahí, " + "manda una foto de la pantalla del BIOS en <b>#help-and-bugs</b> en el Discord y te digo dónde está. ")) +
           t(
             "Start at 10. Only negative, never positive. Leave every other PBO option on Auto.",
             "Empieza en 10. Solo negativo, nunca positivo. Deja todo lo demás de PBO en Auto."
