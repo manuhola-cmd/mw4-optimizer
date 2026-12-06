@@ -31,7 +31,7 @@
     <meta name="theme-color" content="#ff7a1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
@@ -42,22 +42,41 @@
         <div class="brand">
           <img src="assets/logo.svg" alt="" class="logo" />
           <div>
-            <h1>Dialed <span>In</span></h1>
+            <h1>Dialed In</h1>
             <div class="by" data-i18n="by">by Sofrito</div>
           </div>
         </div>
-        <div class="lang" id="lang">
-          <button data-v="en">EN</button><button data-v="es">ES</button
-          ><button class="news-btn" id="newsBtn" type="button">What's new</button>
-        </div>
+        <nav class="topnav">
+          <div class="viewsw" id="view">
+            <button data-v="game" data-i18n="v_game">Game settings</button
+            ><button data-v="pc" data-i18n="v_pc">Your PC</button>
+          </div>
+          <div class="lang" id="lang">
+            <button class="news-btn" id="newsBtn" type="button">What's new</button
+            ><button data-v="en">EN</button><button data-v="es">ES</button>
+          </div>
+        </nav>
       </div>
+      <span id="vGameSub" hidden></span>
     </header>
 
     <main>
-      <section>
-        <div class="card sticky">
-          <h2 data-i18n="pc">Your PC</h2>
-          <details class="help" style="margin-top: 0">
+      <div class="specbar" id="specBar">
+        <div class="chips" id="chips"></div>
+        <button type="button" class="link" id="editSpecs" data-i18n="edit_specs">Edit specs</button>
+      </div>
+
+      <section class="form" id="formWrap">
+        <div class="steps" id="steps">
+          <button type="button" data-s="1"><i></i><span data-i18n="st1">1 · Your PC</span></button>
+          <button type="button" data-s="2"><i></i><span data-i18n="st2">2 · Monitor</span></button>
+          <button type="button" data-s="3"><i></i><span data-i18n="st3">3 · Game</span></button>
+        </div>
+
+        <div class="step" data-s="1">
+          <h2 data-i18n="q_pc">What's in your PC?</h2>
+          <p class="lead" data-i18n="q_pc_s">The more exact this is, the more exact your settings.</p>
+          <details class="help quick">
             <summary data-i18n="allhelp_t">Get all my specs at once</summary>
             <ol>
               <li data-i18n="all1">
@@ -157,7 +176,7 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
             </ol>
           </details>
 
-          <label for="board" data-i18n="board">Motherboard</label>
+          <label for="board"><span data-i18n="board">Motherboard</span> <i class="opt" data-i18n="opt_board">Optional · for BIOS steps</i></label>
           <input
             id="board"
             class="field"
@@ -225,7 +244,49 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
             </ol>
           </details>
 
-          <h2 style="margin-top: 20px" data-i18n="monitor">Your monitor</h2>
+          
+          <div class="optional">
+            <label class="opthead"><span data-i18n="yournet">Your internet</span> <i class="opt" data-i18n="opt_net">Optional · for the Internet steps</i></label>
+
+          <label for="conn" data-i18n="conn">PC connected by</label>
+          <select id="conn">
+            <option value="" data-i18n="select">Select…</option>
+            <option value="cable" data-i18n="o_cable">Cable (Ethernet)</option>
+            <option value="wifi">Wi‑Fi</option>
+          </select>
+          <div class="row">
+            <div>
+              <label for="isp" data-i18n="isp">Provider</label
+              ><select id="isp"></select>
+            </div>
+            <div>
+              <label for="router" data-i18n="router">Router</label
+              ><select id="router"></select>
+            </div>
+          </div>
+          <details class="help">
+            <summary data-i18n="nethelp_t">How do I check this?</summary>
+            <ol>
+              <li data-i18n="net1">
+                <b>Cable or Wi‑Fi:</b> open Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) →
+                <b>Performance</b>. If you see <b>Ethernet</b> with traffic, you're on cable; if you see
+                <b>Wi‑Fi</b>, you're not.
+              </li>
+              <li data-i18n="net2">
+                <b>Router:</b> it's the app you use to manage your Wi‑Fi (eero, Google Home, Nighthawk, ASUS
+                Router, Deco/Tether…) or the brand on the box. If you only have the box your provider gave
+                you, pick <b>Only my provider's gateway</b>.
+              </li>
+            </ol>
+          </details>
+
+                    </div>
+        </div>
+
+        <div class="step" data-s="2">
+          <h2 data-i18n="q_mon">What monitor do you play on?</h2>
+          <p class="lead" data-i18n="q_mon_s">Your goal is its Hz, so the app knows how many FPS to aim for.</p>
+
           <div class="row">
             <div>
               <label for="res" data-i18n="res">Resolution</label>
@@ -282,49 +343,14 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
             </p>
           </details>
 
-          <h2 style="margin-top: 20px" data-i18n="yournet">Your internet</h2>
-          <label for="conn" data-i18n="conn">PC connected by</label>
-          <select id="conn">
-            <option value="" data-i18n="select">Select…</option>
-            <option value="cable" data-i18n="o_cable">Cable (Ethernet)</option>
-            <option value="wifi">Wi‑Fi</option>
-          </select>
-          <div class="row">
-            <div>
-              <label for="isp" data-i18n="isp">Provider</label
-              ><select id="isp"></select>
-            </div>
-            <div>
-              <label for="router" data-i18n="router">Router</label
-              ><select id="router"></select>
-            </div>
-          </div>
-          <details class="help">
-            <summary data-i18n="nethelp_t">How do I check this?</summary>
-            <ol>
-              <li data-i18n="net1">
-                <b>Cable or Wi‑Fi:</b> open Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) →
-                <b>Performance</b>. If you see <b>Ethernet</b> with traffic, you're on cable; if you see
-                <b>Wi‑Fi</b>, you're not.
-              </li>
-              <li data-i18n="net2">
-                <b>Router:</b> it's the app you use to manage your Wi‑Fi (eero, Google Home, Nighthawk, ASUS
-                Router, Deco/Tether…) or the brand on the box. If you only have the box your provider gave
-                you, pick <b>Only my provider's gateway</b>.
-              </li>
-            </ol>
-          </details>
+                  </div>
 
-          <h2 style="margin-top: 20px" data-i18n="yourgame">Your game</h2>
+        <div class="step" data-s="3">
+          <h2 data-i18n="q_game">What do you play the most?</h2>
+          <p class="lead" data-i18n="q_game_s">You can switch games anytime without filling this in again.</p>
+
           <label for="game" data-i18n="game">Game</label>
           <select id="game"></select>
-          <label data-i18n="prio">What matters more to you</label>
-          <div class="seg" id="prio">
-            <button data-v="perf" data-i18n="p_perf">Performance</button>
-            <button data-v="bal" data-i18n="p_bal">Balanced</button>
-            <button data-v="look" data-i18n="p_look">Visuals</button>
-          </div>
-          <p class="note" id="prioNote"></p>
           <div id="codInputs">
             <label for="fov" data-i18n="fov">Field of View (FOV)</label>
             <input
@@ -342,40 +368,31 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
               <button data-v="wz">Warzone / DMZ</button>
             </div>
           </div>
+                </div>
+
+        <div class="actions">
+          <button type="button" class="link" id="stepBack" data-i18n="back">Back</button>
+          <button type="button" class="btn" id="stepNext">Next</button>
         </div>
+        <p class="priv" data-i18n="priv">Nothing you enter is saved or sent anywhere.</p>
       </section>
 
-      <section>
-        <div class="viewsw" id="view">
-          <button data-v="pc">
-            <span data-i18n="v_pc">1 · Your PC</span
-            ><small data-i18n="v_pc_s">Windows, drivers and checks. Helps every game.</small>
-          </button>
-          <button data-v="game">
-            <span data-i18n="v_game">2 · Game settings</span><small id="vGameSub"></small>
-          </button>
-        </div>
-
+      <section id="resultsWrap">
         <div id="pcView">
           <div class="card" id="pcEmpty" style="display: none">
             <h2 data-i18n="empty_t">Almost there</h2>
             <p class="note" style="font-size: 14px; margin: 0" id="pcEmptyMsg"></p>
           </div>
           <div class="alerts" id="pcAlerts"></div>
-          <div class="card" id="pcCard">
-            <div class="tabs" id="pcTabs"></div>
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th data-i18n="th_where">Where</th>
-                  <th data-i18n="th_to">Set to</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="pcBody"></tbody>
-            </table>
-            <p class="foot" id="pcFoot"></p>
+          <div class="settings" id="pcCard">
+            <nav class="side tabs" id="pcTabs"></nav>
+            <div class="list">
+              <h3 id="pcTitle"></h3>
+              <table>
+                <tbody id="pcBody"></tbody>
+              </table>
+              <p class="foot" id="pcFoot"></p>
+            </div>
           </div>
         </div>
 
@@ -386,37 +403,49 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
           </div>
           <div id="results">
             <div class="result-top">
-              <div class="stat">
-                <div class="k" data-i18n="k_cap">Your goal</div>
-                <div class="v" id="capVal">–</div>
-                <div class="s" id="capSub"></div>
+              <div class="hero">
+                <div class="k" id="heroK">Estimated FPS</div>
+                <div class="big"><span class="v" id="estFps">–</span><span class="hz" id="heroHz"></span></div>
+                <p class="verdict"><span id="verdict"></span> <span id="estSub"></span></p>
               </div>
-              <div class="stat">
-                <div class="k" data-i18n="k_adj">How it looks</div>
-                <div class="v" id="tierName">–</div>
-                <div class="s" id="tierSub"></div>
-              </div>
-              <div class="stat est">
-                <div class="k" data-i18n="k_fps">Estimated FPS</div>
-                <div class="v" id="estFps">–</div>
-                <div class="s" id="estSub"></div>
+              <div class="facts">
+                <div>
+                  <div class="k" data-i18n="prio">What matters more to you</div>
+
+          <div class="seg" id="prio">
+            <button data-v="perf" data-i18n="p_perf">Performance</button>
+            <button data-v="bal" data-i18n="p_bal">Balanced</button>
+            <button data-v="look" data-i18n="p_look">Visuals</button>
+          </div>
+          <p class="note" id="prioNote"></p>
+                          </div>
+                <div class="fact">
+                  <span class="k" data-i18n="k_adj">How it looks</span>
+                  <div class="r"><div class="v" id="tierName">–</div></div>
+                </div>
+                <div class="fact">
+                  <span class="k" data-i18n="k_up">Upscaling</span>
+                  <div class="r"><div class="v" id="upVal">–</div></div>
+                </div>
+                <div class="fact" id="goalFact">
+                  <span class="k" data-i18n="k_lim">Frame limit</span>
+                  <div class="r"><div class="v" id="capVal">–</div><div class="s" id="capSub"></div></div>
+                </div>
               </div>
             </div>
             <div class="alerts" id="alerts"></div>
-            <div class="card">
-              <div class="tabs" id="tabs"></div>
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th data-i18n="th_set">Setting</th>
-                    <th data-i18n="th_to">Set to</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody id="tbody"></tbody>
-              </table>
-              <p class="foot" id="footNote"></p>
+            <div class="settings">
+              <nav class="side tabs" id="tabs"></nav>
+              <div class="list">
+                <div class="listhead">
+                  <h3 id="tabTitle"></h3>
+                  <label class="switch"><input type="checkbox" id="onlyChg" /><span></span><b data-i18n="only_chg">Only what to change</b></label>
+                </div>
+                <table id="gameTable">
+                  <tbody id="tbody"></tbody>
+                </table>
+                <p class="foot" id="footNote"></p>
+              </div>
             </div>
           </div>
         </div>

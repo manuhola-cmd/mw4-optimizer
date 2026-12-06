@@ -236,8 +236,8 @@ function driverRows() {
     return [
       {
         h: t(
-          "Pick your graphics card on the left to see your driver settings.",
-          "Escoge tu tarjeta de video a la izquierda para ver los settings del driver."
+          "Pick your graphics card in Edit specs to see your driver settings.",
+          "Escoge tu tarjeta de video en Cambiar specs para ver los settings del driver."
         ),
       },
     ];
@@ -1137,8 +1137,8 @@ function biosRows() {
       "Busca " + prof + " (EZ Mode) o la pestaña de memoria / overclocking"
     ),
     t(
-      "Put your motherboard on the left to see the exact menu.",
-      "Pon tu motherboard a la izquierda para ver el menú exacto."
+      "Put your motherboard in Edit specs to see the exact menu.",
+      "Pon tu motherboard en Cambiar specs para ver el menú exacto."
     ),
   ];
   R.push(
@@ -1289,8 +1289,8 @@ function biosAlerts() {
     A.push([
       "info",
       t(
-        "<b>Add your motherboard on the left</b> to see the exact menus for ASUS, MSI, Gigabyte or ASRock. Without it you get the general names.",
-        "<b>Pon tu motherboard a la izquierda</b> para ver los menús exactos de ASUS, MSI, Gigabyte o ASRock. Sin eso te salen los nombres generales."
+        "<b>Add your motherboard in Edit specs</b> to see the exact menus for ASUS, MSI, Gigabyte or ASRock. Without it you get the general names.",
+        "<b>Pon tu motherboard en Cambiar specs</b> para ver los menús exactos de ASUS, MSI, Gigabyte o ASRock. Sin eso te salen los nombres generales."
       ),
     ]);
   A.push([
@@ -1412,7 +1412,7 @@ function advancedRows() {
     R.push({
       where: g
         ? t("Intel Graphics Software", "Intel Graphics Software")
-        : t("Pick your graphics card on the left", "Escoge tu tarjeta a la izquierda"),
+        : t("Pick your graphics card in Edit specs", "Escoge tu tarjeta en Cambiar specs"),
       what: t("No automatic tuning recommended here", "Aquí no recomendamos tuning automático"),
       set: t("Leave at default", "Déjalo en default"),
     });
@@ -1486,7 +1486,7 @@ function advancedRows() {
     });
   else
     R.push({
-      where: t("Pick your CPU on the left", "Escoge tu CPU a la izquierda"),
+      where: t("Pick your CPU in Edit specs", "Escoge tu CPU en Cambiar specs"),
       what: t("CPU tuning depends on your processor", "El ajuste del CPU depende de tu procesador"),
       set: "—",
     });

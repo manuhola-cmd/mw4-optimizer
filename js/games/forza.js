@@ -166,8 +166,8 @@ GAMES.forza = {
     A.push([
       "info",
       t(
-        "<b>First 30 minutes can stutter</b> while the game builds its shaders. That's normal; judge FPS after that. Racing doesn't need super high FPS: if it looks bad, try Visuals on the left.",
-        "<b>Los primeros 30 minutos pueden dar tirones</b> mientras el juego arma los shaders. Es normal; mide los FPS después. En carreras no necesitas FPS altísimos: si se ve feo, prueba Gráficos a la izquierda."
+        "<b>First 30 minutes can stutter</b> while the game builds its shaders. That's normal; judge FPS after that. Racing doesn't need super high FPS: if it looks bad, try Visuals above.",
+        "<b>Los primeros 30 minutos pueden dar tirones</b> mientras el juego arma los shaders. Es normal; mide los FPS después. En carreras no necesitas FPS altísimos: si se ve feo, prueba Gráficos arriba."
       ),
     ]);
     A.push([
