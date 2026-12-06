@@ -254,6 +254,14 @@ $("view").addEventListener("click", (e) => {
     run();
   }
 });
+// Buttons at the end of each section that jump to the other one
+["goGame", "goPc"].forEach((id) =>
+  $(id).addEventListener("click", () => {
+    state.view = $(id).dataset.go;
+    run();
+    window.scrollTo(0, 0);
+  }),
+);
 $("lang").addEventListener("click", (e) => {
   if (e.target.dataset.v) {
     state.lang = e.target.dataset.v;
@@ -710,6 +718,18 @@ function run() {
   renderGame();
   $("about").innerHTML = aboutHtml();
   $("newsBtn").textContent = t("What's new", "Novedades");
+  $("goPc").innerHTML =
+    "<span>" +
+    t("Next: Your PC", "Ahora: Tu PC") +
+    "<small>" +
+    t("Windows, drivers and BIOS settings to get even more FPS", "Settings de Windows, drivers y BIOS para sacarle más FPS") +
+    '</small></span><span class="arr">→</span>';
+  $("goGame").innerHTML =
+    "<span>" +
+    t("Go to Game settings", "Ir a Settings del juego") +
+    "<small>" +
+    t("The in-game settings for your PC and monitor", "Los settings dentro del juego para tu PC y monitor") +
+    '</small></span><span class="arr">→</span>';
 }
 
 // About: why I made this, thanks, contact

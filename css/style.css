@@ -313,6 +313,7 @@ kbd {
 }
 
 /* ---------- top nav: Game settings / Your PC ---------- */
+/* Looks like a real switch so people see they can tap between the two sections */
 .topnav {
   display: flex;
   align-items: center;
@@ -321,22 +322,58 @@ kbd {
 .viewsw {
   display: flex;
   gap: 4px;
+  padding: 4px;
+  background: var(--s1);
+  border: 1px solid var(--line2);
+  border-radius: 11px;
 }
 .viewsw button {
   background: none;
   border: 0;
-  color: var(--muted);
-  padding: 6px 10px;
-  font: 500 14.5px Inter;
-  cursor: pointer;
-  border-radius: 7px;
-}
-.viewsw button:hover,
-.viewsw button.on {
   color: var(--text);
+  padding: 8px 16px;
+  font: 600 14.5px Inter;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.viewsw button:hover {
+  background: var(--s2);
 }
 .viewsw button.on {
+  background: var(--accent);
+  color: #111;
+}
+
+/* Button at the end of each section that sends you to the other one */
+.goview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px 18px;
   background: var(--s1);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  color: var(--text);
+  font: 600 15px Inter;
+  text-align: left;
+  cursor: pointer;
+}
+.goview:hover {
+  background: var(--s2);
+}
+.goview small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.goview .arr {
+  color: var(--accent);
+  font-size: 20px;
 }
 
 /* ---------- specs as chips ---------- */
@@ -1032,8 +1069,19 @@ td.val .tag {
   margin-top: 2px;
 }
 @media (max-width: 600px) {
+  /* Phone: logo + EN/ES on top, the section switch on its own full-width row */
+  .topnav {
+    display: contents;
+  }
+  .lang {
+    order: 2;
+  }
   .viewsw {
-    gap: 22px;
+    order: 3;
+    flex-basis: 100%;
+  }
+  .viewsw button {
+    flex: 1;
   }
   .viewsw button small {
     display: none;
@@ -1046,10 +1094,13 @@ td.val .tag {
   .topnav {
     gap: 6px;
   }
-  .viewsw button,
   .lang button {
     padding: 6px 6px;
     font-size: 13.5px;
+  }
+  .viewsw button {
+    padding: 10px 8px;
+    font-size: 14.5px;
   }
   .news-btn {
     display: none;
