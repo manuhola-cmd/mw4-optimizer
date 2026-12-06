@@ -856,11 +856,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.04.2";
+const VERSION = "2026.12.06.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "6 dic",
+          "Diseño nuevo. Lo primero que ves es tu resultado en grande, tus specs salen arriba en una línea, cada setting dice qué tenía antes, y el switch de \"Solo lo que hay que cambiar\" esconde lo que ya está bien. Las specs ahora se llenan en 3 pasos cortos. Y abajo están mi Facebook, Instagram y el Discord de WOLF Pack.",
+        ],
         [
           "4 dic",
           "Forza Horizon 6 en Beta. Ray tracing apagado, texturas según tu VRAM (las tarjetas de 8 GB se llenan rápido en este juego) y la meta en máximo 120 FPS, porque en carreras no necesitas más. Si lo juegas, pon tus FPS en #share-your-results.",
@@ -907,6 +911,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 6",
+          "New look. Your result comes first and big, your specs sit on one line at the top, every setting says what it was before, and the \"Only what to change\" switch hides what's already right. Specs now go in 3 short steps. And my Facebook, Instagram and the WOLF Pack Discord are at the bottom.",
+        ],
         [
           "Dec 4",
           "Forza Horizon 6 is in Beta. Ray tracing off, textures based on your VRAM (8 GB cards fill up fast in this game) and the goal capped at 120 FPS, because racing doesn't need more. If you play it, post your FPS in #share-your-results.",
