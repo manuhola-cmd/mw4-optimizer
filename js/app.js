@@ -721,11 +721,12 @@ const THANKS = [
   ["ElCompay", "RTX 5060 Ti · Warzone"],
   ["chem_z", "RTX 4060 Ti · Warzone · NVIDIA settings idea", "RTX 4060 Ti · Warzone · idea de los settings de NVIDIA"],
 ];
-// Where to find me (Discord profile goes here once I have the user ID)
+// Where to find me
 const SOCIAL = [
   ["Facebook", "https://www.facebook.com/share/1A33Z5dCBH/"],
   ["Instagram", "https://www.instagram.com/manuhola/"],
   ["WOLF Pack Discord", "https://discord.gg/NXvGs2F2x5"],
+  ["Sofrito on Discord", "https://discord.com/users/933050924027478107"],
 ];
 function aboutHtml() {
   const es = state.lang === "es";
