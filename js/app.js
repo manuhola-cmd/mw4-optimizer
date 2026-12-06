@@ -142,7 +142,25 @@ function bindUI() {
   if (document.activeElement !== $("ramSpeed")) $("ramSpeed").value = state.ramSpeed || "";
   if (document.activeElement !== $("hz")) $("hz").value = state.hz || "";
   if (document.activeElement !== $("fov")) $("fov").value = state.fov || "";
-  if (document.activeElement !== $("board")) $("board").value = state.board || "";
+  // Motherboard: brand + chipset lists (all the app needs for exact BIOS menus)
+  {
+    const b = parseBoard(state.board) || {},
+      cv = cpuVendor(),
+      chips = CHIPSETS.filter((c) => !cv || c[1] === cv);
+    $("boardBrand").value = b.brand || (state.board && /^Other/.test(state.board) ? "Other" : "");
+    let html = '<option value="">' + t("Chipset", "Chipset") + "</option>",
+      grp = "";
+    chips.forEach((c) => {
+      if (c[2] !== grp) {
+        if (grp) html += "</optgroup>";
+        grp = c[2];
+        html += '<optgroup label="' + c[1] + " " + c[2] + '">';
+      }
+      html += "<option>" + c[0] + "</option>";
+    });
+    $("boardChip").innerHTML = html + "</optgroup>";
+    $("boardChip").value = b.chipset && chips.some((c) => c[0] === b.chipset) ? b.chipset : "";
+  }
   $("res").value = state.res;
   $("vrr").checked = state.vrr;
   $("dual").checked = state.dual;
@@ -190,10 +208,12 @@ function bindUI() {
     run();
   })
 );
-$("board").addEventListener("input", (e) => {
-  state.board = e.target.value;
-  run();
-});
+["boardBrand", "boardChip"].forEach((id) =>
+  $(id).addEventListener("change", () => {
+    state.board = [$("boardBrand").value, $("boardChip").value].filter(Boolean).join(" ");
+    run();
+  })
+);
 $("vrr").addEventListener("change", (e) => {
   state.vrr = e.target.checked;
   run();
@@ -431,13 +451,7 @@ function renderBoard() {
     return;
   }
   if (!b.chipset && !b.brand) {
-    out.innerHTML =
-      '<span class="warn">' +
-      t(
-        "Couldn't read the brand or chipset. Copy the BaseBoard Product exactly as it shows in msinfo32.",
-        "No pude leer la marca ni el chipset. Copia el BaseBoard Product tal como sale en msinfo32."
-      ) +
-      "</span>";
+    out.innerHTML = "";
     return;
   }
   out.innerHTML =

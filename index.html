@@ -177,14 +177,17 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
           </details>
 
           <label for="board"><span data-i18n="board">Motherboard</span> <i class="opt" data-i18n="opt_board">Optional · for BIOS steps</i></label>
-          <input
-            id="board"
-            class="field"
-            type="text"
-            placeholder="e.g. ROG STRIX B650E-E GAMING WIFI"
-            data-i18n-ph="ph_board"
-            autocomplete="off"
-          />
+          <div class="row">
+            <select id="boardBrand" aria-label="Brand">
+              <option value="" data-i18n="b_brand">Brand</option>
+              <option>ASUS</option>
+              <option>MSI</option>
+              <option>Gigabyte</option>
+              <option>ASRock</option>
+              <option value="Other" data-i18n="b_other">Other</option>
+            </select>
+            <select id="boardChip" aria-label="Chipset"></select>
+          </div>
           <div id="boardOut" class="boardout"></div>
           <details class="help">
             <summary data-i18n="boardhelp_t">How do I find my motherboard and BIOS?</summary>
@@ -193,12 +196,11 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
                 Press <kbd>Win</kbd>+<kbd>R</kbd>, type <b>msinfo32</b> and press <kbd>Enter</kbd>.
               </li>
               <li data-i18n="board2">
-                In <b>System Summary</b>, look for <b>BaseBoard Manufacturer</b> and <b>BaseBoard Product</b>.
-                Copy the Product (the model) into the field above.
+                In <b>System Summary</b>, <b>BaseBoard Manufacturer</b> is the brand (ASUSTeK = ASUS, Micro-Star = MSI).
               </li>
               <li data-i18n="board3">
-                The <b>chipset</b> is inside the model name (for example <b>B650E</b> in
-                <i>ROG STRIX B650E-E</i>). The app reads it for you.
+                <b>BaseBoard Product</b> is the model. The <b>chipset</b> is the letter and 3 numbers inside it: <b>B650E</b> in
+                <i>ROG STRIX B650E-E</i>, <b>Z790</b> in <i>MAG Z790 TOMAHAWK</i>. Pick that one.
               </li>
               <li data-i18n="board4">
                 In the same window, <b>BIOS Version/Date</b> tells you how old your BIOS is. If it's more than
