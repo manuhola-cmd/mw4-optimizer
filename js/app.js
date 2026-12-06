@@ -24,6 +24,8 @@ let state = {
   isp: "",
   router: "",
   advOk: false,
+  step: 1, // form step while editing specs
+  onlyChg: true,
 };
 try {
   const saved = JSON.parse(localStorage.getItem("mw4opt") || "null");
@@ -37,6 +39,8 @@ function save() {
 if (!state.lang) state.lang = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
 if (state.tab === "driver") state.tab = "display"; // that tab moved to "Your PC → Drivers"
 if (!GAMES[state.game]) state.game = "cod";
+// Open on the form until the specs are in; after that, straight to the results
+let editing = true;
 // saved names from older versions: map to the new list, or clear so the person picks again
 (function () {
   const has = (n) => CPUS.some((c) => c[0] === n);
@@ -226,6 +230,7 @@ $("view").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (b && b.dataset.v) {
     state.view = b.dataset.v;
+    if (specsDone()) editing = false;
     run();
   }
 });
@@ -236,27 +241,75 @@ $("lang").addEventListener("click", (e) => {
   }
 });
 $("tabs").addEventListener("click", (e) => {
-  if (e.target.dataset.t) {
-    state.tab = e.target.dataset.t;
+  const b = e.target.closest("button");
+  if (b && b.dataset.t) {
+    state.tab = b.dataset.t;
     run();
   }
 });
 $("pcTabs").addEventListener("click", (e) => {
-  if (e.target.dataset.t) {
-    state.pctab = e.target.dataset.t;
+  const b = e.target.closest("button");
+  if (b && b.dataset.t) {
+    state.pctab = b.dataset.t;
     run();
   }
 });
+$("onlyChg").addEventListener("change", (e) => {
+  state.onlyChg = e.target.checked;
+  run();
+});
+// Specs form in steps
+const STEP_NEXT = [
+  ["Next: your monitor", "Siguiente: tu monitor"],
+  ["Next: your game", "Siguiente: tu juego"],
+  ["See my settings", "Ver mis settings"],
+];
+function goStep(s) {
+  state.step = Math.min(3, Math.max(1, s));
+  run();
+  window.scrollTo(0, 0);
+}
+$("steps").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (b) goStep(+b.dataset.s);
+});
+$("stepBack").addEventListener("click", () => goStep(state.step - 1));
+$("stepNext").addEventListener("click", () => {
+  if (state.step < 3) return goStep(state.step + 1);
+  editing = false;
+  state.view = "game";
+  run();
+  window.scrollTo(0, 0);
+});
+$("editSpecs").addEventListener("click", () => {
+  editing = true;
+  goStep(1);
+});
 
 // Rendering
-function tabsHtml(list, current) {
-  return list
-    .map(
-      ([id, en, es]) =>
-        '<button data-t="' + id + '"' + (id === current ? ' class="on"' : "") + ">" + t(en, es) + "</button>"
-    )
-    .join("");
+// Section list on the side; counts = how many things to do in each. Tabs outside the game get their own group.
+function tabsHtml(list, current, counts, outside) {
+  let html = "",
+    out = false;
+  if (outside) html += "<h4>" + t("In game", "En el juego") + "</h4>";
+  list.forEach(([id, en, es]) => {
+    if (outside && outside.includes(id) && !out) {
+      html += "<h4>" + t("Outside the game", "Fuera del juego") + "</h4>";
+      out = true;
+    }
+    html +=
+      '<button data-t="' +
+      id +
+      '"' +
+      (id === current ? ' class="on"' : "") +
+      ">" +
+      t(en, es) +
+      (counts && counts[id] !== undefined ? "<i>" + counts[id] + "</i>" : "") +
+      "</button>";
+  });
+  return html;
 }
+const countRows = (html) => (html.match(/<tr class="(chg|fps|act)"/g) || []).length;
 // Warnings stay visible; the informational ones go inside one "More info" so the page isn't a wall of boxes
 function alertsHtml(A) {
   const box = (a) => '<div class="alert ' + a[0] + '">' + a[1] + "</div>";
@@ -276,7 +329,7 @@ function alertsHtml(A) {
   );
 }
 // rows: arrays [name, value, default, note, flag] (game tables) or objects (see pc.js)
-function rowsHtml(rows) {
+function rowsHtml(rows, only) {
   let n = 0,
     html = "",
     pendingHeader = null;
@@ -292,9 +345,9 @@ function rowsHtml(rows) {
       }
       n++;
       const tag =
-        r.tag === "warn" ? '<span class="tag warn">' + t("Important", "Importante") + "</span>" : "";
+        r.tag === "warn" ? '<div class="tag warn">' + t("Important", "Importante") + "</div>" : "";
       html +=
-        '<tr><td class="n">' +
+        '<tr class="act"><td class="n">' +
         n +
         '</td><td><div class="where">' +
         r.where +
@@ -303,12 +356,12 @@ function rowsHtml(rows) {
         (r.note ? '<div class="note">' + r.note + "</div>" : "") +
         '</td><td class="val">' +
         trV(r.set) +
-        "</td><td>" +
         tag +
-        "</td></tr>";
+        "</td><td></td></tr>";
       return;
     }
     if (r[0] === "#keep") {
+      if (only) return;
       // a button that opens the "leave these alone" rows
       const k = rows.filter((x) => Array.isArray(x) && x[4] === "keep").length;
       html +=
@@ -329,34 +382,32 @@ function rowsHtml(rows) {
       fps = r[4] === "fps",
       keep = r[4] === "keep"; // shown on purpose, behind the button
     if (known && !change && !fps && !keep) return; // already at the right value by default → skip
+    if (only && !change && !fps) return; // "Only what to change" hides the rest
     if (pendingHeader) {
       html += '<tr class="sub"><td colspan="4">' + pendingHeader + "</td></tr>";
       pendingHeader = null;
     }
     if (!keep) n++;
     const tag = fps
-      ? '<span class="tag chg" style="background:var(--warn)">' +
-        t("Lowered for FPS", "Bajado por FPS") +
-        "</span>"
-      : change
-        ? '<span class="tag chg">' + t("Change", "Cambiar") + "</span>"
-        : keep
-          ? '<span class="tag keep">' + t("Leave it", "Déjalo") + "</span>"
-          : "";
+      ? '<div class="tag fpsdown">' + t("Lowered for FPS", "Bajado por FPS") + "</div>"
+      : keep
+        ? '<div class="tag">' + t("Leave it", "Déjalo") + "</div>"
+        : "";
     const nm = trN(r[0]),
       en = state.lang === "es" && nm !== r[0] ? '<div class="en-name">' + r[0] + "</div>" : "";
     html +=
-      (keep ? '<tr class="keep-row"><td class="n">·' : '<tr><td class="n">' + n) +
+      (keep
+        ? '<tr class="keep-row"><td class="n">·'
+        : '<tr class="' + (fps ? "fps" : change ? "chg" : known ? "" : "act") + '"><td class="n">') +
       "</td><td>" +
       nm +
       en +
       (r[3] ? '<div class="note">' + trNote(r[3]) + "</div>" : "") +
       '</td><td class="val">' +
       trV(r[1]) +
-      (change ? '<div class="note">' + t("Default", "Predeterminado") + ": " + trV(r[2]) + "</div>" : "") +
-      "</td><td>" +
+      (change ? '<div class="note">' + t("was ", "antes: ") + trV(r[2]) + "</div>" : "") +
       tag +
-      "</td></tr>";
+      "</td><td></td></tr>";
   });
   if (!html && pendingHeader) html = '<tr><td colspan="4" class="note">' + pendingHeader + "</td></tr>";
   if (!html)
@@ -428,12 +479,12 @@ function renderPc() {
       "Pick " +
         en +
         " on " +
-        (window.innerWidth < 860 ? "the form above" : "the left") +
+        "Edit specs" +
         " and I'll tell you what to change on your PC. The more you fill in (motherboard, internet), the more exact it gets.",
       "Escoge " +
         es +
         " en " +
-        (window.innerWidth < 860 ? "el formulario de arriba" : "la izquierda") +
+        "Cambiar specs" +
         " y te digo qué cambiar en tu PC. Mientras más llenes (motherboard, internet), más exacto."
     );
     return;
@@ -457,7 +508,19 @@ function renderPc() {
             : []
     )
   );
-  $("pcTabs").innerHTML = tabsHtml(PC_TABS, state.pctab);
+  const pcRows = {
+    windows: windowsRows,
+    drivers: driverRows,
+    bios: biosRows,
+    internet: internetRows,
+    check: checkRows,
+    advanced: advancedRows,
+  };
+  const pcCounts = {};
+  PC_TABS.forEach(([id]) => (pcCounts[id] = countRows(rowsHtml(pcRows[id]()))));
+  $("pcTabs").innerHTML = tabsHtml(PC_TABS, state.pctab, pcCounts);
+  const pt = PC_TABS.find((x) => x[0] === state.pctab);
+  $("pcTitle").textContent = t(pt[1], pt[2]);
   if (state.pctab === "advanced" && !state.advOk && !isLaptop()) {
     $("pcBody").innerHTML = '<tr><td colspan="4">' + advancedGateHtml() + "</td></tr>";
     $("advOk").addEventListener("click", () => {
@@ -485,8 +548,8 @@ function renderPc() {
       ? (state.win
           ? ""
           : t(
-              "Pick Windows 10 or 11 on the left; showing Windows 11 for now. ",
-              "Escoge Windows 10 u 11 a la izquierda; por ahora sale Windows 11. "
+              "Pick Windows 10 or 11 in Edit specs; showing Windows 11 for now. ",
+              "Escoge Windows 10 u 11 en Cambiar specs; por ahora sale Windows 11. "
             )) +
         t(
           "Menu names are in English. If your Windows is in another language, the names change a little.",
@@ -506,8 +569,8 @@ function renderPc() {
             ? (state.isp && state.router && state.conn
                 ? ""
                 : t(
-                    "Fill in Your internet on the left to get steps for your provider and router. ",
-                    "Llena Tu internet a la izquierda para ver los pasos de tu proveedor y tu router. "
+                    "Fill in Your internet in Edit specs to get steps for your provider and router. ",
+                    "Llena Tu internet en Cambiar specs para ver los pasos de tu proveedor y tu router. "
                   )) +
               t(
                 "Router menus change with firmware updates; if something isn't where it says, search your model with that setting's name.",
@@ -537,23 +600,94 @@ function renderGame() {
   const tabs = g.tabs();
   if (!tabs.some((x) => x[0] === state.tab)) state.tab = tabs[0][0];
   const r = g.compute();
-  $("estFps").textContent = r.stats.fps;
-  $("estFps").className = "v " + (r.stats.fpsOk ? "ok" : "warn");
-  $("estSub").textContent = r.stats.fpsSub;
+  const beta = r.stats.fps === "Beta";
+  // Beta games have no estimate yet: the goal leads instead
+  $("heroK").textContent = beta ? t("Your goal", "Tu meta") : t("Estimated FPS", "FPS estimados");
+  $("estFps").textContent = beta ? r.stats.cap : r.stats.fps;
+  $("estFps").className = "v" + (beta || r.stats.fpsOk ? "" : " warn");
+  $("heroHz").textContent = state.hz ? "/ " + state.hz + " Hz" : "";
+  $("goalFact").style.display = beta ? "none" : "";
+  $("verdict").className = beta ? "" : r.stats.fpsOk ? "ok" : "warn";
+  $("verdict").textContent = beta
+    ? ""
+    : r.stats.fpsOk
+      ? state.prio === "look"
+        ? t("Your PC reaches the goal.", "Tu PC llega a la meta.")
+        : t("Your PC reaches your monitor.", "Tu PC llega a tu monitor.")
+      : t("Your PC doesn't reach the goal here.", "Tu PC no llega a la meta aquí.");
+  const low = r.stats.lowered;
+  $("estSub").textContent =
+    (beta
+      ? ""
+      : low === 0
+        ? t("Everything maxed. ", "Todo al máximo. ")
+        : low > 0
+          ? r.stats.fpsOk
+            ? t(low + " settings lowered, the ones you'll barely notice. ", low + " settings bajados, los que casi no se notan. ")
+            : t(low + " settings lowered. ", low + " settings bajados. ")
+          : "") +
+    r.stats.fpsSub +
+    ".";
   $("tierName").textContent = r.stats.adj;
-  $("tierSub").textContent = r.stats.adjSub;
+  $("upVal").textContent = r.stats.up || "—";
   $("capVal").textContent = r.stats.cap;
   $("capSub").textContent = r.stats.capSub;
   $("alerts").innerHTML = alertsHtml(r.alerts);
-  $("tabs").innerHTML = tabsHtml(tabs, state.tab);
-  $("tbody").innerHTML = rowsHtml(r.rows[state.tab] || []);
+  const counts = {};
+  // Beta games don't know the defaults, so every row is a step and the filter stays off
+  const only = state.onlyChg && !beta;
+  $("onlyChg").closest("label").style.display = beta ? "none" : "";
+  tabs.forEach(([id]) => (counts[id] = countRows(rowsHtml(r.rows[id] || [], only))));
+  $("tabs").innerHTML = tabsHtml(
+    tabs,
+    state.tab,
+    counts,
+    tabs.filter((x) => /nvapp|amdapp/.test(x[0])).map((x) => x[0])
+  );
+  const ct = tabs.find((x) => x[0] === state.tab);
+  $("tabTitle").textContent = t(ct[1], ct[2]);
+  $("onlyChg").checked = state.onlyChg;
+  $("tbody").innerHTML = rowsHtml(r.rows[state.tab] || [], only);
   $("footNote").textContent = g.foot(state.tab);
 }
 
+// What the person entered, as short chips above the results
+function chipsHtml() {
+  const g = GAMES[state.game],
+    short = (x) => (x || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
+    res = { 1080: "1080p", 2560: "2560×1080", 1440: "1440p", 3440: "3440×1440", 2160: "4K" }[state.res];
+  return [
+    short(state.gpu),
+    short(state.cpu),
+    state.ramGb && state.ramType
+      ? state.ramGb + " GB " + state.ramType.toUpperCase() + (state.ramSpeed ? "-" + state.ramSpeed : "")
+      : "",
+    res ? res + (state.hz ? " · " + state.hz + " Hz" : "") : "",
+    g ? g.name.replace("Call of Duty: ", "").replace(" / Warzone", "") + (g.needs.includes("fov") ? " · " + (state.mode === "wz" ? "Warzone" : "Multiplayer") : "") : "",
+  ]
+    .filter(Boolean)
+    .map((x) => '<span class="chip">' + x + "</span>")
+    .join("");
+}
+function specsDone() {
+  return !!(state.gpu && state.cpu && state.win && GAMES[state.game].ready());
+}
 function run() {
   bindUI();
   save();
   renderBoard();
+  $("formWrap").style.display = editing ? "" : "none";
+  $("specBar").style.display = editing ? "none" : "";
+  $("resultsWrap").style.display = editing ? "none" : "";
+  $("chips").innerHTML = chipsHtml();
+  document.querySelectorAll("#formWrap .step").forEach((el) => (el.style.display = +el.dataset.s === state.step ? "" : "none"));
+  [...$("steps").children].forEach((b) => {
+    b.classList.toggle("on", +b.dataset.s === state.step);
+    b.classList.toggle("done", +b.dataset.s < state.step);
+  });
+  $("stepBack").style.visibility = state.step > 1 ? "" : "hidden";
+  $("stepNext").textContent = t(...STEP_NEXT[state.step - 1]);
+  [...$("view").children].forEach((b) => b.classList.toggle("on", !editing && b.dataset.v === state.view));
   $("pcView").style.display = state.view === "pc" ? "" : "none";
   $("gameView").style.display = state.view === "game" ? "" : "none";
   renderPc();
@@ -593,12 +727,12 @@ function aboutHtml() {
         "Nadie todavía. Mándame tus FPS reales y tu nombre va aquí."
       );
   return (
-    "<h2>" +
+    '<div class="story"><div><h2>' +
     t("Why I made this", "Por qué hice esto") +
-    '</h2><div class="story"><div>' +
+    "</h2>" +
     story.map((p) => "<p>" + p + "</p>").join("") +
-    '<p class="note" style="font-size:13.5px">Sofrito</p>' +
-    "<h3>" +
+    '<p class="note" style="font-size:13.5px">Sofrito</p></div><div>' +
+    '<h3 class="first">' +
     t("Thanks to", "Gracias a") +
     "</h3><p>" +
     thanks +
@@ -615,13 +749,13 @@ function aboutHtml() {
     t("Join the Discord", "Únete al Discord") +
     "</a>. " +
     t("You'll also find people to play with there.", "Ahí también encuentras gente para jugar.") +
-    "</p>" +
-    '<p class="note" style="font-size:12.5px">' +
+    "</p></div></div>" +
+    '<p class="note priv2">' +
     t(
       "Nothing you enter here is saved or sent anywhere. Everything stays on your own device.",
       "Nada de lo que pones aquí se guarda ni se envía a ningún lado. Todo se queda en tu propio equipo."
     ) +
-    "</p></div></div>"
+    "</p>"
   );
 }
 
@@ -826,6 +960,7 @@ function openNews() {
 }
 function closeNews() {
   $("news").classList.remove("open");
+  $("newsBtn").classList.remove("new");
   try {
     localStorage.setItem("mw4opt_seen", VERSION);
   } catch (e) {}
@@ -849,11 +984,12 @@ $("lang").addEventListener("click", () =>
   }, 0)
 );
 
+editing = !specsDone();
 run();
 {
   let seen = null;
   try {
     seen = localStorage.getItem("mw4opt_seen");
   } catch (e) {}
-  if (seen !== VERSION) openNews();
+  if (seen !== VERSION) $("newsBtn").classList.add("new");
 }

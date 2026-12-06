@@ -456,8 +456,8 @@ GAMES.cod = {
   },
   missing() {
     return t(
-      "Fill in GPU, CPU, RAM, resolution, Hz and FOV on the left to see the settings for this game.",
-      "Llena GPU, CPU, RAM, resolución, Hz y FOV a la izquierda para ver los settings de este juego."
+      "Fill in GPU, CPU, RAM, resolution, Hz and FOV in Edit specs to see the settings for this game.",
+      "Llena GPU, CPU, RAM, resolución, Hz y FOV en Cambiar specs para ver los settings de este juego."
     );
   },
   tabs() {
@@ -507,6 +507,8 @@ GAMES.cod = {
             : t("Your monitor's " + e.hz + " Hz (frame limit)", "Los " + e.hz + " Hz de tu monitor (límite de FPS)"),
       // card 2: how it looks
       adj: lookName,
+      up: b.upName + " " + trV(b.upMode),
+      lowered: e.lowered.length,
       adjSub:
         b.upName +
         " " +

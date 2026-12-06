@@ -51,8 +51,8 @@ function betaReady() {
 }
 function betaMissing() {
   return t(
-    "Fill in GPU, CPU, resolution and Hz on the left to see the settings for this game.",
-    "Llena GPU, CPU, resolución y Hz a la izquierda para ver los settings de este juego."
+    "Fill in GPU, CPU, resolution and Hz in Edit specs to see the settings for this game.",
+    "Llena GPU, CPU, resolución y Hz en Cambiar specs para ver los settings de este juego."
   );
 }
 function betaStats(tr, extra) {
@@ -65,6 +65,7 @@ function betaStats(tr, extra) {
     ),
     adj: tierName(tr),
     adjSub: extra || "",
+    up: extra || "",
     cap: frameCap(),
     capSub: t("Frame rate limit", "Límite de FPS"),
   };
