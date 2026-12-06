@@ -361,7 +361,6 @@ function rowsHtml(rows, only) {
       return;
     }
     if (r[0] === "#keep") {
-      if (only) return;
       // a button that opens the "leave these alone" rows
       const k = rows.filter((x) => Array.isArray(x) && x[4] === "keep").length;
       html +=
@@ -381,8 +380,9 @@ function rowsHtml(rows, only) {
       change = known && r[1] !== r[2],
       fps = r[4] === "fps",
       keep = r[4] === "keep"; // shown on purpose, behind the button
-    if (known && !change && !fps && !keep) return; // already at the right value by default → skip
-    if (only && !change && !fps) return; // "Only what to change" hides the rest
+    // Already at the right value by default: hidden unless "Only what to change" is off
+    const same = known && !change && !fps && !keep;
+    if (same && only !== false) return;
     if (pendingHeader) {
       html += '<tr class="sub"><td colspan="4">' + pendingHeader + "</td></tr>";
       pendingHeader = null;
@@ -390,7 +390,9 @@ function rowsHtml(rows, only) {
     if (!keep) n++;
     const tag = fps
       ? '<div class="tag fpsdown">' + t("Lowered for FPS", "Bajado por FPS") + "</div>"
-      : keep
+      : same
+        ? '<div class="tag">' + t("Already like this by default", "Ya viene así") + "</div>"
+        : keep
         ? '<div class="tag">' + t("Leave it", "Déjalo") + "</div>"
         : "";
     const nm = trN(r[0]),
@@ -637,7 +639,7 @@ function renderGame() {
   // Beta games don't know the defaults, so every row is a step and the filter stays off
   const only = state.onlyChg && !beta;
   $("onlyChg").closest("label").style.display = beta ? "none" : "";
-  tabs.forEach(([id]) => (counts[id] = countRows(rowsHtml(r.rows[id] || [], only))));
+  tabs.forEach(([id]) => (counts[id] = countRows(rowsHtml(r.rows[id] || [], true))));
   $("tabs").innerHTML = tabsHtml(
     tabs,
     state.tab,
