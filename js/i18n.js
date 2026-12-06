@@ -3,6 +3,8 @@ function t(en, es) {
   return state.lang === "es" ? es : en;
 }
 const STATIC_ES = {
+  b_brand: "Marca",
+  b_other: "Otra",
   edit_specs: "Cambiar specs",
   st1: "1 · Tu PC",
   st2: "2 · Monitor",
@@ -76,9 +78,9 @@ const STATIC_ES = {
   boardhelp_t: "¿Cómo encuentro mi motherboard y el BIOS?",
   board1: "Aprieta <kbd>Win</kbd>+<kbd>R</kbd>, escribe <b>msinfo32</b> y dale <kbd>Enter</kbd>.",
   board2:
-    "En <b>System Summary</b>, busca <b>BaseBoard Manufacturer</b> y <b>BaseBoard Product</b>. Copia el Product (el modelo) en el campo de arriba.",
+    "En <b>System Summary</b>, <b>BaseBoard Manufacturer</b> es la marca (ASUSTeK = ASUS, Micro-Star = MSI).",
   board3:
-    "El <b>chipset</b> está dentro del nombre del modelo (por ejemplo <b>B650E</b> en <i>ROG STRIX B650E-E</i>). El app lo saca por ti.",
+    "<b>BaseBoard Product</b> es el modelo. El <b>chipset</b> es la letra con los 3 números que tiene adentro: <b>B650E</b> en <i>ROG STRIX B650E-E</i>, <b>Z790</b> en <i>MAG Z790 TOMAHAWK</i>. Escoge ese.",
   board4:
     "En esa misma ventana, <b>BIOS Version/Date</b> te dice qué tan viejo es tu BIOS. Si tiene más de un año, vale la pena buscar una actualización en la página del fabricante.",
   disk: "Juegos instalados en",

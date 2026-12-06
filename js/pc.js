@@ -1109,7 +1109,7 @@ function biosRows() {
     {
       where: t("Restart the PC and tap Delete", "Reinicia la PC y dale a Delete varias veces"),
       what: t("Enter the BIOS", "Entrar al BIOS"),
-      set: brand === "ASRock" ? "Delete / F2" : "Delete",
+      set: brand === "ASRock" || brand === "ASUS" ? "Delete / F2" : "Delete",
       note:
         (brand === "ASUS"
           ? t(
@@ -1122,25 +1122,26 @@ function biosRows() {
   // RAM profile
   const ram = {
     ASUS: [
-      "EZ Mode → " + prof + " → Enabled  ·  Advanced (F7) → Ai Tweaker → Ai Overclock Tuner → " + prof + " I",
+      "Advanced (F7) → Ai Tweaker → Ai Overclock Tuner → " + prof + " I",
       t(
-        "If your kit is the other type (XMP on AMD or EXPO on Intel), pick DOCP.",
-        "Si tus memorias son del otro tipo (XMP en AMD o EXPO en Intel), escoge DOCP."
+        "If your kit is the other type (XMP on AMD or EXPO on Intel), pick DOCP. On ROG Crosshair / Maximus boards the tab is called Extreme Tweaker.",
+        "Si tus memorias son del otro tipo (XMP en AMD o EXPO en Intel), escoge DOCP. En las ROG Crosshair / Maximus la pestaña se llama Extreme Tweaker."
       ),
     ],
     MSI: [
-      "EZ Mode → Memory → " +
-        prof +
-        " Profile 1  ·  Advanced → OC → DRAM Settings → A-XMP / EXPO → Profile 1",
-      "",
+      "EZ Mode → " + (cv === "AMD" ? "A-XMP/ EXPO Profile" : "XMP Profile") + " → Profile 1",
+      t(
+        "In Advanced (F7) it's under OC → " + (cv === "AMD" ? "EXPO" : "Extreme Memory Profile (XMP)") + ".",
+        "En Advanced (F7) está en OC → " + (cv === "AMD" ? "EXPO" : "Extreme Memory Profile (XMP)") + "."
+      ),
     ],
     Gigabyte: [
-      "Tweaker → Extreme Memory Profile (X.M.P.) → Profile 1",
-      t("On AMD boards it can say EXPO.", "En boards AMD puede decir EXPO."),
+      "Advanced (F2) → Tweaker → " + (cv === "AMD" ? "XMP/EXPO Profile" : "Extreme Memory Profile (X.M.P.)") + " → Profile1",
+      "",
     ],
     ASRock: [
-      "OC Tweaker → DRAM Configuration → Load " + prof + " Setting → Profile 1",
-      t("EZ Mode also has it under DRAM Information.", "En EZ Mode también está en DRAM Information."),
+      "Advanced (F6) → OC Tweaker → DRAM Profile Configuration → DRAM Profile Setting → " + prof + " profile",
+      "",
     ],
   }[brand] || [
     t(
@@ -1178,36 +1179,36 @@ function biosRows() {
   // Resizable BAR
   const rebar = {
     ASUS: [
-      "EZ Mode → Resize BAR → On",
+      "Advanced (F7) → Advanced → PCI Subsystem Settings → Above 4G Decoding → Enabled, then ReSize BAR Support → Enabled",
       t(
-        "If it won't turn on: Boot → Launch CSM → Disabled.",
-        "Si no se activa: Boot → Launch CSM → Disabled."
+        "Advanced Mode also has a ReSize BAR button on the top bar. If it won't turn on: Boot → CSM (Compatibility Support Module) → Disabled.",
+        "El Advanced Mode también tiene un botón de ReSize BAR en la barra de arriba. Si no se activa: Boot → CSM (Compatibility Support Module) → Disabled."
       ),
     ],
     ASRock: [
-      "Boot → CSM → Disabled, then Advanced → Chipset Configuration → Above 4G Decoding → Enabled → C.A.M. → Enabled",
-      t("ASRock calls it C.A.M. (Clever Access Memory).", "ASRock le dice C.A.M. (Clever Access Memory)."),
+      "Advanced (F6) → Advanced → PCI Configuration → Above 4G Decoding → Enabled, then Re-Size BAR Support → Enabled",
+      t("CSM must be off: Boot → CSM → Disabled.", "El CSM tiene que estar apagado: Boot → CSM → Disabled."),
     ],
     MSI: [
-      "Settings → Advanced → PCI Subsystem Settings → Above 4G memory + Re-Size BAR Support → Enabled",
+      "Advanced (F7) → Settings → Advanced → Above 4G memory/ Crypto Currency mining → Enabled, then Re-Size BAR Support → Enabled",
       t(
-        "CSM must be off. If you don't see it there, send a photo of your BIOS screen in <b>#help-and-bugs</b> on the Discord and I'll tell you where it is.",
-        "El CSM tiene que estar apagado. Si no lo ves ahí, manda una foto de la pantalla del BIOS en <b>#help-and-bugs</b> en el Discord y te digo dónde está."
+        "CSM must be off: Settings → Advanced → Power Management Setup → BIOS UEFI/ CSM Mode → UEFI.",
+        "El CSM tiene que estar apagado: Settings → Advanced → Power Management Setup → BIOS UEFI/ CSM Mode → UEFI."
       ),
     ],
     Gigabyte: [
-      "Settings → IO Ports → Above 4G Decoding + Re-Size BAR Support → Enabled",
-      t(
-        "CSM must be off (Boot tab). If you don't see it there, send a photo of your BIOS screen in <b>#help-and-bugs</b> on the Discord and I'll tell you where it is.",
-        "El CSM tiene que estar apagado (pestaña Boot). Si no lo ves ahí, manda una foto de la pantalla del BIOS en <b>#help-and-bugs</b> en el Discord y te digo dónde está."
-      ),
+      "Advanced (F2) → Settings → IO Ports → Above 4G Decoding → Enabled, then Re-Size BAR Support → Enabled",
+      t("CSM must be off: Boot → CSM Support → Disabled.", "El CSM tiene que estar apagado: Boot → CSM Support → Disabled."),
     ],
   }[brand] || [
     t(
       "Turn CSM off, then Above 4G Decoding + Re-Size BAR Support → Enabled",
       "Apaga el CSM y después Above 4G Decoding + Re-Size BAR Support → Enabled"
     ),
-    t("AMD calls it Smart Access Memory; ASRock, C.A.M.", "AMD le dice Smart Access Memory; ASRock, C.A.M."),
+    t(
+      "AMD calls it Smart Access Memory. Add your motherboard in Edit specs to get the exact menu.",
+      "AMD le dice Smart Access Memory. Pon tu motherboard en Cambiar specs para ver el menú exacto."
+    ),
   ];
   R.push(
     { h: "Resizable BAR" },
@@ -1243,10 +1244,10 @@ function biosRows() {
   );
   // BIOS update
   const flash = {
-    ASUS: "Tool → ASUS EZ Flash",
-    MSI: "M-FLASH",
-    Gigabyte: "Q-Flash",
-    ASRock: "Instant Flash",
+    ASUS: "Advanced (F7) → Tool → ASUS EZ Flash 3 Utility",
+    MSI: "M-FLASH (button in EZ Mode)",
+    Gigabyte: "Q-Flash (F8 in Advanced Mode)",
+    ASRock: "Advanced (F6) → Tool → Instant Flash",
   }[brand];
   R.push(
     { h: t("BIOS update", "Actualizar el BIOS") },
@@ -1442,10 +1443,10 @@ function advancedRows() {
   if (cv === "AMD" && isRyzenCO()) {
     const co =
       {
-        ASUS: "Advanced (F7) → Ai Tweaker → Precision Boost Overdrive → Curve Optimizer → All Cores",
-        MSI: "Overclocking → Advanced CPU Configuration → AMD Overclocking → Precision Boost Overdrive → Advanced → Curve Optimizer",
-        Gigabyte: "Tweaker → Precision Boost Overdrive → Curve Optimizer",
-        ASRock: "Advanced → AMD Overclocking → Precision Boost Overdrive → Curve Optimizer",
+        ASUS: "Advanced (F7) → Ai Tweaker → Curve Optimizer → All Cores",
+        MSI: "Advanced (F7) → OC → Advanced CPU Configuration → AMD Overclocking → Precision Boost Overdrive → Advanced → Curve Optimizer → All Cores",
+        Gigabyte: "Advanced (F2) → Tweaker → Advanced CPU Settings → Precision Boost Overdrive → Curve Optimizer → All Cores",
+        ASRock: "Advanced (F6) → Advanced → AMD Overclocking → Precision Boost Overdrive → Curve Optimizer → All Cores",
       }[brand] ||
       t(
         "BIOS → AMD Overclocking / Precision Boost Overdrive → Curve Optimizer → All Cores",
@@ -1458,7 +1459,7 @@ function advancedRows() {
           "Curve Optimizer (undervolt): runs cooler, can hold boost a bit longer",
           "Curve Optimizer (undervolt): corre más frío y puede sostener la velocidad un poco más"
         ),
-        set: t("Sign: Negative · Magnitude: 10", "Sign: Negative · Magnitude: 10"),
+        set: "All Core Curve Optimizer Sign: Negative · Magnitude: 10",
         tag: "warn",
         note:
           (brand === "ASUS" || brand === "MSI"
