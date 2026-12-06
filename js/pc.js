@@ -65,6 +65,12 @@ function laptopRows() {
     },
   ];
 }
+// AM4 (Ryzen 1000–5000) or AM5 (Ryzen 7000 and newer), from the board if known, else from the CPU
+function amdSocket() {
+  const b = parseBoard(state.board);
+  if (b && b.socket && /AM[45]/.test(b.socket)) return b.socket.match(/AM[45]/)[0];
+  return /Ryzen \d (5|3|2|1)\d{3}/.test(state.cpu || "") ? "AM4" : "AM5";
+}
 function windowsRows() {
   const w10 = state.win === "10",
     gpu = state.gpu || t("your graphics card", "tu tarjeta de video");
@@ -289,20 +295,35 @@ function driverRows() {
     });
   else if (cv === "AMD")
     R.push({
+      // One AMD Chipset Drivers package covers every board of a socket; link straight to AMD's page
       where:
-        "amd.com → Drivers & Support → Chipsets" +
-        (b && b.chipset ? " (" + b.socket + " · " + b.chipset + ")" : ""),
+        '<a href="https://www.amd.com/en/support/downloads/drivers.html/chipsets/' +
+        (amdSocket() === "AM4" ? "am4/b550" : "am5/b650") +
+        '.html" target="_blank" rel="noopener">' +
+        t("AMD's chipset driver page", "La página del driver de chipset de AMD") +
+        " (" +
+        amdSocket() +
+        ")</a>",
       what: t("AMD chipset driver", "Driver de chipset de AMD"),
-      set: t("Latest AMD Chipset Software", "AMD Chipset Software más reciente"),
-      note: isDualCcdX3D()
-        ? t(
-            "Very important on your CPU: it's what sends games to the cores with the 3D V-Cache. Also keep Xbox Game Bar installed and updated.",
-            "Muy importante con tu CPU: es lo que manda los juegos a los núcleos con el 3D V-Cache. También deja el Xbox Game Bar instalado y actualizado."
-          )
-        : t(
-            "Better power management and CPU scheduling. Windows Update doesn't always install the newest one.",
-            "Mejor manejo de energía y del CPU. Windows Update no siempre instala el más nuevo."
-          ),
+      set: "AMD Chipset Drivers",
+      note:
+        t(
+          "1) Open the link. 2) Under <b>Windows 11 - 64-Bit Edition</b> (or Windows 10), find <b>AMD Chipset Drivers</b> and click <b>Download</b>. 3) Open the file, click <b>Install</b> and restart when it finishes. It's the same driver for every " +
+            amdSocket() +
+            " motherboard. ",
+          "1) Abre el link. 2) Debajo de <b>Windows 11 - 64-Bit Edition</b> (o Windows 10), busca <b>AMD Chipset Drivers</b> y dale a <b>Download</b>. 3) Abre el archivo, dale a <b>Install</b> y reinicia cuando termine. Es el mismo driver para todas las motherboards " +
+            amdSocket() +
+            ". "
+        ) +
+        (isDualCcdX3D()
+          ? t(
+              "Very important on your CPU: it's what sends games to the cores with the 3D V-Cache. Also keep Xbox Game Bar installed and updated.",
+              "Muy importante con tu CPU: es lo que manda los juegos a los núcleos con el 3D V-Cache. También deja el Xbox Game Bar instalado y actualizado."
+            )
+          : t(
+              "Windows Update doesn't always install the newest one.",
+              "Windows Update no siempre instala el más nuevo."
+            )),
       tag: isDualCcdX3D() ? "warn" : "",
     });
   else if (cv === "Intel")
