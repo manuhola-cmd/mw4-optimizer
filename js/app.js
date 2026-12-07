@@ -283,6 +283,7 @@ $("pcTabs").addEventListener("click", (e) => {
   }
 });
 $("shareBtn").addEventListener("click", copyShare);
+$("shareImg").addEventListener("click", shareImage);
 $("onlyChg").addEventListener("change", (e) => {
   state.onlyChg = e.target.checked;
   run();
@@ -700,12 +701,165 @@ function shareText() {
       : row(t("Estimated", "Estimado"), r.stats.fps + " FPS"),
     row(t("Settings", "Settings"), r.stats.adj),
     row("Upscaling", r.stats.up),
-    "▸ " + t("My real FPS", "Mis FPS reales") + ": ___",
+    "▸ " + t("My real FPS", "Mis FPS reales") + ": " + (realFps() || "___"),
     line,
     t("Dial in yours: ", "Saca el tuyo: ") + "https://manuhola-cmd.github.io/mw4-optimizer/",
   ]
     .filter(Boolean)
     .join("\n");
+}
+function realFps() {
+  const v = parseInt($("realFps").value, 10);
+  return v > 0 && v < 1000 ? v : 0;
+}
+// Square-ish card (1080x1350) people can post or send; drawn on a canvas, nothing uploaded
+async function shareCard() {
+  const g = GAMES[state.game],
+    r = g.compute(),
+    beta = r.stats.fps === "Beta",
+    real = realFps(),
+    W = 1080,
+    H = 1350,
+    c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const x = c.getContext("2d"),
+    F = (w, px) => w + " " + px + "px Inter, system-ui, sans-serif",
+    ORANGE = "#ff7a1a",
+    MUTED = "#8b8b93",
+    WHITE = "#f2f2f4";
+  try {
+    await Promise.all([document.fonts.load(F(800, 100)), document.fonts.load(F(600, 40)), document.fonts.load(F(500, 30))]);
+  } catch (e) {}
+  // background + glow
+  x.fillStyle = "#0e0e10";
+  x.fillRect(0, 0, W, H);
+  const glow = x.createRadialGradient(W * 0.85, 120, 0, W * 0.85, 120, 700);
+  glow.addColorStop(0, "rgba(255,122,26,0.22)");
+  glow.addColorStop(1, "rgba(255,122,26,0)");
+  x.fillStyle = glow;
+  x.fillRect(0, 0, W, H);
+  const P = 80;
+  // logo + name
+  const logo = new Image();
+  logo.src = "assets/logo.svg";
+  try {
+    await logo.decode();
+    x.drawImage(logo, P, 72, 84, 84);
+  } catch (e) {}
+  x.textBaseline = "alphabetic";
+  x.font = F(800, 56);
+  x.fillStyle = WHITE;
+  x.fillText("Dialed", P + 104, 133);
+  const dw = x.measureText("Dialed ").width;
+  const gr = x.createLinearGradient(P + 104 + dw, 0, P + 104 + dw + 60, 0);
+  gr.addColorStop(0, "#ffb347");
+  gr.addColorStop(1, ORANGE);
+  x.fillStyle = gr;
+  x.fillText("In", P + 104 + dw, 133);
+  // game
+  x.font = F(600, 34);
+  x.fillStyle = WHITE;
+  const gname = g.name.replace(" (Beta)", "").replace(g.needs.includes("mode") ? " / Warzone" : "@@", "");
+  x.fillText(gname, P, 250);
+  x.font = F(500, 28);
+  x.fillStyle = MUTED;
+  const mode = g.needs.includes("mode") ? (state.mode === "wz" ? "Warzone" : "Multiplayer") + "  ·  " : "";
+  x.fillText(mode + r.stats.adj, P, 294);
+  // big number
+  x.font = F(600, 30);
+  x.fillStyle = MUTED;
+  x.fillText((beta ? t("GOAL", "META") : t("ESTIMATED FPS", "FPS ESTIMADOS")), P, 400);
+  x.font = F(800, 230);
+  x.fillStyle = beta || r.stats.fpsOk ? WHITE : "#f5c400";
+  const big = String(beta ? r.stats.cap : r.stats.fps);
+  x.fillText(big, P - 8, 600);
+  const bw = x.measureText(big).width;
+  if (state.hz) {
+    x.font = F(600, 52);
+    x.fillStyle = MUTED;
+    x.fillText("/ " + state.hz + " Hz", P + bw + 14, 600);
+  }
+  // real fps pill
+  let y = 660;
+  if (real) {
+    x.fillStyle = "rgba(255,122,26,0.14)";
+    x.strokeStyle = ORANGE;
+    x.lineWidth = 3;
+    const label = t("Real in game: ", "Real en el juego: ") + real + " FPS";
+    x.font = F(700, 36);
+    const lw = x.measureText(label).width + 60;
+    x.beginPath();
+    x.roundRect(P, y, lw, 74, 37);
+    x.fill();
+    x.stroke();
+    x.fillStyle = ORANGE;
+    x.fillText(label, P + 30, y + 50);
+    y += 74;
+  }
+  // specs
+  y += 60;
+  x.fillStyle = "#26262b";
+  x.fillRect(P, y, W - 2 * P, 2);
+  const short = (v) => (v || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
+    res = { 1080: "1080p", 2560: "2560x1080", 1440: "1440p", 3440: "3440x1440", 2160: "4K" }[state.res],
+    rows = [
+      ["GPU", short(state.gpu)],
+      ["CPU", short(state.cpu)],
+      ["RAM", state.ramGb ? state.ramGb + " GB " + (state.ramType || "").toUpperCase() + (state.ramSpeed ? "-" + state.ramSpeed : "") : ""],
+      ["Monitor", res ? res + (state.hz ? " · " + state.hz + " Hz" : "") : ""],
+      ["Upscaling", r.stats.up || ""],
+    ].filter((q) => q[1]);
+  y += 30;
+  rows.forEach(([k, v]) => {
+    y += 62;
+    x.font = F(500, 30);
+    x.fillStyle = MUTED;
+    x.fillText(k, P, y);
+    x.font = F(600, 34);
+    x.fillStyle = WHITE;
+    let vv = v;
+    while (x.measureText(vv).width > W - 2 * P - 240 && vv.length > 4) vv = vv.slice(0, -2);
+    if (vv !== v) vv += "…";
+    x.textAlign = "right";
+    x.fillText(vv, W - P, y);
+    x.textAlign = "left";
+  });
+  // footer
+  x.fillStyle = ORANGE;
+  x.fillRect(0, H - 120, W, 120);
+  x.fillStyle = "#111";
+  x.font = F(700, 34);
+  x.fillText(t("Dial in yours", "Saca el tuyo"), P, H - 48);
+  x.font = F(600, 30);
+  x.textAlign = "right";
+  x.fillText("manuhola-cmd.github.io/mw4-optimizer", W - P, H - 49);
+  x.textAlign = "left";
+  return new Promise((res2) => c.toBlob(res2, "image/png"));
+}
+async function shareImage() {
+  const b = $("shareImg"),
+    old = b.textContent;
+  b.disabled = true;
+  try {
+    const blob = await shareCard(),
+      file = new File([blob], "dialed-in-result.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], text: shareText() });
+      } catch (e) {}
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dialed-in-result.png";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      b.textContent = t("Saved", "Guardada");
+      setTimeout(() => (b.textContent = old), 2000);
+    }
+  } finally {
+    b.disabled = false;
+  }
 }
 function copyShare() {
   const b = $("shareBtn"),
@@ -714,7 +868,7 @@ function copyShare() {
       b.textContent = t("Copied", "Copiado");
       b.classList.add("done");
       setTimeout(() => {
-        b.textContent = t("Copy my result", "Copiar mi resultado");
+        b.textContent = t("Copy text", "Copiar texto");
         b.classList.remove("done");
       }, 2000);
     };
