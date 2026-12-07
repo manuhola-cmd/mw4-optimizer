@@ -201,7 +201,7 @@ function build(e) {
     intel = state.gpu.startsWith("Intel");
   const upName = dl ? "NVIDIA DLSS" : intel ? "Intel XeSS" : "AMD FSR";
   const upMode = {
-    aa: dl ? "DLAA (native quality)" : "Native AA",
+    aa: dl ? "Native" : "Native AA",
     q: "Quality",
     b: "Balanced",
     p: "Performance",
@@ -296,12 +296,21 @@ function build(e) {
     ["Frame Generation", "Off", "Off", "Fake frames and more input lag. Not for multiplayer."],
     ["Ray Tracing", "Off", "Off"],
     ["Advanced Quality Settings", "See «Advanced Quality» tab", "—"],
-    ["Resolution Scaling Technique", upName + " → " + upMode, "Filmic SMAA T2X", "", low("up")],
     ...(dl
       ? [
+          ["Resolution Scaling Technique", upName, "Filmic SMAA T2X"],
+          [
+            "NVIDIA DLSS Preset",
+            upMode,
+            "—",
+            lv("up") === "aa"
+              ? t("Native is DLAA: full resolution with DLSS cleaning up the edges.", "Native es DLAA: resolución completa con DLSS limpiando los bordes.")
+              : "",
+            low("up"),
+          ],
           [
             "NVIDIA DLSS Model",
-            lv("dlssm"),
+            lv("dlssm") === "CNN" ? "CNN (Legacy)" : "Transformer",
             "—",
             lv("dlssm") === "CNN"
               ? t(
@@ -320,7 +329,7 @@ function build(e) {
             low("dlssm"),
           ],
         ]
-      : []),
+      : [["Resolution Scaling Technique", upName + " → " + upMode, "Filmic SMAA T2X", "", low("up")]]),
     ["Sharpness", { aa: "50", q: "60", b: "70", p: "80", u: "80" }[lv("up")], "50"],
     ["Variable Rate Shading", lv("vrs"), "On", "", low("vrs")],
     ["World Motion Blur", "Off", "Off"],

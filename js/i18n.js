@@ -279,7 +279,6 @@ const VAL_ES = {
   Balanced: "Equilibrado",
   Performance: "Rendimiento",
   "Ultra Performance": "Ultra rendimiento",
-  "DLAA (native quality)": "DLAA (calidad nativa)",
   "Native AA": "AA nativo",
   "3rd Person ADS": "Apuntado en 3.ª persona",
   "On + Boost": "Activado + Boost",
