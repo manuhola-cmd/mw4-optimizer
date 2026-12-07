@@ -409,26 +409,9 @@ function build(e) {
     ["3rd Person ADS Transition", "3rd Person ADS", "3rd Person ADS"],
     ["Inverted Flashbang", "On", "Off"],
   ];
-  // COD-only NVIDIA App profile (global driver settings live in the "Your PC" section)
-  const nvapp = dl
-    ? [
-        ["#NVIDIA App → Graphics → Program Settings → Call of Duty"],
-        lv("dlssm") === "Transformer"
-          ? [
-              "DLSS Override – Model Presets",
-              "Latest",
-              "Default",
-              "Newest DLSS model: sharper, costs a few FPS",
-            ]
-          : [
-              "DLSS Override – Model Presets",
-              "Default",
-              "—",
-              "Don't force the newest model: it costs FPS. The in-game DLSS Model setting handles it",
-            ],
-        ["DLSS Override – Frame Generation", "Off", "Off", "Adds input lag"],
-      ]
-    : [];
+  // COD-only NVIDIA App profile: nothing to change. The DLSS Override dialog's default
+  // (Use global) already runs the newest model, and the in-game NVIDIA DLSS Model decides.
+  const nvapp = [];
   const iface = [
     ["#Interface → Readability → Color Customization"],
     ["Color Preset", "Tritanopia", "—", "Makes enemies and teammates pop out from the map"],
@@ -477,7 +460,7 @@ GAMES.cod = {
       ["view", "View", "Vista"],
       ["iface", "Interface", "Interfaz"],
     ];
-    if (hasDLSS()) T.push(["nvapp", "NVIDIA App", "NVIDIA App"]);
+    // No NVIDIA App tab: the DLSS Override default is already right for COD
     return T;
   },
   compute() {
