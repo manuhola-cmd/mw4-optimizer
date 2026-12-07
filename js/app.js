@@ -282,6 +282,7 @@ $("pcTabs").addEventListener("click", (e) => {
     run();
   }
 });
+$("shareBtn").addEventListener("click", copyShare);
 $("onlyChg").addEventListener("change", (e) => {
   state.onlyChg = e.target.checked;
   run();
@@ -673,6 +674,40 @@ function renderGame() {
   $("onlyChg").checked = state.onlyChg;
   $("tbody").innerHTML = rowsHtml(r.rows[state.tab] || [], only);
   $("footNote").textContent = g.foot(state.tab);
+}
+
+// Plain-text result people can paste in a group; the link travels with it
+function shareText() {
+  const g = GAMES[state.game],
+    r = g.compute(),
+    beta = r.stats.fps === "Beta",
+    specs = chipsHtml().replace(/<[^>]+>/g, "|").split("|").filter(Boolean).join(" · ");
+  return [
+    "Dialed In — " + g.name,
+    specs,
+    beta
+      ? t("Goal: ", "Meta: ") + r.stats.cap + " FPS · " + r.stats.adj
+      : t("Estimated: ", "Estimado: ") + r.stats.fps + " FPS · " + r.stats.adj + (r.stats.up ? " · " + r.stats.up : ""),
+    t("My real FPS: ", "Mis FPS reales: "),
+    "https://manuhola-cmd.github.io/mw4-optimizer/",
+  ].join("\n");
+}
+function copyShare() {
+  const b = $("shareBtn"),
+    txt = shareText(),
+    ok = () => {
+      b.textContent = t("Copied", "Copiado");
+      b.classList.add("done");
+      setTimeout(() => {
+        b.textContent = t("Copy my result", "Copiar mi resultado");
+        b.classList.remove("done");
+      }, 2000);
+    };
+  try {
+    navigator.clipboard.writeText(txt).then(ok, () => prompt("", txt));
+  } catch (e) {
+    prompt("", txt);
+  }
 }
 
 // What the person entered, as short chips above the results
