@@ -21,6 +21,8 @@ const STATIC_ES = {
   priv: "Nada de lo que pones aquí se guarda ni se envía a ningún lado.",
   k_up: "Upscaling",
   k_lim: "Límite de FPS",
+  share_btn: "Copiar mi resultado",
+  share_hint: "Pégalo en un grupo con tus FPS reales",
   only_chg: "Solo lo que hay que cambiar",
   pc: "Tu PC",
   gpu: "Tarjeta gráfica (GPU)",
