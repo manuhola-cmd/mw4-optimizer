@@ -681,16 +681,30 @@ function shareText() {
   const g = GAMES[state.game],
     r = g.compute(),
     beta = r.stats.fps === "Beta",
-    specs = chipsHtml().replace(/<[^>]+>/g, "|").split("|").filter(Boolean).join(" · ");
+    short = (x) => (x || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
+    res = { 1080: "1080p", 2560: "2560x1080", 1440: "1440p", 3440: "3440x1440", 2160: "4K" }[state.res],
+    line = "━━━━━━━━━━━━━━━━━━",
+    row = (k, v) => (v ? "▸ " + k + ": " + v : "");
   return [
-    "Dialed In — " + g.name,
-    specs,
+    "DIALED IN  |  " + g.name.toUpperCase(),
+    line,
+    row("GPU", short(state.gpu)),
+    row("CPU", short(state.cpu)),
+    row("RAM", state.ramGb ? state.ramGb + " GB " + (state.ramType || "").toUpperCase() + (state.ramSpeed ? "-" + state.ramSpeed : "") : ""),
+    row("Monitor", res ? res + (state.hz ? " · " + state.hz + " Hz" : "") : ""),
+    g.needs.includes("mode") ? row(t("Mode", "Modo"), state.mode === "wz" ? "Warzone" : "Multiplayer") : "",
+    line,
     beta
-      ? t("Goal: ", "Meta: ") + r.stats.cap + " FPS · " + r.stats.adj
-      : t("Estimated: ", "Estimado: ") + r.stats.fps + " FPS · " + r.stats.adj + (r.stats.up ? " · " + r.stats.up : ""),
-    t("My real FPS: ", "Mis FPS reales: "),
-    "https://manuhola-cmd.github.io/mw4-optimizer/",
-  ].join("\n");
+      ? row(t("Goal", "Meta"), r.stats.cap + " FPS")
+      : row(t("Estimated", "Estimado"), r.stats.fps + " FPS"),
+    row(t("Settings", "Settings"), r.stats.adj),
+    row("Upscaling", r.stats.up),
+    "▸ " + t("My real FPS", "Mis FPS reales") + ": ___",
+    line,
+    t("Dial in yours: ", "Saca el tuyo: ") + "https://manuhola-cmd.github.io/mw4-optimizer/",
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 function copyShare() {
   const b = $("shareBtn"),
