@@ -20,7 +20,7 @@ const KNOBS = {
   detail: { lv: ["High", "Normal", "Low"], g: [1.04, 1.02], c: [2, 4] },
   particle: { lv: ["Normal", "Low", "Very Low"], g: [1.015, 1.01], c: [1, 1] },
   shader: { lv: ["High", "Medium", "Low"], g: [1.03, 1.02], c: [3, 4] },
-  surface: { lv: ["High", "Medium", "Low"], g: [1.01, 1.01], c: [2, 3] },
+  surface: { lv: ["High", "Low"], g: [1.02], c: [5] }, // the game only has Low and High (checked in-game)
   stream: { lv: ["Default", "Low"], g: [1.015], c: [2] },
   shadow: { lv: ["High", "Normal", "Low", "Very Low"], g: [1.05, 1.04, 1.02], c: [2, 3, 4] },
   sfilter: { lv: ["High", "Normal", "Low"], g: [1.02, 1.01], c: [1, 2] },
