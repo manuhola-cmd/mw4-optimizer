@@ -1085,11 +1085,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.07.1";
+const VERSION = "2026.12.07.2";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "7 dic",
+          "Gears of War: E-Day en Beta. Es pesado (Unreal Engine 5), así que el app te pone el upscaler, baja lo que más FPS cuesta y deja las texturas según la VRAM de tu tarjeta. Si lo juegas, mándame tu resultado con Compartir imagen.",
+        ],
         [
           "7 dic",
           "Ahora puedes compartir tu resultado. Debajo de los FPS está Compartir imagen, que te hace una imagen con tus specs y lo que te dio el app, y Copiar texto pa pegarlo en un grupo. Si ya jugaste, pon tus FPS reales y salen en la imagen. Mándamela, que con eso afino el app.",
@@ -1144,6 +1148,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 7",
+          "Gears of War: E-Day is in Beta. It's heavy (Unreal Engine 5), so the app sets your upscaler, lowers what costs the most FPS and picks textures based on your card's VRAM. If you play it, send me your result with Share image.",
+        ],
         [
           "Dec 7",
           "You can share your result now. Under the FPS there's Share image, which makes a picture with your specs and what the app gave you, and Copy text to paste in a group. If you already played, put your real FPS and they go on the image. Send it to me, it helps me fine-tune the app.",
