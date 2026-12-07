@@ -329,6 +329,29 @@ $("editSpecs").addEventListener("click", () => {
   editing = true;
   goStep(1);
 });
+$("chips").addEventListener("click", (e) => {
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  editing = true;
+  goStep(+c.dataset.s);
+  const f = $(c.dataset.f);
+  if (!f) return;
+  const box = f.closest("div") || f;
+  box.scrollIntoView({ block: "center" });
+  try {
+    f.focus({ preventScroll: true });
+  } catch (err) {}
+  box.classList.add("flash");
+  setTimeout(() => box.classList.remove("flash"), 1600);
+});
+// Start over: forget everything except the language
+$("delSpecs").addEventListener("click", () => {
+  if (!confirm(t("Delete all your specs and checkmarks and start over?", "¿Borrar todos tus specs y lo que marcaste y empezar de cero?"))) return;
+  try {
+    localStorage.setItem("mw4opt", JSON.stringify({ lang: state.lang }));
+  } catch (err) {}
+  location.reload();
+});
 
 // Rendering
 // Section list on the side; counts = how many things to do in each. Tabs outside the game get their own group.
@@ -927,6 +950,14 @@ function copyShare() {
 }
 
 // What the person entered, as short chips above the results
+// Each chip opens the form on the step and field it came from
+const CHIP_FIELD = [
+  ["gpu", 1],
+  ["cpu", 1],
+  ["ramGb", 1],
+  ["res", 2],
+  ["game", 3],
+];
 function chipsHtml() {
   const g = GAMES[state.game],
     short = (x) => (x || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
@@ -940,8 +971,12 @@ function chipsHtml() {
     res ? res + (state.hz ? " · " + state.hz + " Hz" : "") : "",
     g ? g.name.replace("Call of Duty: ", "").replace(" / Warzone", "") + (g.needs.includes("fov") ? " · " + (state.mode === "wz" ? "Warzone" : "Multiplayer") : "") : "",
   ]
-    .filter(Boolean)
-    .map((x) => '<span class="chip">' + x + "</span>")
+    .map((x, i) => [x, CHIP_FIELD[i]])
+    .filter((x) => x[0])
+    .map(
+      ([x, f]) =>
+        '<button type="button" class="chip" data-f="' + f[0] + '" data-s="' + f[1] + '" title="' + t("Change", "Cambiar") + '">' + x + "</button>"
+    )
     .join("");
 }
 function specsDone() {

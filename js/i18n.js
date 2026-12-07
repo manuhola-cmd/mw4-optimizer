@@ -21,6 +21,7 @@ const STATIC_ES = {
   priv: "Nada de lo que pones aquí se guarda ni se envía a ningún lado.",
   k_up: "Upscaling",
   k_lim: "Límite de FPS",
+  del_specs: "Borrar specs",
   share_btn: "Copiar texto",
   real_ph: "FPS reales",
   share_img: "Compartir imagen",
