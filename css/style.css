@@ -594,9 +594,35 @@ kbd {
   color: var(--good);
   border-color: var(--good);
 }
+.shareImg {
+  background: var(--accent);
+  color: #111;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  padding: 8px 16px;
+  font: 700 14px Inter;
+  cursor: pointer;
+}
+.shareImg:hover {
+  filter: brightness(1.08);
+}
+.shareRow .realFps {
+  width: 108px;
+  flex: none;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #34343a;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font: 500 14px Inter;
+}
+.realFps::-webkit-inner-spin-button {
+  display: none;
+}
 .shareHint {
   color: var(--faint);
   font-size: 12.5px;
+  margin: 8px 0 0;
 }
 .verdict .ok {
   color: var(--good);

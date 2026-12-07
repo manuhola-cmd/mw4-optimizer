@@ -427,9 +427,11 @@ Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</p
                 <div class="big"><span class="v" id="estFps">–</span><span class="hz" id="heroHz"></span></div>
                 <p class="verdict"><span id="verdict"></span> <span id="estSub"></span></p>
                 <div class="shareRow">
-                  <button type="button" class="shareBtn" id="shareBtn" data-i18n="share_btn">Copy my result</button>
-                  <span class="shareHint" id="shareHint" data-i18n="share_hint">Paste it in a group with your real FPS</span>
+                  <input type="number" id="realFps" class="realFps" min="1" max="999" placeholder="Real FPS" data-i18n-ph="real_ph" />
+                  <button type="button" class="shareImg" id="shareImg" data-i18n="share_img">Share image</button>
+                  <button type="button" class="shareBtn" id="shareBtn" data-i18n="share_btn">Copy text</button>
                 </div>
+                <p class="shareHint" data-i18n="share_hint">Already played? Put your real FPS and it goes on the image.</p>
               </div>
               <div class="facts">
                 <div>
