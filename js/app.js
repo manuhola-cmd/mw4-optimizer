@@ -684,7 +684,7 @@ function shareText() {
     r = g.compute(),
     beta = r.stats.fps === "Beta",
     short = (x) => (x || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
-    res = { 1080: "1080p", 2560: "2560x1080", 1440: "1440p", 3440: "3440x1440", 2160: "4K" }[state.res],
+    res = { 1080: "1080p", 2560: "2560x1080", 1440: "1440p", 3440: "3440x1440", 2160: "4K", 5120: "5120x2160" }[state.res],
     line = "━━━━━━━━━━━━━━━━━━",
     row = (k, v) => (v ? "▸ " + k + ": " + v : "");
   return [
@@ -756,7 +756,7 @@ async function shareCard() {
   text(t("by Sofrito", "por Sofrito"), 26, 500, C.muted, P + 94 + w + 18, 126);
   // spec chips, like the bar above the results
   const short = (v) => (v || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
-    res = { 1080: "1080p", 2560: "2560x1080", 1440: "1440p", 3440: "3440x1440", 2160: "4K" }[state.res],
+    res = { 1080: "1080p", 2560: "2560x1080", 1440: "1440p", 3440: "3440x1440", 2160: "4K", 5120: "5120x2160" }[state.res],
     gname = g.name.replace(" (Beta)", "").replace("Call of Duty: ", "").replace(" / Warzone", ""),
     chips = [
       short(state.gpu),
@@ -871,7 +871,7 @@ function copyShare() {
 function chipsHtml() {
   const g = GAMES[state.game],
     short = (x) => (x || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
-    res = { 1080: "1080p", 2560: "2560×1080", 1440: "1440p", 3440: "3440×1440", 2160: "4K" }[state.res];
+    res = { 1080: "1080p", 2560: "2560×1080", 1440: "1440p", 3440: "3440×1440", 2160: "4K", 5120: "5120×2160" }[state.res];
   return [
     short(state.gpu),
     short(state.cpu),
@@ -1085,11 +1085,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.07.2";
+const VERSION = "2026.12.07.3";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "7 dic",
+          "Nueva resolución: 5120×2160 (ultrawide 5K2K, como el LG UltraGear 45). Los FPS en esa resolución son estimados hasta que alguien me mande pruebas reales.",
+        ],
         [
           "7 dic",
           "Gears of War: E-Day en Beta. Es pesado (Unreal Engine 5), así que el app te pone el upscaler, baja lo que más FPS cuesta y deja las texturas según la VRAM de tu tarjeta. Si lo juegas, mándame tu resultado con Compartir imagen.",
@@ -1148,6 +1152,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 7",
+          "New resolution: 5120×2160 (5K2K ultrawide, like the LG UltraGear 45). FPS at that resolution are estimates until someone sends me real tests.",
+        ],
         [
           "Dec 7",
           "Gears of War: E-Day is in Beta. It's heavy (Unreal Engine 5), so the app sets your upscaler, lowers what costs the most FPS and picks textures based on your card's VRAM. If you play it, send me your result with Share image.",
