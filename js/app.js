@@ -25,7 +25,8 @@ let state = {
   router: "",
   advOk: false,
   step: 1, // form step while editing specs
-  onlyChg: true,
+  done: {}, // checked-off rows, by key
+  pcMore: false, // "Advanced" group open in Your PC
 };
 try {
   const saved = JSON.parse(localStorage.getItem("mw4opt") || "null");
@@ -277,6 +278,12 @@ $("tabs").addEventListener("click", (e) => {
 });
 $("pcTabs").addEventListener("click", (e) => {
   const b = e.target.closest("button");
+  if (b && b.classList.contains("more-btn")) {
+    state.pcMore = !state.pcMore;
+    if (!state.pcMore && PC_MORE.includes(state.pctab)) state.pctab = "windows";
+    run();
+    return;
+  }
   if (b && b.dataset.t) {
     state.pctab = b.dataset.t;
     run();
@@ -284,10 +291,17 @@ $("pcTabs").addEventListener("click", (e) => {
 });
 $("shareBtn").addEventListener("click", copyShare);
 $("shareImg").addEventListener("click", shareImage);
-$("onlyChg").addEventListener("change", (e) => {
-  state.onlyChg = e.target.checked;
-  run();
-});
+// Check off a row; the tab count goes up
+["tbody", "pcBody"].forEach((id) =>
+  $(id).addEventListener("change", (e) => {
+    const c = e.target.closest("input.ck");
+    if (!c) return;
+    if (!state.done || typeof state.done !== "object") state.done = {};
+    if (c.checked) state.done[c.dataset.k] = 1;
+    else delete state.done[c.dataset.k];
+    run();
+  })
+);
 // Specs form in steps
 const STEP_NEXT = [
   ["Next: your monitor", "Siguiente: tu monitor"],
@@ -318,6 +332,11 @@ $("editSpecs").addEventListener("click", () => {
 
 // Rendering
 // Section list on the side; counts = how many things to do in each. Tabs outside the game get their own group.
+// counts[id] = [done, total]: "3/10", or a check when the tab is finished
+function countTxt(c) {
+  if (!c || !c[1]) return "";
+  return c[0] >= c[1] ? "✓" : c[0] ? c[0] + "/" + c[1] : String(c[1]);
+}
 function tabsHtml(list, current, counts, outside) {
   let html = "",
     out = false;
@@ -327,6 +346,7 @@ function tabsHtml(list, current, counts, outside) {
       html += "<h4>" + t("Outside the game", "Fuera del juego") + "</h4>";
       out = true;
     }
+    const c = counts && counts[id];
     html +=
       '<button data-t="' +
       id +
@@ -334,17 +354,32 @@ function tabsHtml(list, current, counts, outside) {
       (id === current ? ' class="on"' : "") +
       ">" +
       t(en, es) +
-      (counts && counts[id] !== undefined ? "<i>" + counts[id] + "</i>" : "") +
+      (c ? '<i class="' + (c[1] && c[0] >= c[1] ? "all" : "") + '">' + countTxt(c) + "</i>" : "") +
       "</button>";
   });
   return html;
 }
-const countRows = (html) => (html.match(/<tr class="(chg|fps|act)"/g) || []).length;
+const countRows = (html) => [
+  (html.match(/<tr class="(chg|fps|act)[^"]*" data-done="1"/g) || []).length,
+  (html.match(/<tr class="(chg|fps|act)/g) || []).length,
+];
+// Short stable key for a row: where it lives + what it says (a new value = a new step)
+function rowKey(ns, a, b) {
+  let h = 5381;
+  const s = ns + "|" + a + "|" + b;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+const isDone = (k) => !!(state.done && state.done[k]);
+const ckHtml = (k) => '<input type="checkbox" class="ck" data-k="' + k + '"' + (isDone(k) ? " checked" : "") + ' aria-label="' + t("Done", "Hecho") + '" />';
 // Warnings stay visible; the informational ones go inside one "More info" so the page isn't a wall of boxes
+// Only the most important warning stays visible; everything else goes inside "More info"
 function alertsHtml(A) {
   const box = (a) => '<div class="alert ' + a[0] + '">' + a[1] + "</div>";
-  const main = A.filter((a) => a[0] !== "info"),
-    info = A.filter((a) => a[0] === "info");
+  const rank = { bad: 0, warn: 1 },
+    warns = A.filter((a) => a[0] !== "info").sort((x, y) => (rank[x[0]] ?? 2) - (rank[y[0]] ?? 2)),
+    main = warns.slice(0, 1),
+    info = warns.slice(1).concat(A.filter((a) => a[0] === "info"));
   return (
     main.map(box).join("") +
     (info.length
@@ -359,7 +394,8 @@ function alertsHtml(A) {
   );
 }
 // rows: arrays [name, value, default, note, flag] (game tables) or objects (see pc.js)
-function rowsHtml(rows, only) {
+function rowsHtml(rows, only, ns) {
+  ns = ns || "";
   let n = 0,
     html = "",
     pendingHeader = null;
@@ -376,9 +412,10 @@ function rowsHtml(rows, only) {
       n++;
       const tag =
         r.tag === "warn" ? '<div class="tag warn">' + t("Important", "Importante") + "</div>" : "";
+      const k = rowKey(ns, r.where + (r.what || ""), r.set);
       html +=
-        '<tr class="act"><td class="n">' +
-        n +
+        '<tr class="act' + (isDone(k) ? " done" : "") + '"' + (isDone(k) ? ' data-done="1"' : "") + '><td class="n">' +
+        ckHtml(k) +
         '</td><td><div class="where">' +
         r.where +
         "</div>" +
@@ -427,10 +464,20 @@ function rowsHtml(rows, only) {
         : "";
     const nm = trN(r[0]),
       en = state.lang === "es" && nm !== r[0] ? '<div class="en-name">' + r[0] + "</div>" : "";
+    const k = rowKey(ns, r[0], r[1]),
+      dn = !keep && !same && isDone(k);
     html +=
       (keep
         ? '<tr class="keep-row"><td class="n">·'
-        : '<tr class="' + (fps ? "fps" : change ? "chg" : known ? "" : "act") + '"><td class="n">') +
+        : same
+          ? '<tr><td class="n">'
+          : '<tr class="' +
+            (fps ? "fps" : change ? "chg" : "act") +
+            (dn ? " done" : "") +
+            '"' +
+            (dn ? ' data-done="1"' : "") +
+            '><td class="n">' +
+            ckHtml(k)) +
       "</td><td>" +
       nm +
       en +
@@ -543,8 +590,21 @@ function renderPc() {
     advanced: advancedRows,
   };
   const pcCounts = {};
-  PC_TABS.forEach(([id]) => (pcCounts[id] = countRows(rowsHtml(pcRows[id]()))));
-  $("pcTabs").innerHTML = tabsHtml(PC_TABS, state.pctab, pcCounts);
+  PC_TABS.forEach(([id]) => (pcCounts[id] = countRows(rowsHtml(pcRows[id](), true, "pc:" + id))));
+  pcCounts.advanced = state.advOk || isLaptop() ? pcCounts.advanced : null; // locked until accepted
+  // Basics first; BIOS, internet and the risky stuff stay closed until opened
+  if (PC_MORE.includes(state.pctab)) state.pcMore = true;
+  const basic = PC_TABS.filter((x) => !PC_MORE.includes(x[0])),
+    more = PC_TABS.filter((x) => PC_MORE.includes(x[0]));
+  $("pcTabs").innerHTML =
+    "<h4>" +
+    t("The basics", "Lo básico") +
+    "</h4>" +
+    tabsHtml(basic, state.pctab, pcCounts) +
+    '<button type="button" class="more-btn">' +
+    (state.pcMore ? t("Hide advanced", "Esconder avanzado") : t("Advanced: BIOS, internet", "Avanzado: BIOS, internet")) +
+    '<i>' + (state.pcMore ? "−" : "+") + "</i></button>" +
+    (state.pcMore ? tabsHtml(more, state.pctab, pcCounts) : "");
   const pt = PC_TABS.find((x) => x[0] === state.pctab);
   $("pcTitle").textContent = t(pt[1], pt[2]);
   if (state.pctab === "advanced" && !state.advOk && !isLaptop()) {
@@ -568,7 +628,7 @@ function renderPc() {
             : state.pctab === "bios"
               ? biosRows()
               : checkRows();
-  $("pcBody").innerHTML = rowsHtml(rows);
+  $("pcBody").innerHTML = rowsHtml(rows, true, "pc:" + state.pctab);
   $("pcFoot").textContent =
     state.pctab === "windows"
       ? (state.win
@@ -662,9 +722,9 @@ function renderGame() {
   const counts = {};
   // Beta games don't know the defaults, so every row is a step and the filter stays off
   const noDefaults = beta || r.stats.noDefaults;
-  const only = state.onlyChg && !noDefaults;
-  $("onlyChg").closest("label").style.display = noDefaults ? "none" : "";
-  tabs.forEach(([id]) => (counts[id] = countRows(rowsHtml(r.rows[id] || [], true))));
+  const only = !noDefaults,
+    ns = state.game + ":";
+  tabs.forEach(([id]) => (counts[id] = countRows(rowsHtml(r.rows[id] || [], only, ns + id))));
   $("tabs").innerHTML = tabsHtml(
     tabs,
     state.tab,
@@ -673,8 +733,7 @@ function renderGame() {
   );
   const ct = tabs.find((x) => x[0] === state.tab);
   $("tabTitle").textContent = t(ct[1], ct[2]);
-  $("onlyChg").checked = state.onlyChg;
-  $("tbody").innerHTML = rowsHtml(r.rows[state.tab] || [], only);
+  $("tbody").innerHTML = rowsHtml(r.rows[state.tab] || [], only, ns + state.tab);
   $("footNote").textContent = g.foot(state.tab);
 }
 

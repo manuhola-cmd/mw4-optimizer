@@ -6,8 +6,10 @@ const PC_TABS = [
   ["bios", "BIOS", "BIOS"],
   ["internet", "Internet", "Internet"],
   ["check", "Before you play", "Antes de jugar"],
-  ["advanced", "Advanced (at your risk)", "Avanzado (a tu riesgo)"],
+  ["advanced", "Extra (at your risk)", "Extra (a tu riesgo)"],
 ];
+// Shown under "Advanced", closed until the person opens it
+const PC_MORE = ["bios", "internet", "advanced"];
 
 function gameExe() {
   const g = GAMES[state.game];

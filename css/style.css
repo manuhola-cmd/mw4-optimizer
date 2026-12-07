@@ -767,6 +767,18 @@ details.more .alert {
   background: var(--s1);
   color: var(--text);
 }
+.side button i.all {
+  color: var(--good);
+}
+.side .more-btn {
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 13.5px;
+  border: 1px dashed var(--line2);
+}
+.side .more-btn:hover {
+  color: var(--text);
+}
 #pcTabs button[data-t="advanced"] {
   color: var(--bad);
 }
@@ -878,18 +890,16 @@ td.n {
   padding-top: 15px;
   white-space: nowrap;
 }
-tr.chg td.n::before,
-tr.fps td.n::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  margin: 0 0 2px;
+/* Checklist: tick each row as you set it */
+input.ck {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
-tr.fps td.n::before {
-  background: var(--warn);
+tr.done td:not(.n) {
+  opacity: 0.4;
 }
 td:nth-child(2) {
   font-weight: 500;
