@@ -115,8 +115,13 @@ function windowsRows() {
       {
         where: "Control Panel → Power Options",
         what: t("Power plan", "Plan de energía"),
-        set: "High performance",
-        note: t("Not there? Open Show additional plans.", "¿No sale? Abre Show additional plans."),
+        set: isDualCcdX3D() ? "Balanced" : "High performance",
+        note: isDualCcdX3D()
+          ? t(
+              "Balanced on your CPU, so Windows can park the cores without 3D V-Cache while you play.",
+              "En tu CPU va así, pa que Windows apague los núcleos sin 3D V-Cache mientras juegas."
+            )
+          : t("Not there? Open Show additional plans.", "¿No sale? Abre Show additional plans."),
       },
       {
         where: "Settings → Gaming → Captures → Record in the background while I'm playing a game",
@@ -186,11 +191,16 @@ function windowsRows() {
       {
         where: "Settings → System → Power & battery → Power mode",
         what: t("Power mode", "Modo de energía"),
-        set: "Best Performance",
-        note: t(
-          "So the CPU doesn't start saving power mid-match.",
-          "Pa que el CPU no se ponga a ahorrar luz en medio de la partida."
-        ),
+        set: isDualCcdX3D() ? "Balanced" : "Best Performance",
+        note: isDualCcdX3D()
+          ? t(
+              "Not Best Performance on your CPU: Balanced lets Windows park the cores without 3D V-Cache so the game runs on the fast ones. AMD recommends it.",
+              "En tu CPU no va Best Performance: así Windows apaga los núcleos que no tienen 3D V-Cache y el juego corre en los rápidos. AMD lo recomienda así."
+            )
+          : t(
+              "So the CPU doesn't start saving power mid-match.",
+              "Pa que el CPU no se ponga a ahorrar luz en medio de la partida."
+            ),
       },
       {
         where: "Settings → Gaming → Captures → Record what happened",
