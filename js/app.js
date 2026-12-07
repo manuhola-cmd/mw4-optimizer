@@ -1085,11 +1085,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.07.3";
+const VERSION = "2026.12.07.4";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "7 dic",
+          "Pa los monitores 5K2K y 4K: si tu PC no llega a la meta, COD ahora te dice cuántos FPS sacarías a la mitad de la resolución (2560×1080 o 1920×1080), que se ve limpia y muchos monitores la corren a más Hz. Y ajusté el cálculo de 5120×2160 con la primera prueba real: una RTX 5080 con un 9950X3D aguantó ~110 en Warzone.",
+        ],
         [
           "7 dic",
           "Nueva resolución: 5120×2160 (ultrawide 5K2K, como el LG UltraGear 45). Los FPS en esa resolución son estimados hasta que alguien me mande pruebas reales.",
@@ -1152,6 +1156,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 7",
+          "For 5K2K and 4K monitors: if your PC can't reach the goal, COD now tells you how many FPS you'd get at half the resolution (2560×1080 or 1920×1080), which scales cleanly and many monitors run at higher Hz. I also tuned the 5120×2160 math with the first real test: an RTX 5080 with a 9950X3D held ~110 in Warzone.",
+        ],
         [
           "Dec 7",
           "New resolution: 5120×2160 (5K2K ultrawide, like the LG UltraGear 45). FPS at that resolution are estimates until someone sends me real tests.",

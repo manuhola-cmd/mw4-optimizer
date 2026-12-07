@@ -1,6 +1,6 @@
 // Helpers for the beta games. No FPS estimate yet, just a tier based on GPU headroom.
 // Tweak each game's `weight` once people send real numbers.
-const BETA_RES = { 1080: 1.42, 2560: 1.19, 1440: 1, 3440: 0.8, 2160: 0.55, 5120: 0.43 }; // ultrawides by pixel count
+const BETA_RES = { 1080: 1.42, 2560: 1.19, 1440: 1, 3440: 0.8, 2160: 0.55, 5120: 0.39 }; // ultrawides by pixel count
 const TIERS = ["high", "balanced", "competitive", "max"];
 function betaTier(weight) {
   const g = GPUS.find((x) => x[0] === state.gpu);
