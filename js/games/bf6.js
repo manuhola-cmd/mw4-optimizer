@@ -1,9 +1,67 @@
 // Battlefield 6 (beta). Sources: EA Help, Corsair, PCGamesN, allthings.how.
+// FPS estimate (draft). Built from reviewer benchmarks, not from real tests yet.
+// Every number marked GUESS needs real results from #share-your-results; see the
+// calibration plan in docs/bf6-calibration.md.
+//
+// GPU: TechSpot (9800X3D, campaign mission 3, native) at 1440p High measured
+// 5060 Ti 16GB 94, 5070 Ti ~150, 9070 XT ~150, 9060 XT 16GB 84. Against our COD
+// score (hardware.js) that's x1.07 on average, so BF6 High 1440p ≈ score × 1.07.
+const BF6_GPU = 1.07;
+// Resolution: 5060 Ti Overkill 1080p ~100 vs 1440p ~70 (×1.43), 4K High ~50 vs
+// 1440p 94 (×0.53). Same as the beta table, so reuse it.
+// Preset vs High (5060 Ti, 1440p native): Low 118 = ×1.26, Ultra 89 = ×0.95.
+// Our tiers mix presets, so only "max" (mostly Low) is measured. The rest: GUESS.
+const BF6_TIER = { high: 1.0, balanced: 1.12, competitive: 1.2, max: 1.26 };
+// Upscaling vs native (TechSpot, 5060 Ti / 9060 XT at Overkill): Quality +40%,
+// Balanced +10–14% more, Performance +11–12% more, Ultra Performance +19–20% more.
+// Measured at Overkill; at Low the gain is probably smaller (GUESS: not adjusted).
+const BF6_UP = { Quality: 1.4, Balanced: 1.57, Performance: 1.75, "Ultra Performance": 2.09 };
+// Low preset + Performance would stack to ×2.2, but lighter settings leave less for the
+// upscaler to save. GUESS: cap preset × upscaler at ×2.0.
+const BF6_STACK_MAX = 2.0;
+// Reviews used the campaign. PC Gamer says multiplayer runs about the same, but a
+// full 64-player Conquest match is the real test. GUESS: 10% lower until we have data.
+const BF6_MP = 0.9;
+// Intel Arc runs worse here than in COD: B580 66 vs 5060 Ti ~100 at 1080p Overkill,
+// where the COD scores say 70 vs 86. So ×0.82 for Arc.
+const BF6_ARC = 0.82;
+// 8 GB cards lose a lot at 1440p+ with high textures (4060 Ti 8GB was 36% slower than
+// the 16GB). Texture Quality already drops to Medium on 8 GB. GUESS: -8% at 1440p+.
+const BF6_8GB = 0.92;
+// CPU: TechSpot bot match (Empire State, 5090, 1080p Overkill): 9800X3D 192, 7600X3D 151,
+// 9700X/285K ~141, 5800X3D 124, 5800X ~102. That's ×0.94–1.10 of our Warzone cap
+// (avg ~1.0), so BF6 Overkill ≈ the Warzone cap. Low frees the CPU: the i3-12100F did
+// +36% on Low vs Overkill, most mid CPUs hit ~160. Ends measured, middle GUESS.
+const BF6_CPU = { high: 1.0, balanced: 1.05, competitive: 1.1, max: 1.15 };
+
+function bf6Estimate(tr) {
+  const g = GPUS.find((x) => x[0] === state.gpu),
+    c = CPUS.find((x) => x[0] === state.cpu);
+  if (!g || !c) return null;
+  const up = BF6_UP[upPreset(tr)] || 1;
+  const gain = Math.min(BF6_STACK_MAX, BF6_TIER[tr] * up);
+  let gpu = g[2] * BF6_GPU * (BETA_RES[state.res] || 1) * gain * BF6_MP;
+  if (state.gpu.startsWith("Intel")) gpu *= BF6_ARC;
+  if (g[1] <= 8 && +state.res !== 1080) gpu *= BF6_8GB;
+  const cpu = c[1] * BF6_CPU[tr] * ramFactor();
+  return { gpu, cpu, fps: Math.round(Math.min(gpu, cpu)), cpuBound: cpu < gpu };
+}
+// Pick the best-looking tier that holds the goal, like COD does with its settings.
+function bf6Pick() {
+  const hz = Math.max(30, state.hz || 60);
+  const target = state.prio === "look" ? Math.min(hz, Math.max(60, Math.round(hz * 0.7))) : hz;
+  for (const tr of TIERS) {
+    const e = bf6Estimate(tr);
+    if (!e) return { tr: betaTier(GAMES.bf6.weight), e: null, target };
+    if (e.fps >= target) return { tr, e, target, ok: true };
+  }
+  return { tr: "max", e: bf6Estimate("max"), target, ok: false };
+}
 GAMES.bf6 = {
   name: "Battlefield 6 (Beta)",
   exe: "Battlefield 6",
   needs: [],
-  weight: 0.85, // heavier than COD, very CPU-hungry in 64-player fights
+  weight: 0.85, // fallback only, if the GPU or CPU isn't in our lists
   ready: betaReady,
   missing: betaMissing,
   tabs() {
@@ -14,7 +72,9 @@ GAMES.bf6 = {
     ];
   },
   compute() {
-    const tr = betaTier(this.weight),
+    const pick = bf6Pick(),
+      tr = pick.tr,
+      est = pick.e,
       nv = (state.gpu || "").startsWith("NVIDIA"),
       v = vramOf(),
       hz = state.hz || 60;
@@ -165,8 +225,17 @@ GAMES.bf6 = {
       ["Soldier HUD Motion", "Off", "—"],
       ["Vehicle HUD Motion", "Off", "—"],
     ];
-    const A = [betaAlert("EA, Corsair, PCGamesN, allthings.how"), tierAlert(tr)];
-    if (cpuCapOf() < hz * 0.85)
+    const A = [
+      [
+        "warn",
+        t(
+          "<b>Beta.</b> The settings come from current guides (EA, Corsair, PCGamesN, allthings.how) and the FPS estimate from review benchmarks (TechSpot, PC Gamer), not from real tests on PCs like yours yet. Play a Conquest match and post your FPS in #share-your-results on the Discord.",
+          "<b>Beta.</b> Los settings salen de guías actuales (EA, Corsair, PCGamesN, allthings.how) y el FPS estimado de benchmarks de reviews (TechSpot, PC Gamer), todavía no de pruebas reales en PCs como la tuya. Juega una partida de Conquest y pon tus FPS en #share-your-results en el Discord."
+        ),
+      ],
+      tierAlert(tr),
+    ];
+    if (est ? est.cpuBound && est.cpu < pick.target : cpuCapOf() < hz * 0.85)
       A.push([
         "warn",
         t(
@@ -189,7 +258,22 @@ GAMES.bf6 = {
       ),
     ]);
     return {
-      stats: betaStats(tr, upscaler() + " " + trV(upPreset(tr))),
+      stats: est
+        ? {
+            fps: "~" + est.fps,
+            fpsOk: pick.ok,
+            fpsSub: t(
+              "Estimate from review benchmarks, not real tests yet: send me your FPS",
+              "Estimado con benchmarks de reviews, todavía no con pruebas reales: mándame tus FPS"
+            ),
+            adj: tierName(tr),
+            adjSub: upscaler() + " " + trV(upPreset(tr)),
+            up: upscaler() + " " + trV(upPreset(tr)),
+            cap: frameCap(),
+            capSub: t("Frame rate limit", "Límite de FPS"),
+            noDefaults: true, // still don't know BF6's defaults
+          }
+        : betaStats(tr, upscaler() + " " + trV(upPreset(tr))),
       alerts: A,
       rows: { display, graphics, camera },
     };
