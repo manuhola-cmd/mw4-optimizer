@@ -571,6 +571,33 @@ kbd {
   color: #d6d6da;
   max-width: 460px;
 }
+.shareRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.shareBtn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  padding: 8px 16px;
+  font: 600 14px Inter;
+  cursor: pointer;
+}
+.shareBtn:hover {
+  background: rgba(255, 122, 26, 0.1);
+}
+.shareBtn.done {
+  color: var(--good);
+  border-color: var(--good);
+}
+.shareHint {
+  color: var(--faint);
+  font-size: 12.5px;
+}
 .verdict .ok {
   color: var(--good);
   font-weight: 600;
