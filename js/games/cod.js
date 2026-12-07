@@ -598,6 +598,41 @@ GAMES.cod = {
         ),
       ]);
     }
+    // 5K2K and 4K monitors often have a half-resolution mode (2560×1080 / 1080p) that scales
+    // cleanly (each pixel becomes 2×2). If the PC can't reach the goal, show what it gets there.
+    const half = { 5120: [2560, "2560×1080"], 2160: [1080, "1920×1080"] }[+state.res];
+    if (half && (e.maxed || e.fps < e.target - 5)) {
+      const r0 = state.res;
+      state.res = half[0];
+      let e2;
+      try {
+        e2 = estimate();
+      } finally {
+        state.res = r0;
+      }
+      if (e2.fps > e.fps + 10)
+        A.push([
+          "info",
+          t(
+            "<b>Want more FPS? Try " +
+              half[1] +
+              ".</b> It's half the width and half the height of yours, so it scales cleanly instead of looking blurry. " +
+              (!e2.maxed && e2.fps >= e2.target - 5
+                ? "There your PC reaches your " + e2.target + " FPS goal"
+                : "There your PC gets about <b>" + e2.fps + " FPS</b>") +
+              (e2.lowered.length < e.lowered.length ? " with better settings" : "") +
+              ". Many monitors like yours have a mode for it (LG calls it Dual-Mode) that also raises the Hz. If yours does, switch to it and change Resolution and Hz in Edit specs.",
+            "<b>¿Quieres más FPS? Prueba " +
+              half[1] +
+              ".</b> Es la mitad de ancho y la mitad de alto de la tuya, así que se escala limpio en vez de verse borroso. " +
+              (!e2.maxed && e2.fps >= e2.target - 5
+                ? "Ahí tu PC llega a la meta de " + e2.target + " FPS"
+                : "Ahí tu PC saca como <b>" + e2.fps + " FPS</b>") +
+              (e2.lowered.length < e.lowered.length ? " con mejores settings" : "") +
+              ". Muchos monitores como el tuyo tienen un modo para eso (LG le dice Dual-Mode) que además sube los Hz. Si el tuyo lo tiene, cámbialo y pon la resolución y los Hz nuevos en Cambiar specs."
+          ),
+        ]);
+    }
     A.push([
       "info",
       t(
