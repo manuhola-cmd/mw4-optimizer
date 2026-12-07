@@ -659,8 +659,9 @@ function renderGame() {
   $("alerts").innerHTML = alertsHtml(r.alerts);
   const counts = {};
   // Beta games don't know the defaults, so every row is a step and the filter stays off
-  const only = state.onlyChg && !beta;
-  $("onlyChg").closest("label").style.display = beta ? "none" : "";
+  const noDefaults = beta || r.stats.noDefaults;
+  const only = state.onlyChg && !noDefaults;
+  $("onlyChg").closest("label").style.display = noDefaults ? "none" : "";
   tabs.forEach(([id]) => (counts[id] = countRows(rowsHtml(r.rows[id] || [], true))));
   $("tabs").innerHTML = tabsHtml(
     tabs,
