@@ -720,122 +720,110 @@ async function shareCard() {
     real = realFps(),
     W = 1080,
     H = 1350,
+    P = 80,
     c = document.createElement("canvas");
   c.width = W;
   c.height = H;
   const x = c.getContext("2d"),
     F = (w, px) => w + " " + px + "px Inter, system-ui, sans-serif",
-    ORANGE = "#ff7a1a",
-    MUTED = "#8b8b93",
-    WHITE = "#f2f2f4";
+    C = { bg: "#0e0e10", line: "#26262b", line2: "#34343a", text: "#ededee", muted: "#8c8c94", faint: "#5d5d66", accent: "#ff7a1a", warn: "#f5c400", good: "#7bd88f" };
   try {
-    await Promise.all([document.fonts.load(F(800, 100)), document.fonts.load(F(600, 40)), document.fonts.load(F(500, 30))]);
+    await Promise.all([F(800, 100), F(700, 40), F(600, 40), F(500, 30)].map((f) => document.fonts.load(f)));
   } catch (e) {}
-  // background + glow
-  x.fillStyle = "#0e0e10";
+  const text = (str, px, w, col, X, Y, align) => {
+    x.font = F(w, px);
+    x.fillStyle = col;
+    x.textAlign = align || "left";
+    x.fillText(str, X, Y);
+    x.textAlign = "left";
+    return x.measureText(str).width;
+  };
+  const hr = (Y) => {
+    x.fillStyle = C.line;
+    x.fillRect(P, Y, W - 2 * P, 2);
+  };
+  x.fillStyle = C.bg;
   x.fillRect(0, 0, W, H);
-  const glow = x.createRadialGradient(W * 0.85, 120, 0, W * 0.85, 120, 700);
-  glow.addColorStop(0, "rgba(255,122,26,0.22)");
-  glow.addColorStop(1, "rgba(255,122,26,0)");
-  x.fillStyle = glow;
-  x.fillRect(0, 0, W, H);
-  const P = 80;
-  // logo + name
+  // header, same as the app: logo, Dialed In, por Sofrito
   const logo = new Image();
   logo.src = "assets/logo.svg";
   try {
     await logo.decode();
-    x.drawImage(logo, P, 72, 84, 84);
+    x.drawImage(logo, P, 70, 76, 76);
   } catch (e) {}
-  x.textBaseline = "alphabetic";
-  x.font = F(800, 56);
-  x.fillStyle = WHITE;
-  x.fillText("Dialed", P + 104, 133);
-  const dw = x.measureText("Dialed ").width;
-  const gr = x.createLinearGradient(P + 104 + dw, 0, P + 104 + dw + 60, 0);
-  gr.addColorStop(0, "#ffb347");
-  gr.addColorStop(1, ORANGE);
-  x.fillStyle = gr;
-  x.fillText("In", P + 104 + dw, 133);
-  // game
-  x.font = F(600, 34);
-  x.fillStyle = WHITE;
-  const gname = g.name.replace(" (Beta)", "").replace(g.needs.includes("mode") ? " / Warzone" : "@@", "");
-  x.fillText(gname, P, 250);
-  x.font = F(500, 28);
-  x.fillStyle = MUTED;
-  const mode = g.needs.includes("mode") ? (state.mode === "wz" ? "Warzone" : "Multiplayer") + "  ·  " : "";
-  x.fillText(mode + r.stats.adj, P, 294);
-  // big number
-  x.font = F(600, 30);
-  x.fillStyle = MUTED;
-  x.fillText((beta ? t("GOAL", "META") : t("ESTIMATED FPS", "FPS ESTIMADOS")), P, 400);
-  x.font = F(800, 230);
-  x.fillStyle = beta || r.stats.fpsOk ? WHITE : "#f5c400";
-  const big = String(beta ? r.stats.cap : r.stats.fps);
-  x.fillText(big, P - 8, 600);
-  const bw = x.measureText(big).width;
-  if (state.hz) {
-    x.font = F(600, 52);
-    x.fillStyle = MUTED;
-    x.fillText("/ " + state.hz + " Hz", P + bw + 14, 600);
-  }
-  // real fps pill
-  let y = 660;
-  if (real) {
-    x.fillStyle = "rgba(255,122,26,0.14)";
-    x.strokeStyle = ORANGE;
-    x.lineWidth = 3;
-    const label = t("Real in game: ", "Real en el juego: ") + real + " FPS";
-    x.font = F(700, 36);
-    const lw = x.measureText(label).width + 60;
-    x.beginPath();
-    x.roundRect(P, y, lw, 74, 37);
-    x.fill();
-    x.stroke();
-    x.fillStyle = ORANGE;
-    x.fillText(label, P + 30, y + 50);
-    y += 74;
-  }
-  // specs
-  y += 60;
-  x.fillStyle = "#26262b";
-  x.fillRect(P, y, W - 2 * P, 2);
+  let w = text("Dialed ", 50, 800, C.text, P + 94, 126);
+  w += text("In", 50, 800, C.accent, P + 94 + w, 126);
+  text(t("by Sofrito", "por Sofrito"), 26, 500, C.muted, P + 94 + w + 18, 126);
+  // spec chips, like the bar above the results
   const short = (v) => (v || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
     res = { 1080: "1080p", 2560: "2560x1080", 1440: "1440p", 3440: "3440x1440", 2160: "4K" }[state.res],
-    rows = [
-      ["GPU", short(state.gpu)],
-      ["CPU", short(state.cpu)],
-      ["RAM", state.ramGb ? state.ramGb + " GB " + (state.ramType || "").toUpperCase() + (state.ramSpeed ? "-" + state.ramSpeed : "") : ""],
-      ["Monitor", res ? res + (state.hz ? " · " + state.hz + " Hz" : "") : ""],
-      ["Upscaling", r.stats.up || ""],
-    ].filter((q) => q[1]);
-  y += 30;
-  rows.forEach(([k, v]) => {
-    y += 62;
-    x.font = F(500, 30);
-    x.fillStyle = MUTED;
-    x.fillText(k, P, y);
-    x.font = F(600, 34);
-    x.fillStyle = WHITE;
-    let vv = v;
-    while (x.measureText(vv).width > W - 2 * P - 240 && vv.length > 4) vv = vv.slice(0, -2);
-    if (vv !== v) vv += "…";
-    x.textAlign = "right";
-    x.fillText(vv, W - P, y);
-    x.textAlign = "left";
+    gname = g.name.replace(" (Beta)", "").replace("Call of Duty: ", "").replace(" / Warzone", ""),
+    chips = [
+      short(state.gpu),
+      short(state.cpu),
+      state.ramGb ? state.ramGb + " GB " + (state.ramType || "").toUpperCase() + (state.ramSpeed ? "-" + state.ramSpeed : "") : "",
+      res ? res + (state.hz ? " · " + state.hz + " Hz" : "") : "",
+      gname + (g.needs.includes("mode") ? " · " + (state.mode === "wz" ? "Warzone" : "Multiplayer") : ""),
+    ].filter(Boolean);
+  let cx = P,
+    cy = 210;
+  x.font = F(500, 27);
+  chips.forEach((ch) => {
+    const cw = x.measureText(ch).width + 48;
+    if (cx + cw > W - P) {
+      cx = P;
+      cy += 76;
+    }
+    x.beginPath();
+    x.roundRect(cx, cy, cw, 60, 30);
+    x.fillStyle = "#151518";
+    x.fill();
+    x.strokeStyle = C.line2;
+    x.lineWidth = 2;
+    x.stroke();
+    text(ch, 27, 500, C.text, cx + 24, cy + 40);
+    cx += cw + 14;
+  });
+  let y = cy + 60 + 44;
+  hr(y);
+  // the number leads
+  y += 90;
+  text(beta ? t("Your goal", "Tu meta") : t("Estimated FPS", "FPS estimados"), 32, 500, C.muted, P, y);
+  y += 200;
+  const ok = beta || r.stats.fpsOk,
+    big = String(beta ? r.stats.cap : r.stats.fps),
+    bw = text(big, 220, 800, ok ? C.text : C.warn, P - 6, y);
+  if (state.hz) text("/ " + state.hz + " Hz", 50, 600, C.muted, P + bw + 16, y);
+  if (!beta) {
+    y += 76;
+    text(
+      ok ? t("Your PC reaches the goal.", "Tu PC llega a la meta.") : t("Your PC doesn't reach the goal here.", "Tu PC no llega a la meta aquí."),
+      34,
+      600,
+      ok ? C.good : C.warn,
+      P,
+      y
+    );
+  }
+  // facts, same rows as the app
+  y += 56;
+  const facts = [
+    [t("How it looks", "Cómo se ve"), r.stats.adj],
+    ["Upscaling", r.stats.up || ""],
+    [t("Real FPS in game", "FPS reales en el juego"), real ? real + " FPS" : ""],
+  ].filter((f) => f[1]);
+  facts.forEach(([k, v], i) => {
+    hr(y);
+    y += 72;
+    text(k, 32, 500, C.muted, P, y);
+    text(v, 36, 700, i === 2 ? C.accent : C.text, W - P, y, "right");
+    y += 40;
   });
   // footer
-  x.fillStyle = ORANGE;
-  x.fillRect(0, H - 120, W, 120);
-  x.fillStyle = "#111";
-  x.font = F(700, 34);
-  x.fillText(t("Dial in yours", "Saca el tuyo"), P, H - 48);
-  x.font = F(600, 30);
-  x.textAlign = "right";
-  x.fillText("manuhola-cmd.github.io/mw4-optimizer", W - P, H - 49);
-  x.textAlign = "left";
-  return new Promise((res2) => c.toBlob(res2, "image/png"));
+  hr(H - 150);
+  text(t("Dial in yours", "Saca el tuyo"), 32, 500, C.muted, P, H - 72);
+  text("manuhola-cmd.github.io/mw4-optimizer", 32, 700, C.accent, W - P, H - 72, "right");
+  return new Promise((done) => c.toBlob(done, "image/png"));
 }
 async function shareImage() {
   const b = $("shareImg"),
