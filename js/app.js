@@ -1085,11 +1085,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.06.1";
+const VERSION = "2026.12.07.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "7 dic",
+          "Ahora puedes compartir tu resultado. Debajo de los FPS está Compartir imagen, que te hace una imagen con tus specs y lo que te dio el app, y Copiar texto pa pegarlo en un grupo. Si ya jugaste, pon tus FPS reales y salen en la imagen. Mándamela, que con eso afino el app.",
+        ],
         [
           "6 dic",
           "Diseño nuevo. Lo primero que ves es tu resultado en grande, tus specs salen arriba en una línea, cada setting dice qué tenía antes, y el switch de \"Solo lo que hay que cambiar\" esconde lo que ya está bien. Las specs ahora se llenan en 3 pasos cortos. Y abajo están mi Facebook, Instagram y el Discord de WOLF Pack.",
@@ -1140,6 +1144,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 7",
+          "You can share your result now. Under the FPS there's Share image, which makes a picture with your specs and what the app gave you, and Copy text to paste in a group. If you already played, put your real FPS and they go on the image. Send it to me, it helps me fine-tune the app.",
+        ],
         [
           "Dec 6",
           "New look. Your result comes first and big, your specs sit on one line at the top, every setting says what it was before, and the \"Only what to change\" switch hides what's already right. Specs now go in 3 short steps. And my Facebook, Instagram and the WOLF Pack Discord are at the bottom.",
