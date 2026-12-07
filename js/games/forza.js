@@ -1,10 +1,12 @@
 // Forza Horizon 6 (beta). Sources: Wccftech, PC Gamer, Notebookcheck.
 // Notebookcheck: RTX 3060 Ti ~95 FPS at 1080p Medium, no ray tracing -> lighter than COD.
+// Real run (FB, Dec 2026): RTX 5080 + 9800X3D, 3440x1440, Extreme, DLAA, RT off -> 104 FPS stock, 117 OC.
+// With DLSS Quality that PC clears the 120 goal on the High tier, so weight 1.6 puts it there.
 GAMES.forza = {
   name: "Forza Horizon 6 (Beta)",
   exe: "Forza Horizon 6",
   needs: [],
-  weight: 1.4,
+  weight: 1.6,
   ready: betaReady,
   missing: betaMissing,
   tabs() {
@@ -30,7 +32,7 @@ GAMES.forza = {
       amd = g.startsWith("AMD"),
       v = vramOf(),
       fg = /RTX (40|50)/.test(g);
-    const tex = v >= 12 ? "Ultra" : v >= 10 ? "High" : v >= 8 ? "Medium" : "Low";
+    const tex = v >= 16 ? "Extreme" : v >= 12 ? "Ultra" : v >= 10 ? "High" : v >= 8 ? "Medium" : "Low";
     const up = hasDLSS() ? "NVIDIA DLSS" : amd ? "AMD FSR 3.1.5" : g.startsWith("Intel") ? "Intel XeSS-SR" : "AMD FSR 3.1.5";
     const video = [
       ["Resolution", t("Native", "Nativa"), "—"],
@@ -110,19 +112,19 @@ GAMES.forza = {
       ],
       [
         "Environment Geometry Quality",
-        v > 8 ? "Ultra" : "High",
+        v >= 16 ? "Extreme" : v > 8 ? "Ultra" : "High",
         "—",
         v > 8 ? "" : t("High for 6–8 GB cards.", "High pa tarjetas de 6–8 GB."),
       ],
-      ["Car Level of Detail", P(tr, "Ultra", "High", "High", "High"), "—"],
-      ["Car Reflection Quality", P(tr, "Ultra", "High", "Medium", "Medium"), "—", "", L(tr)],
-      ["Screen Space Reflections Quality", P(tr, "High", "Medium", "Low", "Low"), "—", "", L(tr)],
-      ["Shadow Quality", P(tr, "Ultra", "High", "Medium", "Low"), "—", t("Costs a lot.", "Cuesta bastante."), L(tr)],
-      ["Night Shadows", P(tr, "Ultra", "High", "Medium", "Low"), "—", "", L(tr)],
-      ["Screen Space GI Quality", P(tr, "Medium", "Medium", "Low", "Low"), "—", "", L(tr)],
+      ["Car Level of Detail", P(tr, "Extreme", "High", "High", "High"), "—"],
+      ["Car Reflection Quality", P(tr, "Extreme", "High", "Medium", "Medium"), "—", "", L(tr)],
+      ["Screen Space Reflections Quality", P(tr, "Extreme", "Medium", "Low", "Low"), "—", "", L(tr)],
+      ["Shadow Quality", P(tr, "Extreme", "High", "Medium", "Low"), "—", t("Costs a lot.", "Cuesta bastante."), L(tr)],
+      ["Night Shadows", P(tr, "Extreme", "High", "Medium", "Low"), "—", "", L(tr)],
+      ["Screen Space GI Quality", P(tr, "Ultra", "Medium", "Low", "Low"), "—", "", L(tr)],
       [
         "Volumetric Fog Quality",
-        P(tr, "High", "Medium", "Low", "Low"),
+        P(tr, "Extreme", "Medium", "Low", "Low"),
         "—",
         t("Costs a lot.", "Cuesta bastante."),
         L(tr),
@@ -139,10 +141,10 @@ GAMES.forza = {
         "—",
         t("Small cost.", "Cuesta poco."),
       ],
-      ["Particle Effects Quality", "High", "—", t("Small cost.", "Cuesta poco.")],
-      ["Lens Effects", P(tr, "Medium", "Medium", "Low", "Low"), "—", "", L(tr)],
+      ["Particle Effects Quality", P(tr, "Ultra", "High", "High", "High"), "—", t("Small cost.", "Cuesta poco.")],
+      ["Lens Effects", P(tr, "Ultra", "Medium", "Low", "Low"), "—", "", L(tr)],
     ];
-    const A = [betaAlert("Wccftech, PC Gamer, Notebookcheck"), tierAlert(tr)];
+    const A = [betaAlert(t("Wccftech, PC Gamer, Notebookcheck, a real RTX 5080 run", "Wccftech, PC Gamer, Notebookcheck, una prueba real con una RTX 5080")), tierAlert(tr)];
     if (v <= 8)
       A.push([
         "warn",
