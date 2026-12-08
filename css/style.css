@@ -1241,3 +1241,11 @@ td.val .tag {
 #about .pill:hover {
   border-color: var(--accent);
 }
+
+/* copyright line under everything */
+.legal {
+  text-align: center;
+  color: var(--faint);
+  font-size: 12px;
+  margin: 28px 0 8px;
+}

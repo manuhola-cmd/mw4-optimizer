@@ -60,7 +60,7 @@ Most useful results, in order:
 
 | #   | What                                                                               | Fixes                                         |
 | --- | ---------------------------------------------------------------------------------- | --------------------------------------------- |
-| 1   | Manuel's 5060 Ti 16GB + 7800X3D, 1080p, the app's settings, Conquest               | the main anchor (×1.07 and the ×0.9 MP guess) |
+| 1   | Sofrito's 5060 Ti 16GB + 7800X3D, 1080p, the app's settings, Conquest               | the main anchor (×1.07 and the ×0.9 MP guess) |
 | 2   | Any mid CPU (5600X, 12400F, 14400F, 9700F) in a full Conquest match, GPU under 95% | CPU cap in real matches                       |
 | 3   | Same PC on Max FPS vs High tier                                                    | the tier factors                              |
 | 4   | A 1440p result on a mid card (5060, 4060 Ti, 9060 XT)                              | resolution + 8 GB guess                       |
