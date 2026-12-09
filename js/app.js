@@ -508,8 +508,10 @@ function rowsHtml(rows, only, ns) {
       en +
       (r[3] ? '<div class="note">' + trNote(r[3]) + "</div>" : "") +
       '</td><td class="val">' +
-      trV(r[1]) +
-      (change ? '<div class="note">' + t("was ", "antes: ") + trV(r[2]) + "</div>" : "") +
+      (change
+        ? '<span class="was" title="' + t("Default", "Como viene") + '">' + trV(r[2]) + '</span><span class="arr">→</span>'
+        : "") +
+      '<span class="now">' + trV(r[1]) + "</span>" +
       tag +
       "</td><td></td></tr>";
   });
@@ -717,6 +719,7 @@ function renderGame() {
   $("estFps").textContent = beta ? r.stats.cap : r.stats.fps;
   $("estFps").className = "v" + (beta || r.stats.fpsOk ? "" : " warn");
   $("heroHz").textContent = state.hz ? "/ " + state.hz + " Hz" : "";
+  $("gaugeSvg").innerHTML = gaugeSvg(beta ? 0 : parseInt(String(r.stats.fps).replace(/\D/g, ""), 10) || 0, state.hz, beta || r.stats.fpsOk);
   $("goalFact").style.display = beta ? "none" : "";
   $("verdict").className = beta ? "" : r.stats.fpsOk ? "ok" : "warn";
   $("verdict").textContent = beta
@@ -979,7 +982,39 @@ function chipsHtml() {
       ([x, f]) =>
         '<button type="button" class="chip" data-f="' + f[0] + '" data-s="' + f[1] + '" title="' + t("Change", "Cambiar") + '">' + x + "</button>"
     )
-    .join("");
+    .join('<span class="sep">·</span>');
+}
+// Speedometer like the logo: the arc is the estimate, the white mark is the monitor's Hz
+function gaugeSvg(fps, hz, ok) {
+  const cx = 130,
+    cy = 132,
+    R = 110,
+    max = Math.max(60, Math.ceil((Math.max(fps, hz || 0) * 1.2) / 30) * 30),
+    pt = (v, r) => {
+      const a = Math.PI * (1 - Math.min(v, max) / max);
+      return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+    },
+    arc = (v) => {
+      const [x, y] = pt(v, R);
+      return "M " + (cx - R) + " " + cy + " A " + R + " " + R + " 0 0 1 " + x.toFixed(1) + " " + y.toFixed(1);
+    };
+  let s = '<path d="' + arc(max) + '" fill="none" stroke="var(--line2)" stroke-width="10" stroke-linecap="round"/>';
+  for (let i = 0; i <= 12; i++) {
+    const [x1, y1] = pt((max * i) / 12, R - 16),
+      [x2, y2] = pt((max * i) / 12, R - (i % 3 ? 21 : 26));
+    s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--faint)" stroke-width="2" stroke-linecap="round"/>';
+  }
+  if (fps > 0)
+    s += '<path d="' + arc(fps) + '" fill="none" stroke="' + (ok ? "var(--accent)" : "var(--warn)") + '" stroke-width="10" stroke-linecap="round"/>';
+  if (hz) {
+    const [x1, y1] = pt(hz, R - 9),
+      [x2, y2] = pt(hz, R + 9),
+      [lx, ly] = pt(hz, R + 24);
+    s +=
+      '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>' +
+      '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" class="gz">' + hz + "</text>";
+  }
+  return s;
 }
 function specsDone() {
   return !!(state.gpu && state.cpu && state.win && GAMES[state.game].ready());

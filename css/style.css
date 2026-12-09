@@ -1,5 +1,6 @@
 /* Dialed In. Quiet neutrals; orange only for what matters (goal, changes, primary action). */
 :root {
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --bg: #0e0e10;
   --s1: #151518;
   --s2: #1c1c20;
@@ -392,15 +393,22 @@ kbd {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: baseline;
+  gap: 4px 0;
+  font-family: var(--mono);
 }
 .chip {
-  background: var(--s1);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 13px;
-  font-size: 13px;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font-size: 13.5px;
+  font-weight: 500;
   color: #cfcfd4;
+  border-bottom: 1px dashed transparent;
+}
+.chips .sep {
+  color: var(--faint);
+  margin: 0 10px;
 }
 .link {
   background: none;
@@ -432,7 +440,7 @@ button.chip {
   cursor: pointer;
 }
 button.chip:hover {
-  border-color: var(--accent);
+  border-bottom-color: var(--accent);
   color: var(--text);
 }
 .flash {
@@ -566,24 +574,44 @@ button.chip:hover {
   color: var(--muted);
   font-size: 13.5px;
 }
-.hero .big {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
+.gauge {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  margin-top: 6px;
+}
+.gauge svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.gauge .gz {
+  fill: var(--text);
+  font: 700 12px var(--mono);
+}
+.gnum {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  text-align: center;
+}
+.gnum .hz {
+  display: block;
   margin-top: 2px;
 }
 .hero .v {
-  font-size: 64px;
+  font-family: var(--mono);
+  font-size: 54px;
   font-weight: 800;
   letter-spacing: -2px;
-  line-height: 1.05;
+  line-height: 1;
 }
 .hero .v.warn {
   color: var(--warn);
 }
 .hero .hz {
-  font-size: 21px;
-  font-weight: 600;
+  font: 500 13.5px var(--mono);
   color: var(--muted);
 }
 .hero .verdict {
@@ -926,9 +954,27 @@ td:nth-child(2) {
   font-weight: 500;
 }
 td.val {
-  font-weight: 600;
-  width: 38%;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  width: 40%;
   overflow-wrap: break-word;
+}
+td.val .was {
+  color: var(--faint);
+  font-weight: 500;
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+}
+td.val .arr {
+  color: var(--accent);
+  margin: 0 8px;
+  font-weight: 700;
+}
+td.val .tag {
+  display: block;
+  font-family: Inter, sans-serif;
+  margin-top: 3px;
 }
 td.val .note {
   font-weight: 400;
@@ -1253,4 +1299,33 @@ td.val .tag {
   display: flex;
   align-items: center;
   gap: 20px;
+}
+/* Phone: the value goes under the setting name instead of squeezing it */
+@media (max-width: 600px) {
+  #tbody tr,
+  #pcBody tr {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  #tbody td,
+  #pcBody td {
+    border-bottom: 0;
+  }
+  #tbody tr.sub td,
+  #pcBody tr.sub td,
+  #tbody td[colspan],
+  #pcBody td[colspan] {
+    grid-column: 1 / -1;
+  }
+  #tbody td.val,
+  #pcBody td.val {
+    grid-column: 2;
+    width: auto;
+    padding-top: 0;
+  }
+  #tbody td.n,
+  #pcBody td.n {
+    grid-row: span 2;
+  }
 }
