@@ -306,10 +306,11 @@ $("shareImg").addEventListener("click", shareImage);
 const STEP_NEXT = [
   ["Next: your monitor", "Siguiente: tu monitor"],
   ["Next: your game", "Siguiente: tu juego"],
+  ["Next: internet (optional)", "Siguiente: internet (opcional)"],
   ["See my settings", "Ver mis settings"],
 ];
 function goStep(s) {
-  state.step = Math.min(3, Math.max(1, s));
+  state.step = Math.min(4, Math.max(1, s));
   run();
   window.scrollTo(0, 0);
 }
@@ -318,8 +319,9 @@ $("steps").addEventListener("click", (e) => {
   if (b) goStep(+b.dataset.s);
 });
 $("stepBack").addEventListener("click", () => goStep(state.step - 1));
+$("stepSkip").addEventListener("click", () => $("stepNext").click());
 $("stepNext").addEventListener("click", () => {
-  if (state.step < 3) return goStep(state.step + 1);
+  if (state.step < 4) return goStep(state.step + 1);
   editing = false;
   state.view = "game";
   run();
@@ -996,6 +998,7 @@ function run() {
     b.classList.toggle("done", +b.dataset.s < state.step);
   });
   $("stepBack").style.visibility = state.step > 1 ? "" : "hidden";
+  $("stepSkip").style.display = state.step === 4 ? "" : "none";
   $("stepNext").textContent = t(...STEP_NEXT[state.step - 1]);
   [...$("view").children].forEach((b) => b.classList.toggle("on", !editing && b.dataset.v === state.view));
   $("pcView").style.display = state.view === "pc" ? "" : "none";

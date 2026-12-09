@@ -1249,3 +1249,8 @@ td.val .tag {
   font-size: 12px;
   margin: 28px 0 8px;
 }
+.actr {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
