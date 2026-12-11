@@ -37,7 +37,7 @@ GAMES.forza = {
     const video = [
       ["Resolution", t("Native", "Nativa"), "—"],
       ["Full Screen", "On", "—"],
-      ["Vertical Synchronization", "Off", "—", t("Adds input lag.", "Añade input lag.")],
+      vsyncRow("Vertical Synchronization", "—", t("Adds input lag.", "Añade input lag.")),
       [
         "Frame Rate",
         "Unlocked (variable)",

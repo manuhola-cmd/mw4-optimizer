@@ -27,7 +27,7 @@ GAMES.arc = {
         t("No latency difference between modes.", "No hay diferencia de latencia entre los modos."),
       ],
       ["Display Resolution", t("Native", "Nativa"), "—"],
-      ["Vsync", "Off", "—", t("Adds a lot of input lag.", "Añade mucho input lag.")],
+      vsyncRow("Vsync", "—", t("Adds a lot of input lag.", "Añade mucho input lag.")),
       [nv ? "NVIDIA Reflex" : "AMD Anti-Lag", "On", "—"],
       ["Frame Rate Limit", String(frameCap()), "—"],
       [

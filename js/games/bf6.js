@@ -91,7 +91,7 @@ GAMES.bf6 = {
       ],
       ["Fullscreen Resolution", t("Native", "Nativa"), "—", t("Match Windows.", "Igual que en Windows.")],
       ["Refresh Rate", hz + " Hz", "—"],
-      ["Vertical Sync", "Off", "—", t("Adds input lag.", "Añade input lag.")],
+      vsyncRow("Vertical Sync", "—", t("Adds input lag.", "Añade input lag.")),
       [
         "Frame Rate Limiter",
         String(frameCap()),

@@ -30,6 +30,25 @@ function upscaler() {
 function upPreset(tr) {
   return P(tr, "Quality", "Quality", "Balanced", +state.res >= 2160 ? "Ultra Performance" : "Performance");
 }
+// No G-Sync/FreeSync on a slow monitor: tearing is worse than the bit of input lag V-Sync adds
+// (chem_z: 60 Hz, no VRR, lots of tearing with V-Sync off)
+function tearFix() {
+  return !state.vrr && (state.hz || 60) <= 75;
+}
+function vsyncRow(name, def, offNote) {
+  const hz = state.hz || 60;
+  return tearFix()
+    ? [
+        name,
+        "On",
+        def,
+        t(
+          "No G-Sync/FreeSync on a " + hz + " Hz monitor: this stops the tearing (the image splitting in half). At " + hz + " Hz the extra input lag is small.",
+          "Sin G-Sync/FreeSync en un monitor de " + hz + " Hz: esto quita el tearing (la imagen que se corta por la mitad). En " + hz + " Hz el input lag extra casi no se nota."
+        ),
+      ]
+    : [name, "Off", def, offNote || ""];
+}
 function frameCap() {
   const hz = state.hz || 60;
   return state.vrr ? Math.max(30, hz - 3) : hz;

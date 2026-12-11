@@ -40,7 +40,7 @@ GAMES.fortnite = {
             ),
         perf ? "fps" : "",
       ],
-      ["VSync", "Off", "—"],
+      vsyncRow("VSync", "—"),
       ...(nv ? [["NVIDIA Reflex Low Latency", "On + Boost", "—"]] : []),
       ["Motion Blur", "Off", "—"],
       ["Show FPS", "On", "—"],
