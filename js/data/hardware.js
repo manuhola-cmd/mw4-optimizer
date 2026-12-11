@@ -13,7 +13,8 @@ const GPUS = [
   ["NVIDIA RTX 4070", 12, 96],
   ["NVIDIA RTX 5060 Ti 16GB", 16, 86],
   ["NVIDIA RTX 5060 Ti 8GB", 8, 82],
-  ["NVIDIA RTX 4060 Ti", 8, 74],
+  // chem_z, Warzone 1080p: High + DLSS Quality did 53 where the app said ~65, so 74 → 60
+  ["NVIDIA RTX 4060 Ti", 8, 60],
   ["NVIDIA RTX 5060", 8, 72],
   ["NVIDIA RTX 4060", 8, 62],
   ["NVIDIA RTX 3090 Ti", 24, 118],
