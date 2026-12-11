@@ -25,12 +25,7 @@ GAMES.gears = {
     const tex = v >= 16 ? "Ultra" : v >= 12 ? "High" : v >= 10 ? "Medium" : "Low";
     const display = [
       ["Resolution", t("Native", "Nativa"), "—"],
-      [
-        "VSync",
-        "Off",
-        "—",
-        state.vrr ? t("With G-Sync/FreeSync you don't need it.", "Con G-Sync/FreeSync no hace falta.") : t("Adds input lag.", "Añade input lag."),
-      ],
+      vsyncRow("VSync", "—", state.vrr ? t("With G-Sync/FreeSync you don't need it.", "Con G-Sync/FreeSync no hace falta.") : t("Adds input lag.", "Añade input lag.")),
       ["Max FPS", String(frameCap()), "—"],
       ["Upscaling Method", up, "—", amd && /RX 9/.test(g) ? t("Your card gets FSR 4, which looks better.", "Tu tarjeta usa FSR 4, que se ve mejor.") : ""],
       ["Upscaling Quality", upPreset(tr), "—", "", L(tr)],

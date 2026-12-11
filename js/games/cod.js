@@ -262,7 +262,7 @@ function build(e) {
       nv ? "On + Boost" : "On",
       nv ? "On" : "—",
     ],
-    ["V-Sync (Gameplay)", "Off", "Off"],
+    vsyncRow("V-Sync (Gameplay)", "Off"),
     ["V-Sync (Menus)", "100%", "100%"],
     [
       "Custom Frame Rate Limit",
