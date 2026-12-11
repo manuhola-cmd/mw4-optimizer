@@ -234,24 +234,35 @@ function build(e) {
         ],
     ["Display Monitor", state.dual ? "The monitor you play on" : "Your main monitor", "—"],
     ["Display Adapter", state.gpu, "—"],
-    [
-      "Screen Refresh Rate",
-      hz + " Hz",
-      "Auto",
-      state.dual
-        ? t(
-            "In Borderless this follows Windows; set " + hz + " Hz in Windows (see Your PC → Windows)",
-            "En Borderless esto lo decide Windows; pon " + hz + " Hz en Windows (ver Tu PC → Windows)"
-          )
-        : "",
-    ],
-    [
-      "Display Resolution",
-      t("Native (", "Nativa (") +
-        { 1080: "1920×1080", 2560: "2560×1080", 1440: "2560×1440", 3440: "3440×1440", 2160: "3840×2160", 5120: "5120×2160" }[state.res] +
-        ")",
-      "Auto",
-    ],
+    // In Borderless the game locks these two to Auto and takes them from Windows (checked in-game)
+    state.dual
+      ? [
+          "Screen Refresh Rate",
+          "Auto",
+          "—",
+          t(
+            "Borderless locks this to Auto: it uses Windows. Set " + hz + " Hz in Windows (Your PC → Windows)",
+            "En Borderless se queda en Auto y usa lo de Windows. Pon " + hz + " Hz en Windows (Tu PC → Windows)"
+          ),
+        ]
+      : ["Screen Refresh Rate", hz + " Hz", "Auto"],
+    state.dual
+      ? [
+          "Display Resolution",
+          "Auto",
+          "—",
+          t(
+            "Borderless locks this to Auto: it uses your Windows resolution, so keep Windows at native",
+            "En Borderless se queda en Auto y usa la resolución de Windows; deja Windows en la nativa"
+          ),
+        ]
+      : [
+          "Display Resolution",
+          t("Native (", "Nativa (") +
+            { 1080: "1920×1080", 2560: "2560×1080", 1440: "2560×1440", 3440: "3440×1440", 2160: "3840×2160", 5120: "5120×2160" }[state.res] +
+            ")",
+          "Auto",
+        ],
     ["Aspect Ratio", "Automatic", "Automatic"],
     ["Background Shader Preloading", "On", "On"],
     ["Restart Shader Preloading", "Only after updating your GPU driver", "—"],
