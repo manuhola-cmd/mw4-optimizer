@@ -362,10 +362,12 @@ function driverRows() {
         "Normal",
         "So the card doesn't slow down mid-match",
       ],
+      // Without G-Sync, "Off" here would override the game's V-Sync, and on a 60 Hz monitor
+      // the game now asks for V-Sync On (chem_z's tearing). So let the game decide.
       [
         "Vertical Sync",
-        state.vrr ? "On" : "Off",
-        "Use the 3D application setting",
+        state.vrr ? "On" : "Use the 3D application setting",
+        state.vrr ? "Use the 3D application setting" : tearFix() ? "—" : "Use the 3D application setting",
         state.vrr
           ? t(
               "With G-Sync: V-Sync On here and Off in-game, plus an FPS cap 3 below your Hz (" +
@@ -375,7 +377,12 @@ function driverRows() {
                 cap +
                 "). Sin tearing ni lag extra"
             )
-          : "Leave off without G-Sync",
+          : tearFix()
+            ? t(
+                "Let the game decide. If you set it to Off before, change it back: Off here overrides the game's V-Sync and you get tearing",
+                "Que lo decida el juego. Si antes lo pusiste en Off, cámbialo: Off aquí le gana al V-Sync del juego y te da tearing"
+              )
+            : t("Let the game decide", "Que lo decida el juego"),
       ],
       ["Max Frame Rate", "Off", "Off", "The cap is already set in-game"],
       ["Texture Filtering – Quality", "High Quality", "Quality", "Sharper textures; almost no FPS cost"],
