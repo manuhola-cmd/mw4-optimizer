@@ -140,7 +140,7 @@ function lookLevel(L, start) {
 }
 
 // Cards tested on a real PC. Everything else is scaled from these.
-const CALIBRATED = ["NVIDIA RTX 5060 Ti 16GB"];
+const CALIBRATED = ["NVIDIA RTX 5060 Ti 16GB", "NVIDIA RTX 4060 Ti"];
 
 function estimate() {
   const g = GPUS.find((x) => x[0] === state.gpu) || GPUS[0],
