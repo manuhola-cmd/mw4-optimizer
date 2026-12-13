@@ -5,7 +5,7 @@ Free guide to get your gaming PC dialed in, based on the hardware you actually h
 - **Your PC** (helps every game): Windows 10/11, graphics and chipset drivers, BIOS (EXPO/XMP, Resizable BAR, updates by brand), internet (double NAT, UPnP, QoS by provider and router), a before-you-play checklist, and an opt-in Advanced tab.
 - **Game settings**: Call of Duty (MW4 / Warzone) with FPS estimates calibrated on real tests. Fortnite, Battlefield 6 and Arc Raiders in beta.
 
-Live: https://manuhola-cmd.github.io/mw4-optimizer/
+Live: https://dialedinpc.info/
 
 Made by Sofrito. Found something wrong? DM me on Discord: `manuhola.`
 
