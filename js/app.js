@@ -39,6 +39,11 @@ function save() {
 }
 if (!state.lang) state.lang = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
 if (state.tab === "driver") state.tab = "display"; // that tab moved to "Your PC → Drivers"
+// Guide pages link here with ?game=cod (etc.) so the right game is already picked
+try {
+  const qg = new URLSearchParams(location.search).get("game");
+  if (qg && GAMES[qg]) state.game = qg;
+} catch (e) {}
 if (!GAMES[state.game]) state.game = "cod";
 // Open on the form until the specs are in; after that, straight to the results
 let editing = true;
