@@ -1069,7 +1069,7 @@ const THANKS = [
   ["MBP", "RTX 2070 Super · Warzone"],
   ["ElCompay", "RTX 5060 Ti · Warzone"],
   ["chem_z", "RTX 4060 Ti · Warzone · NVIDIA settings idea", "RTX 4060 Ti · Warzone · idea de los settings de NVIDIA"],
-  ["Cabo", "RTX 5080 · Warzone · first 5K2K test", "RTX 5080 · Warzone · primera prueba en 5K2K"],
+  ["Cabo", "RTX 5080 · Warzone and Arc Raiders · first 5K2K test", "RTX 5080 · Warzone y Arc Raiders · primera prueba en 5K2K"],
 ];
 // Where to find me
 const SOCIAL = [
