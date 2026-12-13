@@ -833,7 +833,7 @@ async function shareCard() {
   x.fillRect(0, 0, W, H);
   // header, same as the app: logo, Dialed In, por Sofrito
   const logo = new Image();
-  logo.src = "assets/logo.svg";
+  logo.src = "../assets/logo.svg";
   try {
     await logo.decode();
     x.drawImage(logo, P, 70, 76, 76);

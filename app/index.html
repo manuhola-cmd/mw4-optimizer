@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="Wufv5kBTgYVcuczqXkAZwH19f4ANB0pjowp8ANMhDy4" />
+    <title>Dialed In · Best PC settings for Warzone, Fortnite, Battlefield 6, Arc Raiders and Forza Horizon 6</title>
+    <link rel="canonical" href="https://dialedinpc.info/app/" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="Put in your graphics card, CPU and monitor and get the exact settings to reach your monitor's Hz: Windows, NVIDIA/AMD drivers, BIOS (EXPO/XMP, Resizable BAR) and in-game settings for Call of Duty Warzone, Fortnite, Battlefield 6, Arc Raiders and Forza Horizon 6. Desktop and laptop. English / Español."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dialedinpc.info/app/" />
+    <meta property="og:site_name" content="Dialed In" />
+    <meta property="og:title" content="Dialed In · Optimize your gaming PC" />
+    <meta
+      property="og:description"
+      content="Put in your specs and it tells you exactly what to change to reach your monitor's Hz: Windows, drivers, BIOS and game settings. English / Español."
+    />
+    <meta property="og:image" content="https://dialedinpc.info/assets/og-image.png?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dialed In: Optimize your gaming PC" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dialed In · Optimize your gaming PC" />
+    <meta
+      name="twitter:description"
+      content="Enter your specs and it tells you exactly what to fix. Free, no ads."
+    />
+    <meta name="twitter:image" content="https://dialedinpc.info/assets/og-image.png?v=2" />
+    <meta name="theme-color" content="#ff7a1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=2026120717" />
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Dialed In",
+        "url": "https://dialedinpc.info/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows",
+        "inLanguage": ["en", "es"],
+        "description": "PC optimization guide: exact Windows, driver, BIOS and in-game settings for your graphics card, CPU and monitor. Call of Duty Warzone, Fortnite, Battlefield 6, Arc Raiders, Forza Horizon 6.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Sofrito" }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <img src="../assets/logo.svg" alt="" class="logo" />
+          <div>
+            <h1>Dialed <span>In</span></h1>
+            <div class="by" data-i18n="by">by Sofrito</div>
+          </div>
+        </div>
+        <nav class="topnav">
+          <div class="viewsw" id="view">
+            <button data-v="game" data-i18n="v_game">Game settings</button
+            ><button data-v="pc" data-i18n="v_pc">Your PC</button>
+          </div>
+          <div class="lang" id="lang">
+            <button class="news-btn" id="newsBtn" type="button">What's new</button
+            ><button data-v="en">EN</button><button data-v="es">ES</button>
+          </div>
+        </nav>
+      </div>
+      <span id="vGameSub" hidden></span>
+    </header>
+
+    <main>
+      <div class="specbar" id="specBar">
+        <div class="chips" id="chips"></div>
+        <div class="specacts">
+          <button type="button" class="link" id="editSpecs" data-i18n="edit_specs">Edit specs</button>
+          <button type="button" class="link del" id="delSpecs" data-i18n="del_specs">Delete specs</button>
+        </div>
+      </div>
+
+      <section class="form" id="formWrap">
+        <div class="steps" id="steps">
+          <button type="button" data-s="1"><i></i><span data-i18n="st1">1 · Your PC</span></button>
+          <button type="button" data-s="2"><i></i><span data-i18n="st2">2 · Monitor</span></button>
+          <button type="button" data-s="3"><i></i><span data-i18n="st3">3 · Game</span></button>
+          <button type="button" data-s="4"><i></i><span data-i18n="st4">4 · Internet</span></button>
+        </div>
+
+        <div class="step" data-s="1">
+          <h2 data-i18n="q_pc">What's in your PC?</h2>
+          <p class="lead" data-i18n="q_pc_s">The more exact this is, the more exact your settings.</p>
+          <details class="help quick">
+            <summary data-i18n="allhelp_t">Get all my specs at once</summary>
+            <ol>
+              <li data-i18n="all1">
+                <b>Open PowerShell:</b> click the <b>Start</b> button (the Windows logo), type
+                <b>PowerShell</b> and press <kbd>Enter</kbd>.
+              </li>
+              <li>
+                <span data-i18n="all2"
+                  ><b>Copy this command</b> with the button, paste it into PowerShell with
+                  <kbd>Ctrl</kbd>+<kbd>V</kbd> (or right-click) and press <kbd>Enter</kbd>:</span
+                >
+                <pre id="psAll">
+$b=Get-CimInstance Win32_BaseBoard; $bi=Get-CimInstance Win32_BIOS; $os=Get-CimInstance Win32_OperatingSystem; "Motherboard: $($b.Manufacturer) $($b.Product)"; "BIOS: $($bi.SMBIOSBIOSVersion) $(if($bi.ReleaseDate){$bi.ReleaseDate.ToString('yyyy-MM-dd')})"; "Windows: $($os.Caption)"; "CPU: $((Get-CimInstance Win32_Processor).Name)"; Get-CimInstance Win32_VideoController | ForEach-Object { "GPU: $($_.Name)" }; Get-CimInstance Win32_PhysicalMemory | ForEach-Object { "RAM stick: $([math]::Round($_.Capacity/1GB)) GB, $($_.ConfiguredClockSpeed) MT/s, $("$($_.PartNumber)".Trim())" }; Get-PhysicalDisk | ForEach-Object { "Disk: $($_.FriendlyName), $($_.MediaType), $($_.BusType), $([math]::Round($_.Size/1GB)) GB" }</pre
+                >
+                <button type="button" class="copy small" id="copyAll" data-i18n="copycmd">
+                  Copy command
+                </button>
+              </li>
+              <li data-i18n="all3">
+                <b>Use what it shows</b> to fill in the fields below: <b>GPU</b>, <b>CPU</b>, one
+                <b>RAM stick</b> line per stick (add up the GB), <b>Motherboard</b> (copy the whole line),
+                <b>Windows</b> 10 or 11, and <b>Disk</b> (NVMe = fastest SSD, SATA SSD, or HDD = hard drive).
+                Nothing is sent anywhere: it only runs on your PC.
+              </li>
+            </ol>
+          </details>
+          <label for="gpu" data-i18n="gpu">Graphics card (GPU)</label>
+          <select id="gpu"></select>
+          <label for="cpu" data-i18n="cpu">Processor (CPU)</label>
+          <select id="cpu"></select>
+          <div class="row">
+            <div>
+              <label for="ramGb">RAM (GB)</label>
+              <select id="ramGb">
+                <option value="" data-i18n="select">Select…</option>
+                <option>8</option>
+                <option>16</option>
+                <option>32</option>
+                <option>64</option>
+              </select>
+            </div>
+            <div>
+              <label for="ramType" data-i18n="type">Type</label>
+              <select id="ramType">
+                <option value="" data-i18n="select">Select…</option>
+                <option value="ddr4">DDR4</option>
+                <option value="ddr5">DDR5</option>
+              </select>
+            </div>
+          </div>
+          <label for="ramSpeed" data-i18n="ramspeed">RAM speed (MT/s)</label>
+          <input
+            id="ramSpeed"
+            type="number"
+            placeholder="e.g. 6000"
+            data-i18n-ph="ph_ram"
+            min="1600"
+            max="9000"
+            step="100"
+          />
+          <details class="help">
+            <summary data-i18n="ramhelp_t">How do I check my RAM speed?</summary>
+            <ol>
+              <li data-i18n="ram1">
+                <b>Current speed:</b> press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> to open Task
+                Manager → <b>Performance</b> tab → <b>Memory</b>. At the bottom it shows <b>Speed</b> (e.g.
+                4800 MT/s). Enter that number in the field above.
+              </li>
+              <li data-i18n="ram2">
+                <b>Open PowerShell:</b> click the <b>Start</b> button (the Windows logo), type
+                <b>PowerShell</b> and press <kbd>Enter</kbd>. A blue or black window opens.
+              </li>
+              <li>
+                <span data-i18n="ram3"
+                  ><b>Copy this command</b> with the button, paste it into PowerShell with
+                  <kbd>Ctrl</kbd>+<kbd>V</kbd> (or right-click) and press <kbd>Enter</kbd>:</span
+                >
+                <pre id="psCmd">
+Get-CimInstance Win32_PhysicalMemory | Select-Object Manufacturer, PartNumber</pre
+                >
+                <button type="button" class="copy small" id="copyPs" data-i18n="copycmd">Copy command</button>
+              </li>
+              <li>
+                <span data-i18n="ram4"
+                  ><b>Copy the PartNumber</b> it shows (the long code, e.g. <i>F5-6000J3038F16G</i>) and paste
+                  it here:</span
+                >
+                <input
+                  id="partNum"
+                  type="text"
+                  placeholder="Paste your PartNumber here"
+                  data-i18n-ph="ph_part"
+                  autocomplete="off"
+                />
+                <div id="partOut" class="partout"></div>
+              </li>
+            </ol>
+          </details>
+
+          <label for="board"><span data-i18n="board">Motherboard</span> <i class="opt" data-i18n="opt_board">Optional · for BIOS steps</i></label>
+          <div class="row">
+            <select id="boardBrand" aria-label="Brand">
+              <option value="" data-i18n="b_brand">Brand</option>
+              <option>ASUS</option>
+              <option>MSI</option>
+              <option>Gigabyte</option>
+              <option>ASRock</option>
+              <option value="Other" data-i18n="b_other">Other</option>
+            </select>
+            <select id="boardChip" aria-label="Chipset"></select>
+          </div>
+          <div id="boardOut" class="boardout"></div>
+          <details class="help">
+            <summary data-i18n="boardhelp_t">How do I find my motherboard and BIOS?</summary>
+            <ol>
+              <li data-i18n="board1">
+                Press <kbd>Win</kbd>+<kbd>R</kbd>, type <b>msinfo32</b> and press <kbd>Enter</kbd>.
+              </li>
+              <li data-i18n="board2">
+                In <b>System Summary</b>, <b>BaseBoard Manufacturer</b> is the brand (ASUSTeK = ASUS, Micro-Star = MSI).
+              </li>
+              <li data-i18n="board3">
+                <b>BaseBoard Product</b> is the model. The <b>chipset</b> is the letter and 3 numbers inside it: <b>B650E</b> in
+                <i>ROG STRIX B650E-E</i>, <b>Z790</b> in <i>MAG Z790 TOMAHAWK</i>. Pick that one.
+              </li>
+              <li data-i18n="board4">
+                In the same window, <b>BIOS Version/Date</b> tells you how old your BIOS is. If it's more than
+                a year old, it's worth checking your maker's site for an update.
+              </li>
+            </ol>
+          </details>
+          <div class="row">
+            <div>
+              <label for="win">Windows</label>
+              <select id="win">
+                <option value="" data-i18n="select">Select…</option>
+                <option value="11">Windows 11</option>
+                <option value="10">Windows 10</option>
+              </select>
+            </div>
+            <div>
+              <label for="disk" data-i18n="disk">Games installed on</label>
+              <select id="disk">
+                <option value="" data-i18n="select">Select…</option>
+                <option value="nvme">SSD NVMe</option>
+                <option value="sata">SSD SATA</option>
+                <option value="hdd" data-i18n="hdd">Hard drive (HDD)</option>
+              </select>
+            </div>
+          </div>
+          <details class="help">
+            <summary data-i18n="winhelp_t">How do I check my Windows and disk?</summary>
+            <ol>
+              <li data-i18n="win1">
+                <b>Windows version:</b> press <kbd>Win</kbd>+<kbd>R</kbd>, type <b>winver</b> and press
+                <kbd>Enter</kbd>. It says Windows 10 or Windows 11.
+              </li>
+              <li data-i18n="win2">
+                <b>Disk type:</b> open Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) →
+                <b>Performance</b>. Each <b>Disk</b> shows its letter (C:, D:…) and its type:
+                <b>SSD (NVMe)</b>, <b>SSD</b> or <b>HDD</b>.
+              </li>
+              <li data-i18n="win3">
+                <b>Which disk has your games:</b> in Battle.net, Steam or the Epic launcher, open the game's
+                settings and look at the install folder. The letter at the start (C:, D:…) is the disk.
+              </li>
+            </ol>
+          </details>
+
+          
+        </div>
+
+        <div class="step" data-s="2">
+          <h2 data-i18n="q_mon">What monitor do you play on?</h2>
+          <p class="lead" data-i18n="q_mon_s">Your goal is its Hz, so the app knows how many FPS to aim for.</p>
+
+          <div class="row">
+            <div>
+              <label for="res" data-i18n="res">Resolution</label>
+              <select id="res">
+                <option value="" data-i18n="select">Select…</option>
+                <option value="1080">1080p</option>
+                <option value="2560">2560×1080 (ultrawide)</option>
+                <option value="1440">1440p</option>
+                <option value="3440">3440×1440 (ultrawide)</option>
+                <option value="2160">4K</option>
+                <option value="5120">5120×2160 (ultrawide)</option>
+              </select>
+            </div>
+            <div>
+              <label for="hz" data-i18n="hz">Hz / FPS target</label>
+              <input id="hz" type="number" placeholder="e.g. 144" data-i18n-ph="ph_hz" min="30" max="500" />
+            </div>
+          </div>
+
+          <label class="check"
+            ><input type="checkbox" id="dual" />
+            <span data-i18n="dual">I use two (or more) monitors</span></label
+          >
+          <label class="check"
+            ><input type="checkbox" id="vrr" />
+            <span data-i18n="vrr">My monitor has G-Sync / FreeSync</span></label
+          >
+          <details class="help">
+            <summary data-i18n="vrrhelp_t">How do I know if my monitor has G-Sync / FreeSync?</summary>
+            <ol>
+              <li data-i18n="vrr1">
+                <b>Check your GPU software:</b> <br /><b>NVIDIA:</b> right-click the desktop →
+                <b>NVIDIA Control Panel</b> → in the left menu under <b>Display</b>, look for
+                <b>Set up G-SYNC</b>. If it's there, your monitor supports it. <br /><b>AMD:</b> open
+                <b>AMD Software: Adrenalin</b> → <b>Gaming</b> → <b>Display</b>. If you see
+                <b>AMD FreeSync</b>, your monitor supports it.
+              </li>
+              <li data-i18n="vrr2">
+                <b>Check the monitor's own menu:</b> use the buttons on the monitor and look for
+                <b>FreeSync</b>, <b>Adaptive-Sync</b>, <b>G-Sync</b> or <b>VRR</b>. Turn it <b>On</b>. Many
+                monitors ship with it off, and then step 1 won't show the option.
+              </li>
+              <li data-i18n="vrr3">
+                <b>Still not sure?</b> Find your monitor's model on the sticker on the back, or in Windows:
+                <b>Settings → System → Display → Advanced display</b>. Search the model on Google with
+                "FreeSync" or "G-Sync".
+              </li>
+              <li data-i18n="vrr4">
+                <b>Use a DisplayPort cable</b> if you can. With NVIDIA cards, many monitors only enable
+                G-Sync/FreeSync over DisplayPort, not HDMI.
+              </li>
+            </ol>
+            <p style="margin: 4px 0 2px" data-i18n="vrr5">
+              If you found any of these, <b>check the box above</b>. If not, leave it unchecked.
+            </p>
+          </details>
+
+                  </div>
+
+        <div class="step" data-s="3">
+          <h2 data-i18n="q_game">What do you play the most?</h2>
+          <p class="lead" data-i18n="q_game_s">You can switch games anytime without filling this in again.</p>
+
+          <label for="game" data-i18n="game">Game</label>
+          <select id="game"></select>
+          <div id="codInputs">
+            <label for="fov" data-i18n="fov">Field of View (FOV)</label>
+            <input
+              id="fov"
+              type="number"
+              placeholder="60–120 (e.g. 105)"
+              data-i18n-ph="ph_fov"
+              min="60"
+              max="120"
+              step="1"
+            />
+            <label data-i18n="mode">Mode</label>
+            <div class="seg" id="mode">
+              <button data-v="mp" class="on">Multiplayer</button>
+              <button data-v="wz">Warzone / DMZ</button>
+            </div>
+          </div>
+                </div>
+
+        <div class="step" data-s="4">
+          <h2 data-i18n="q_net">How do you connect to the internet?</h2>
+          <p class="lead" data-i18n="q_net_s">Optional. Only used for the Internet steps in Your PC. You can skip it.</p>
+
+          <label for="conn" data-i18n="conn">PC connected by</label>
+          <select id="conn">
+            <option value="" data-i18n="select">Select…</option>
+            <option value="cable" data-i18n="o_cable">Cable (Ethernet)</option>
+            <option value="wifi">Wi‑Fi</option>
+          </select>
+          <div class="row">
+            <div>
+              <label for="isp" data-i18n="isp">Provider</label
+              ><select id="isp"></select>
+            </div>
+            <div>
+              <label for="router" data-i18n="router">Router</label
+              ><select id="router"></select>
+            </div>
+          </div>
+          <details class="help">
+            <summary data-i18n="nethelp_t">How do I check this?</summary>
+            <ol>
+              <li data-i18n="net1">
+                <b>Cable or Wi‑Fi:</b> open Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) →
+                <b>Performance</b>. If you see <b>Ethernet</b> with traffic, you're on cable; if you see
+                <b>Wi‑Fi</b>, you're not.
+              </li>
+              <li data-i18n="net2">
+                <b>Router:</b> it's the app you use to manage your Wi‑Fi (eero, Google Home, Nighthawk, ASUS
+                Router, Deco/Tether…) or the brand on the box. If you only have the box your provider gave
+                you, pick <b>Only my provider's gateway</b>.
+              </li>
+            </ol>
+          </details>
+
+        </div>
+
+        <div class="actions">
+          <button type="button" class="link" id="stepBack" data-i18n="back">Back</button>
+          <span class="actr">
+            <button type="button" class="link" id="stepSkip" data-i18n="skip">Skip</button>
+            <button type="button" class="btn" id="stepNext">Next</button>
+          </span>
+        </div>
+        <p class="priv" data-i18n="priv">Nothing you enter is saved or sent anywhere.</p>
+      </section>
+
+      <section id="resultsWrap">
+        <div id="pcView">
+          <div class="card" id="pcEmpty" style="display: none">
+            <h2 data-i18n="empty_t">Almost there</h2>
+            <p class="note" style="font-size: 14px; margin: 0" id="pcEmptyMsg"></p>
+          </div>
+          <div class="alerts" id="pcAlerts"></div>
+          <div class="settings" id="pcCard">
+            <nav class="side tabs" id="pcTabs"></nav>
+            <div class="list">
+              <h3 id="pcTitle"></h3>
+              <table>
+                <tbody id="pcBody"></tbody>
+              </table>
+              <p class="foot" id="pcFoot"></p>
+            </div>
+          </div>
+          <button type="button" class="goview" id="goGame" data-go="game"></button>
+        </div>
+
+        <div id="gameView">
+          <div class="card" id="empty" style="display: none">
+            <h2 data-i18n="empty_t">Almost there</h2>
+            <p class="note" style="font-size: 14px; margin: 0" id="emptyMsg"></p>
+          </div>
+          <div id="results">
+            <div class="result-top">
+              <div class="hero">
+                <div class="k" id="heroK">Estimated FPS</div>
+                <div class="gauge">
+                  <svg id="gaugeSvg" viewBox="0 0 260 150" aria-hidden="true"></svg>
+                  <div class="gnum"><span class="v" id="estFps">–</span><span class="hz" id="heroHz"></span></div>
+                </div>
+                <p class="verdict"><span id="verdict"></span> <span id="estSub"></span></p>
+                <div class="shareRow">
+                  <input type="number" id="realFps" class="realFps" min="1" max="999" placeholder="Real FPS" data-i18n-ph="real_ph" />
+                  <button type="button" class="shareImg" id="shareImg" data-i18n="share_img">Share image</button>
+                  <button type="button" class="shareBtn" id="shareBtn" data-i18n="share_btn">Copy text</button>
+                </div>
+                <p class="shareHint" data-i18n="share_hint">Already played? Put your real FPS and it goes on the image.</p>
+              </div>
+              <div class="facts">
+                <div>
+                  <div class="k" data-i18n="prio">What matters more to you</div>
+
+          <div class="seg" id="prio">
+            <button data-v="perf" data-i18n="p_perf">Performance</button>
+            <button data-v="bal" data-i18n="p_bal">Balanced</button>
+            <button data-v="look" data-i18n="p_look">Visuals</button>
+          </div>
+          <p class="note" id="prioNote"></p>
+                          </div>
+                <div class="fact">
+                  <span class="k" data-i18n="k_adj">How it looks</span>
+                  <div class="r"><div class="v" id="tierName">–</div></div>
+                </div>
+                <div class="fact">
+                  <span class="k" data-i18n="k_up">Upscaling</span>
+                  <div class="r"><div class="v" id="upVal">–</div></div>
+                </div>
+                <div class="fact" id="goalFact">
+                  <span class="k" data-i18n="k_lim">Frame limit</span>
+                  <div class="r"><div class="v" id="capVal">–</div><div class="s" id="capSub"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="alerts" id="alerts"></div>
+            <div class="settings">
+              <nav class="side tabs" id="tabs"></nav>
+              <div class="list">
+                <div class="listhead">
+                  <h3 id="tabTitle"></h3>
+                </div>
+                <table id="gameTable">
+                  <tbody id="tbody"></tbody>
+                </table>
+                <p class="foot" id="footNote"></p>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="goview" id="goPc" data-go="pc"></button>
+        </div>
+      </section>
+      <section id="about" class="card"></section>
+      <p class="legal">© 2026 Sofrito. All rights reserved.</p>
+    </main>
+
+    <div id="news" role="dialog" aria-modal="true" aria-label="What's new">
+      <div class="box" id="newsBox"></div>
+    </div>
+    <!-- ?v= forces browsers to load the new files after each update: change it on every release -->
+    <script src="../js/i18n.js?v=2026120717"></script>
+    <script src="../js/data/hardware.js?v=2026120717"></script>
+    <script src="../js/hardware.js?v=2026120717"></script>
+    <script src="../js/pc.js?v=2026120717"></script>
+    <script src="../js/games/cod.js?v=2026120717"></script>
+    <script src="../js/games/beta.js?v=2026120717"></script>
+    <script src="../js/games/fortnite.js?v=2026120717"></script>
+    <script src="../js/games/bf6.js?v=2026120717"></script>
+    <script src="../js/games/arc.js?v=2026120717"></script>
+    <script src="../js/games/forza.js?v=2026120717"></script>
+    <script src="../js/games/gears.js?v=2026120717"></script>
+    <script src="../js/app.js?v=2026120717"></script>
+    <!-- Visit counter: GoatCounter (no cookies, no personal data). Dashboard: https://dialedin.goatcounter.com -->
+    <script
+      data-goatcounter="https://dialedin.goatcounter.com/count"
+      async
+      src="//gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>
