@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Best MW4 PC Settings for More FPS (Warzone, 2026) · Dialed In</title>
+    <meta
+      name="description"
+      content="The best Modern Warfare 4 and Warzone PC settings by graphics card: DLSS/FSR, textures, shadows and the hidden things that cost you FPS (Discord clips, full VRAM, RAM without EXPO/XMP). Tested on real PCs."
+    />
+    <link rel="canonical" href="https://manuhola-cmd.github.io/mw4-optimizer/mw4/" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://manuhola-cmd.github.io/mw4-optimizer/mw4/" />
+    <meta property="og:site_name" content="Dialed In" />
+    <meta property="og:title" content="Best MW4 PC Settings for More FPS" />
+    <meta property="og:description" content="Settings by graphics card, tested on real PCs, plus the hidden things that cost you FPS." />
+    <meta property="og:image" content="https://manuhola-cmd.github.io/mw4-optimizer/assets/og-image.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What DLSS setting should I use in MW4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a high refresh monitor (144 Hz or more), NVIDIA DLSS Preset Performance with the Transformer model gives the most FPS while still looking clean. Quality only makes sense if you already reach your monitor's Hz. On older RTX 30 and 40 cards that fall short, the CNN (Legacy) model costs a little less."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should V-Sync be on or off in MW4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Off if your monitor has G-Sync or FreeSync, with a frame cap 3 below your Hz. On if your monitor is 60 Hz without G-Sync or FreeSync, because tearing is worse than the small input lag V-Sync adds at 60 Hz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do I get low FPS in MW4 with a good graphics card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The most common causes we found on real PCs: Discord or the NVIDIA App recording clips in the background, VRAM Scale Target too high so the card's memory fills up, RAM running without EXPO or XMP, DLSS on Quality, and the monitor cable plugged into the motherboard instead of the graphics card."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use Frame Generation in Warzone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It raises the FPS number but adds input lag, which you feel in a competitive shooter. Get more real FPS first."
+            }
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --bg: #0e0e10;
+        --s1: #151518;
+        --line: #26262b;
+        --line2: #34343a;
+        --text: #ededee;
+        --muted: #8c8c94;
+        --faint: #5d5d66;
+        --accent: #ff7a1a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 Inter, system-ui, sans-serif;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 16px 60px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      header a {
+        color: var(--text);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 22px;
+      }
+      header a span {
+        color: var(--accent);
+      }
+      header img {
+        width: 38px;
+        height: 38px;
+      }
+      header small {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 38px;
+        line-height: 1.15;
+        letter-spacing: -1px;
+        margin: 40px 0 12px;
+      }
+      h2 {
+        font-size: 24px;
+        margin: 48px 0 12px;
+        letter-spacing: -0.4px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 26px 0 6px;
+      }
+      p,
+      li {
+        color: #cfcfd4;
+      }
+      .lead {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 680px;
+      }
+      .cta {
+        display: inline-block;
+        background: var(--accent);
+        color: #111;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 13px 22px;
+        border-radius: 10px;
+        margin: 14px 0 6px;
+      }
+      .cta:hover {
+        filter: brightness(1.08);
+      }
+      .note {
+        font-size: 13.5px;
+        color: var(--faint);
+      }
+      .tbl {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 640px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        background: var(--s1);
+      }
+      td {
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      td:nth-child(2),
+      td.fps {
+        white-space: nowrap;
+      }
+      td:first-child {
+        font-family: Inter, sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .fps {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .list li:last-child {
+        border-bottom: 0;
+      }
+      .list b {
+        font-family: var(--mono);
+        font-size: 13.5px;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .fix {
+        border-left: 3px solid var(--accent);
+        padding: 2px 0 2px 16px;
+        margin: 18px 0;
+      }
+      .fix h3 {
+        margin-top: 0;
+      }
+      .box {
+        background: var(--s1);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        margin-top: 48px;
+      }
+      .box h2 {
+        margin-top: 0;
+      }
+      footer {
+        margin-top: 48px;
+        color: var(--faint);
+        font-size: 12.5px;
+        text-align: center;
+      }
+      footer a {
+        color: var(--muted);
+      }
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 29px;
+          margin-top: 28px;
+        }
+        .list li {
+          flex-direction: column;
+          gap: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="../"><img src="../assets/logo.svg" alt="" />Dialed <span>In</span></a>
+        <small>by Sofrito</small>
+      </header>
+
+      <h1>Best MW4 PC Settings for More FPS</h1>
+      <p class="lead">
+        Settings for Modern Warfare 4 and Warzone by graphics card, plus the hidden things that were costing real players
+        20 to 40 FPS. Every number here comes from the same math as the app, calibrated on real PCs.
+      </p>
+      <a class="cta" href="../?game=cod">Get the exact settings for your PC</a>
+      <p class="note">Put in your GPU, CPU, RAM and monitor and the app tells you every setting to change, in order.</p>
+
+      <h2>Settings by graphics card (Warzone)</h2>
+      <p>
+        What the app recommends to reach your monitor's Hz, with a strong CPU (Ryzen 7 7800X3D class) and 32 GB of RAM
+        with EXPO/XMP on. A slower CPU or RAM gets lower numbers; the app takes that into account.
+      </p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Graphics card</th>
+              <th>Monitor</th>
+              <th>Upscaling</th>
+              <th>Textures</th>
+              <th>Shadows</th>
+              <th>Shaders</th>
+              <th>About</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>RTX 3060</td><td>1080p 144 Hz</td><td>DLSS Performance · CNN</td><td>High</td><td>Low</td><td>Medium</td><td class="fps">107 FPS</td></tr>
+            <tr><td>RTX 4060</td><td>1080p 144 Hz</td><td>DLSS Performance · CNN</td><td>Normal</td><td>Low</td><td>Medium</td><td class="fps">128 FPS</td></tr>
+            <tr><td>RTX 4060 Ti</td><td>1080p 144 Hz</td><td>DLSS Performance · CNN</td><td>Normal</td><td>Low</td><td>Medium</td><td class="fps">125 FPS</td></tr>
+            <tr><td>RTX 5060 Ti 16GB</td><td>1080p 144 Hz</td><td>DLSS Performance · Transformer</td><td>High</td><td>Low</td><td>High</td><td class="fps">145 FPS</td></tr>
+            <tr><td>RTX 5060 Ti 16GB</td><td>1440p 165 Hz</td><td>DLSS Performance · Transformer</td><td>High</td><td>Very Low</td><td>Low</td><td class="fps">139 FPS</td></tr>
+            <tr><td>RTX 5070 Ti</td><td>1440p 165 Hz</td><td>DLSS Performance · Transformer</td><td>High</td><td>Normal</td><td>High</td><td class="fps">165 FPS</td></tr>
+            <tr><td>RX 7800 XT</td><td>1440p 165 Hz</td><td>FSR Performance</td><td>High</td><td>Low</td><td>Medium</td><td class="fps">165 FPS</td></tr>
+            <tr><td>RX 9070 XT</td><td>1440p 165 Hz</td><td>FSR Performance</td><td>High</td><td>Normal</td><td>High</td><td class="fps">165 FPS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        The RTX 5060 Ti and 4060 Ti numbers were checked on real PCs. Your card isn't here?
+        <a href="../?game=cod" style="color: var(--accent)">The app has 60+ graphics cards, desktop and laptop.</a>
+      </p>
+
+      <h2>Settings that are the same for everyone</h2>
+      <ul class="list">
+        <li>Display Mode <b>Fullscreen Exclusive</b></li>
+        <li>NVIDIA Reflex Low Latency <b>On + Boost</b></li>
+        <li>V-Sync (Gameplay) <b>Off (On if 60 Hz without G-Sync)</b></li>
+        <li>Custom Frame Rate Limit <b>3 below your Hz with G-Sync</b></li>
+        <li>Frame Generation <b>Off</b></li>
+        <li>Ray Tracing <b>Off</b></li>
+        <li>VRAM Scale Target <b>70</b></li>
+        <li>Screen Space Shadows <b>Off</b></li>
+        <li>Occlusion and Screen Space Lighting <b>Off</b></li>
+        <li>Screen Space Reflections <b>Off</b></li>
+        <li>Variable Rate Shading <b>On</b></li>
+        <li>Motion Blur and Depth of Field <b>Off</b></li>
+        <li>Film Grain <b>0</b></li>
+      </ul>
+
+      <h2>The hidden things that cost you FPS</h2>
+      <p>These came up again and again on real PCs. Most guides don't mention them.</p>
+      <div class="fix">
+        <h3>Discord or the NVIDIA App recording clips</h3>
+        <p>
+          Clip recording runs the whole match in the background. On one PC, Task Manager showed Video Encode at 13% with
+          nothing open. Turning clips off was worth more than any in-game setting.
+        </p>
+      </div>
+      <div class="fix">
+        <h3>The card's memory (VRAM) is full</h3>
+        <p>
+          MW4 fills VRAM fast. If VRAM Scale Target is high, the game starts swapping and FPS drops and stutters. 70 is the
+          sweet spot for most cards.
+        </p>
+      </div>
+      <div class="fix">
+        <h3>RAM running slower than it should</h3>
+        <p>
+          New RAM runs at a slow default speed until you turn on EXPO (AMD) or XMP (Intel) in the BIOS. One PC was stuck at
+          4800 MT/s on 6000 RAM, another at 2133 on DDR4.
+        </p>
+      </div>
+      <div class="fix">
+        <h3>DLSS on Quality</h3>
+        <p>
+          Quality looks great but costs a lot. On a 144 Hz monitor, Performance with the Transformer model gave one PC 140+
+          FPS instead of 100.
+        </p>
+      </div>
+      <div class="fix">
+        <h3>Monitor plugged into the motherboard</h3>
+        <p>The cable has to go into the graphics card. If it's in the motherboard, the game runs on the CPU's graphics.</p>
+      </div>
+      <div class="fix">
+        <h3>Tearing on a 60 Hz monitor</h3>
+        <p>
+          Without G-Sync or FreeSync, turn V-Sync On in the game and set Vertical Sync to "Use the 3D application setting"
+          in the NVIDIA Control Panel. Off in the driver overrides the game.
+        </p>
+      </div>
+
+      <h2>Common questions</h2>
+      <h3>What DLSS setting should I use in MW4?</h3>
+      <p>
+        On a high refresh monitor (144 Hz or more), NVIDIA DLSS Preset Performance with the Transformer model gives the most
+        FPS while still looking clean. Quality only makes sense if you already reach your monitor's Hz. On older RTX 30 and
+        40 cards that fall short, the CNN (Legacy) model costs a little less.
+      </p>
+      <h3>Should V-Sync be on or off?</h3>
+      <p>
+        Off if your monitor has G-Sync or FreeSync, with a frame cap 3 below your Hz. On if your monitor is 60 Hz without
+        G-Sync or FreeSync, because tearing is worse than the small input lag V-Sync adds at 60 Hz.
+      </p>
+      <h3>Why do I get low FPS with a good graphics card?</h3>
+      <p>
+        Check the list above: clips recording, full VRAM, RAM without EXPO/XMP, DLSS on Quality and the monitor cable. On a
+        dual-CCD X3D chip (9950X3D, 7950X3D), also set Windows Power mode to Balanced so the game runs on the fast cores.
+      </p>
+      <h3>Should I use Frame Generation in Warzone?</h3>
+      <p>No. It raises the FPS number but adds input lag, which you feel in a competitive shooter. Get more real FPS first.</p>
+
+      <div class="box">
+        <h2>Get the settings for your exact PC</h2>
+        <p>
+          The table is a starting point. The app goes setting by setting for your card, CPU, RAM and monitor, plus Windows,
+          drivers and BIOS, with a checkbox on every step so you don't get lost.
+        </p>
+        <a class="cta" href="../?game=cod">Open Dialed In</a>
+      </div>
+
+      <footer>© 2026 Sofrito. <a href="../">Dialed In</a></footer>
+    </div>
+  </body>
+</html>
