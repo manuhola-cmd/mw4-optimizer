@@ -97,7 +97,7 @@
       }
       header small {
         color: var(--muted);
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 500;
       }
       header .lang {
@@ -133,9 +133,46 @@
         letter-spacing: -1.8px;
         margin: 0 0 18px;
       }
-      h1 em {
-        font-style: normal;
-        color: var(--accent);
+      h1.mark {
+        display: flex;
+        align-items: center;
+        gap: 0 18px;
+        flex-wrap: wrap;
+        font-size: 76px;
+        font-weight: 800;
+        letter-spacing: -2.5px;
+        line-height: 1;
+        margin: 0 0 22px;
+      }
+      h1.mark img {
+        width: 82px;
+        height: 82px;
+      }
+      h1.mark small {
+        align-self: flex-end;
+        margin: 0 0 10px 4px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      h1.mark b {
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      h1.mark span {
+        background: linear-gradient(90deg, #ffb347, var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .tag {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        line-height: 1.2;
+        margin: 0 0 14px;
       }
       .sub {
         font-size: 19px;
@@ -371,9 +408,16 @@
           padding: 32px 0 44px;
           gap: 32px;
         }
-        h1 {
-          font-size: 38px;
-          letter-spacing: -1.2px;
+        h1.mark {
+          font-size: 52px;
+          gap: 12px;
+        }
+        h1.mark img {
+          width: 56px;
+          height: 56px;
+        }
+        .tag {
+          font-size: 23px;
         }
         .sub {
           font-size: 17px;
@@ -398,23 +442,20 @@
         header .brand {
           font-size: 21px;
         }
-        header small {
-          display: none;
-        }
+
       }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
-        <a class="brand" href="./"><img src="assets/logo.svg" alt="" />Dialed <span>In</span></a>
-        <small data-es="por Sofrito">by Sofrito</small>
         <div class="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
       </header>
 
       <div class="hero">
         <div>
-          <h1 data-es="Saca todos los FPS que tu <em>PC</em> puede dar.">Get every FPS your <em>PC</em> can give.</h1>
+          <h1 class="mark"><img src="assets/logo.svg" alt="" /><b>Dialed <span>In</span></b><small data-es="por Sofrito">by Sofrito</small></h1>
+          <p class="tag" data-es="Saca todos los FPS que tu PC puede dar.">Get every FPS your PC can give.</p>
           <p
             class="sub"
             data-es="Pon tu tarjeta, tu CPU y tu monitor. Dialed In te dice exactamente qué cambiar en Windows, los drivers, el BIOS y tus juegos para llegar a los Hz de tu monitor."
