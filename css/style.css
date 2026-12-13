@@ -1289,6 +1289,9 @@ td.val .tag {
 }
 
 /* copyright line under everything */
+.legal a {
+  color: var(--muted);
+}
 .legal {
   text-align: center;
   color: var(--faint);

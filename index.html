@@ -387,7 +387,31 @@
       }
       .end {
         text-align: center;
+      }
+      .community {
         border-bottom: 0;
+      }
+      .dlinks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .dbtn {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line2);
+        border-radius: 10px;
+        padding: 12px 20px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .dbtn.main {
+        background: #5865f2;
+        border-color: #5865f2;
+        color: #fff;
+      }
+      .dbtn:hover {
+        filter: brightness(1.1);
       }
       .end .sub {
         margin: 0 auto 26px;
@@ -398,9 +422,15 @@
         font-size: 12.5px;
         padding: 24px 0 40px;
       }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 18px;
+        border-top: 1px solid var(--line);
+      }
       footer a {
         color: var(--muted);
-        margin: 0 8px;
       }
       @media (max-width: 820px) {
         .hero {
@@ -599,9 +629,25 @@
         <a class="cta" href="app/" data-es="Empezar">Get started</a>
       </section>
 
+      <section class="community">
+        <h2 data-es="Updates y ayuda">Updates and help</h2>
+        <p
+          class="h2sub"
+          data-es="Los updates del app, los juegos nuevos y la ayuda con tu PC están en Discord. Únete al server de WOLF Pack o escríbeme directo."
+        >
+          App updates, new games and help with your PC are on Discord. Join the WOLF Pack server or message me directly.
+        </p>
+        <div class="dlinks">
+          <a class="dbtn main" href="https://discord.gg/NXvGs2F2x5" target="_blank" rel="noopener" data-es="Únete a WOLF Pack">Join WOLF Pack</a>
+          <a class="dbtn" href="https://discord.com/users/933050924027478107" target="_blank" rel="noopener" data-es="Escríbele a Sofrito">Message Sofrito</a>
+        </div>
+      </section>
+
       <footer>
-        © 2026 Sofrito. All rights reserved.
-        <a href="https://discord.gg/NXvGs2F2x5">Discord</a>
+        <span>© 2026 Sofrito</span>
+        <a href="https://discord.gg/NXvGs2F2x5" target="_blank" rel="noopener">WOLF Pack Discord</a>
+        <a href="https://discord.com/users/933050924027478107" target="_blank" rel="noopener" data-es="Discord de Sofrito">Sofrito on Discord</a>
+        <a href="legal/" data-es="Privacidad y términos">Privacy and terms</a>
       </footer>
     </div>
     <script>
