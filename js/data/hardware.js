@@ -53,6 +53,10 @@ const GPUS = [
   ["AMD RX 6650 XT", 8, 56],
   ["AMD RX 6600 XT", 8, 54],
   ["AMD RX 6600", 8, 48],
+  ["AMD RX 5700 XT", 8, 52],
+  ["AMD RX 5700", 8, 46],
+  ["AMD RX 5600 XT", 6, 41],
+  ["AMD RX 5500 XT 8GB", 8, 29],
   ["Intel Arc B580", 12, 70],
   ["Intel Arc A770", 16, 58],
   // Laptops: estimates for a full-power gaming laptop (the same chip runs slower in thin ones).
