@@ -126,6 +126,7 @@ function applyStatic() {
     const es = STATIC_ES[el.dataset.i18nPh];
     el.placeholder = state.lang === "es" && es ? es : el.dataset.enph;
   });
+  (window.COMBOS || []).forEach((c) => c.refresh());
 }
 // Setting names (best-effort Spanish; the English name is shown underneath)
 const NAME_ES = {

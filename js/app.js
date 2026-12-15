@@ -91,6 +91,7 @@ let editing = true;
     groups[c[2]].appendChild(o);
   });
 }
+window.COMBOS = [$("gpu"), $("cpu")].map(makeCombo);
 function fillNet() {
   const opt = (sel, list, blank) => {
     sel.innerHTML =
@@ -341,8 +342,9 @@ $("chips").addEventListener("click", (e) => {
   if (!c) return;
   editing = true;
   goStep(+c.dataset.s);
-  const f = $(c.dataset.f);
+  let f = $(c.dataset.f);
   if (!f) return;
+  if (f.classList.contains("combo-src")) f = f.nextElementSibling.firstChild;
   const box = f.closest("div") || f;
   box.scrollIntoView({ block: "center" });
   try {
