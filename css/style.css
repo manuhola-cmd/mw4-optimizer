@@ -1371,3 +1371,19 @@ td.val .tag {
 .combo-q::-webkit-search-cancel-button { -webkit-appearance: none; }
 .stut-link { color: var(--muted); text-decoration: none; font: 500 14px Inter; padding: 6px 8px; border-radius: 6px; }
 .stut-link:hover { color: var(--text); }
+.stut-link { border: 1px solid rgba(255,122,26,.45); color: var(--text); margin-right: 6px; }
+.stut-link::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: middle; }
+.stut-link:hover { background: rgba(255,122,26,.1); }
+.stutBanner {
+  display: flex; align-items: center; gap: 16px; margin: 16px 0 4px; padding: 14px 18px;
+  background: linear-gradient(90deg, rgba(255,122,26,.12), rgba(255,122,26,.03)); border: 1px solid rgba(255,122,26,.35);
+  border-radius: 12px; text-decoration: none; color: var(--text);
+}
+.stutBanner:hover { border-color: var(--accent); }
+.stutBanner svg { flex: none; width: 64px; height: 28px; }
+.stutBanner polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.stutBanner span { flex: 1; min-width: 0; }
+.stutBanner b { display: block; font-size: 15px; }
+.stutBanner small { display: block; color: var(--muted); font-size: 13px; }
+.stutBanner em { flex: none; font-style: normal; font-weight: 700; color: var(--accent); font-size: 14px; }
+@media (max-width: 600px) { .stutBanner { flex-wrap: wrap; } .stutBanner svg { display: none; } .stutBanner em { width: 100%; } }

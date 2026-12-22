@@ -474,6 +474,20 @@
         }
 
       }
+      .stut { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+      .newtag { display: inline-block; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #111; background: var(--accent); border-radius: 5px; padding: 3px 8px; }
+      .stut h2 { margin-top: 12px; }
+      .stut .cta { margin-top: 8px; }
+      .stut-demo { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+      .sd-k { display: flex; justify-content: space-between; font: 500 12.5px var(--mono); color: var(--muted); margin-bottom: 8px; }
+      .sd-k em { color: #ef5b4c; font-style: normal; }
+      .stut-demo svg { width: 100%; display: block; }
+      .stut-demo polyline { fill: none; stroke: var(--good); stroke-width: 1.6; stroke-linejoin: round; }
+      .stut-demo circle { fill: #ef5b4c; }
+      .sd-find { margin-top: 12px; border-left: 3px solid #ef5b4c; padding: 4px 0 4px 12px; font-size: 14px; }
+      .sd-find b { display: block; }
+      .sd-find span { color: var(--muted); }
+      @media (max-width: 760px) { .stut { grid-template-columns: 1fr; gap: 20px; } }
     </style>
   </head>
   <body>
@@ -568,6 +582,24 @@
             <b data-es="Tu tarjeta y tu CPU">Your card and CPU</b>
             <span data-es="Texturas según tu VRAM, el DLSS o FSR que te conviene, y los ajustes para los X3D.">Textures for your VRAM, the right DLSS or FSR, and the fixes for X3D chips.</span>
           </div>
+        </div>
+      </section>
+
+      <section class="stut">
+        <div class="stut-txt">
+          <span class="newtag" data-es="Nuevo">New</span>
+          <h2 data-es="¿Se te traba el juego?">Is your game stuttering?</h2>
+          <p class="h2sub" data-es="Buenos FPS no sirven si el juego da tirones. Graba un minuto jugando y te dice cuántos tirones tuviste y qué los causa, o revisa qué programas de fondo te están trabando la PC.">
+            Good FPS don't help if the game stutters. Record a minute of gameplay and it tells you how many stutters you had
+            and what's causing them, or check which background programs are slowing your PC down.
+          </p>
+          <a class="cta" href="stutter/" data-es="Revisar tirones">Check stutter</a>
+          <span class="ctanote" data-es="Corre en tu navegador. No se sube nada.">Runs in your browser. Nothing is uploaded.</span>
+        </div>
+        <div class="stut-demo" aria-hidden="true">
+          <div class="sd-k"><span data-es="Frame time">Frame time</span><em data-es="● 9 tirones">● 9 stutters</em></div>
+          <svg viewBox="0 0 300 90"><polyline points="0,78 20,77 30,78 34,20 37,78 70,77 80,78 84,26 87,78 120,77 130,78 134,18 137,78 170,77 180,78 184,24 187,78 220,77 230,78 234,22 237,78 270,77 280,78 284,20 287,78 300,77" /><g><circle cx="34" cy="20" r="3.5"/><circle cx="84" cy="26" r="3.5"/><circle cx="134" cy="18" r="3.5"/><circle cx="184" cy="24" r="3.5"/><circle cx="234" cy="22" r="3.5"/><circle cx="284" cy="20" r="3.5"/></g></svg>
+          <div class="sd-find"><b data-es="Se repiten cada ~10 segundos">They repeat every ~10 seconds</b><span data-es="Programa de RGB corriendo de fondo: ciérralo y quítalo del inicio.">RGB software running in the background: close it and remove it from startup.</span></div>
         </div>
       </section>
 
