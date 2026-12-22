@@ -54,6 +54,7 @@ let editing = true;
     const m = CPUS.find((c) => c[0].startsWith(state.cpu + " /"));
     state.cpu = m ? m[0] : "";
   }
+  if (state.gpu === "NVIDIA RTX 4060 Ti") state.gpu = "NVIDIA RTX 4060 Ti 8GB";
   if (state.gpu && !GPUS.some((g) => g[0] === state.gpu)) state.gpu = "";
 })();
 
