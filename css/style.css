@@ -1369,3 +1369,5 @@ td.val .tag {
 .combo-opt.sel { color: var(--accent, #ff7a1a); font-weight: 600; }
 .combo-none { padding: 12px; color: #8a8a93; font-size: 14px; }
 .combo-q::-webkit-search-cancel-button { -webkit-appearance: none; }
+.stut-link { color: var(--muted); text-decoration: none; font: 500 14px Inter; padding: 6px 8px; border-radius: 6px; }
+.stut-link:hover { color: var(--text); }

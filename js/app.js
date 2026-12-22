@@ -605,6 +605,14 @@ function renderPc() {
           ? biosAlerts()
           : state.pctab === "advanced" && state.advOk && !isLaptop()
             ? [
+        [
+          "22 dic",
+          "Nuevo: ¿Se te traba el juego? Arriba está el botón. Graba un minuto con PresentMon o CapFrameX y te dice cuántos tirones tuviste y a qué apuntan, o corre un comando y te dice qué programas de fondo (RGB, overlays, sincronización) los pueden estar causando. Todo corre en tu navegador.",
+        ],
+        [
+          "22 dic",
+          "La GPU y el CPU ahora tienen buscador: escribe un pedazo del nombre (4060, 5700, 7800x3d) y te aparece. Añadí la RX 5700 XT, 5700, 5600 XT y 5500 XT, y separé la RTX 4060 Ti en 8GB y 16GB.",
+        ],
                 [
                   "bad",
                   t(
@@ -1226,7 +1234,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.07.4";
+const VERSION = "2026.12.22.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
@@ -1297,6 +1305,14 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 22",
+          "New: Is your game stuttering? The button is at the top. Record a minute with PresentMon or CapFrameX and it tells you how many stutters you had and what they point to, or run one command and it tells you which background programs (RGB, overlays, cloud sync) may be causing them. It all runs in your browser.",
+        ],
+        [
+          "Dec 22",
+          "GPU and CPU now have search: type part of the name (4060, 5700, 7800x3d) and it shows up. Added the RX 5700 XT, 5700, 5600 XT and 5500 XT, and split the RTX 4060 Ti into 8GB and 16GB.",
+        ],
         [
           "Dec 7",
           "For 5K2K and 4K monitors: if your PC can't reach the goal, COD now tells you how many FPS you'd get at half the resolution (2560×1080 or 1920×1080), which scales cleanly and many monitors run at higher Hz. I also tuned the 5120×2160 math with the first real test: an RTX 5080 with a 9950X3D held ~110 in Warzone.",

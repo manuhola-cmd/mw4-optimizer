@@ -109,6 +109,7 @@ const STATIC_ES = {
   conn: "PC conectada por",
   o_cable: "Cable (Ethernet)",
   isp: "Proveedor",
+  stut: "¿Se traba?",
   router: "Router",
   nethelp_t: "¿Cómo reviso esto?",
   net1: "<b>Cable o Wi‑Fi:</b> abre el Task Manager (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) → <b>Performance</b>. Si ves <b>Ethernet</b> con tráfico, estás por cable; si ves <b>Wi‑Fi</b>, no.",

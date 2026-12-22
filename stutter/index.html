@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stutter check · Dialed In</title>
+    <link rel="canonical" href="https://dialedinpc.info/stutter/" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="Find out why your PC games stutter: analyze a PresentMon or CapFrameX recording and check what's running in the background. Runs in your browser, nothing is uploaded."
+    />
+    <meta name="theme-color" content="#ff7a1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css?v=2026122201" />
+    <link rel="stylesheet" href="../css/stutter.css?v=2026122201" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="../app/" style="text-decoration: none">
+          <img src="../assets/logo.svg" alt="" class="logo" />
+          <div>
+            <h1>Dialed <span>In</span></h1>
+            <div class="by">by Sofrito</div>
+          </div>
+        </a>
+        <nav class="topnav">
+          <div class="lang" id="lang"><button data-v="en">EN</button><button data-v="es">ES</button></div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="st">
+      <a class="back" href="../app/" data-es="← Volver al app">← Back to the app</a>
+      <h2 class="st-title" data-es="¿Por qué se traba mi juego?">Why is my game stuttering?</h2>
+      <p class="lead" data-es="Dos formas de averiguarlo. Todo corre en tu navegador: no se sube nada.">
+        Two ways to find out. Everything runs in your browser: nothing is uploaded.
+      </p>
+
+      <!-- 1. Recording -->
+      <section class="card st-card">
+        <div class="st-num">1</div>
+        <h2 data-es="Analiza una grabación de tu juego">Analyze a recording of your game</h2>
+        <p class="lead" data-es="Te dice cuántos tirones tuviste, cuándo y qué los está causando.">
+          Tells you how many stutters you had, when, and what's likely causing them.
+        </p>
+        <details class="help quick">
+          <summary data-es="Cómo grabar (2 minutos)">How to record (2 minutes)</summary>
+          <ol>
+            <li data-es="Baja <b>Intel PresentMon</b> (gratis, sirve con NVIDIA, AMD e Intel) o <b>CapFrameX</b>.">
+              Get <b>Intel PresentMon</b> (free, works with NVIDIA, AMD and Intel) or <b>CapFrameX</b>.
+            </li>
+            <li data-es="Abre el juego, entra a una partida y empieza a grabar con el botón o el atajo del programa. Juega normal <b>por 1 a 2 minutos</b>, mejor si es donde se te traba.">
+              Open the game, get into a match and start recording with the program's button or hotkey. Play
+              normally <b>for 1–2 minutes</b>, ideally where it stutters.
+            </li>
+            <li data-es="Para la grabación. El programa guarda un archivo <b>.csv</b>: arrástralo aquí abajo.">
+              Stop the recording. The program saves a <b>.csv</b> file: drag it below.
+            </li>
+          </ol>
+        </details>
+        <label class="drop" id="drop">
+          <input type="file" id="csvIn" accept=".csv,text/csv" hidden />
+          <b data-es="Arrastra el .csv aquí">Drop the .csv here</b>
+          <span data-es="o toca para escogerlo">or tap to choose it</span>
+        </label>
+        <div id="recOut"></div>
+      </section>
+
+      <!-- 2. Background -->
+      <section class="card st-card">
+        <div class="st-num">2</div>
+        <h2 data-es="Mira qué está corriendo de fondo">See what's running in the background</h2>
+        <p class="lead" data-es="Programas de RGB, overlays, antivirus y sincronización son de lo que más causa tirones.">
+          RGB software, overlays, antivirus and cloud sync are some of the most common stutter causes.
+        </p>
+        <ol class="st-steps">
+          <li data-es="Abre <b>PowerShell</b>: botón de Windows, escribe <b>PowerShell</b> y dale <kbd>Enter</kbd>.">
+            Open <b>PowerShell</b>: press the Windows button, type <b>PowerShell</b> and press <kbd>Enter</kbd>.
+          </li>
+          <li>
+            <span data-es="Copia este comando, pégalo con <kbd>Ctrl</kbd>+<kbd>V</kbd> y dale <kbd>Enter</kbd>. Solo lee la lista, no cambia nada:">
+              Copy this command, paste it with <kbd>Ctrl</kbd>+<kbd>V</kbd> and press <kbd>Enter</kbd>. It only
+              reads the list, it doesn't change anything:
+            </span>
+            <pre id="psBg">$o=@('DIALEDIN-BG 1');Get-Process|Group-Object Name|%{$o+="P|$($_.Name)|$([int](($_.Group|Measure-Object WorkingSet64 -Sum).Sum/1MB))|$([int](($_.Group|Measure-Object CPU -Sum).Sum))"};Get-CimInstance Win32_StartupCommand|%{$o+="S|$($_.Name)|$($_.Command)"};$o+="U|$([int]((Get-Date)-(Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalHours)";$o+="G|$((Get-ItemProperty HKCU:\System\GameConfigStore -ea 0).GameDVR_Enabled)";$o|Set-Clipboard;'Copied. Go back to Dialed In and paste. / Copiado. Vuelve a Dialed In y pega.'</pre>
+            <button type="button" class="copy small" id="copyBg" data-es="Copiar comando">Copy command</button>
+          </li>
+          <li data-es="Vuelve aquí y pega lo que copió (<kbd>Ctrl</kbd>+<kbd>V</kbd>):">
+            Come back here and paste what it copied (<kbd>Ctrl</kbd>+<kbd>V</kbd>):
+          </li>
+        </ol>
+        <textarea id="bgIn" rows="3" spellcheck="false" placeholder="DIALEDIN-BG 1 …"></textarea>
+        <div id="bgOut"></div>
+      </section>
+
+      <p class="legal">© 2026 Sofrito · <a href="../app/">Dialed In</a> · <a href="../legal/">Privacy and terms</a></p>
+    </main>
+    <script src="../js/stutter.js?v=2026122201"></script>
+  </body>
+</html>
