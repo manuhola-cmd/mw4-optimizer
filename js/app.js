@@ -606,6 +606,10 @@ function renderPc() {
           : state.pctab === "advanced" && state.advOk && !isLaptop()
             ? [
         [
+          "26 dic",
+          "Nuevo juego en Beta: F1 25 (también con el Season Pack 2026). Escógelo en Juego y dime tus FPS reales con el benchmark del juego.",
+        ],
+        [
           "22 dic",
           "Nuevo: ¿Se te traba el juego? Arriba está el botón. Graba un minuto con PresentMon o CapFrameX y te dice cuántos tirones tuviste y a qué apuntan, o corre un comando y te dice qué programas de fondo (RGB, overlays, sincronización) los pueden estar causando. Todo corre en tu navegador.",
         ],
@@ -1234,7 +1238,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.22.1";
+const VERSION = "2026.12.26.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
@@ -1305,6 +1309,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 26",
+          "New Beta game: F1 25 (works with the 2026 Season Pack too). Pick it in Game and send me your real FPS from the in-game benchmark.",
+        ],
         [
           "Dec 22",
           "New: Is your game stuttering? The button is at the top. Record a minute with PresentMon or CapFrameX and it tells you how many stutters you had and what they point to, or run one command and it tells you which background programs (RGB, overlays, cloud sync) may be causing them. It all runs in your browser.",
