@@ -2,6 +2,8 @@
 // Notebookcheck: the High preset (no ray tracing) runs on an RTX 2060 Super at 1080p; Ultra High turns ray tracing on
 // and needs an RTX 5060 for 60+ FPS. Overclock3D: on High every GPU tested averaged 60+.
 // A bit heavier than Forza on Medium, so weight 1.4. Retune with real results.
+// Real run (Paul, FB, Dec 2026): 7800X3D + 5060 Ti 16GB, 4K 144 Hz TV, Max FPS tier, DLSS Ultra Performance:
+// 118 FPS dry, 94-97 in the rain at Austria (GPU 98-99%). Was 75-85 before. Tier was right; Frame Gen covers the rain.
 GAMES.f1 = {
   name: "F1 25 (Beta)",
   exe: "F1 25",
@@ -52,17 +54,32 @@ GAMES.f1 = {
       ],
       [t(up + " mode", "Modo de " + up), upPreset(tr), "—", "", L(tr)],
       ...(fg
-        ? [
-            [
-              "Frame Generation",
-              "Off",
-              "—",
-              t(
-                "Only worth it if you're already at 60+ FPS without it.",
-                "Solo vale la pena si ya estás en 60+ FPS sin eso."
-              ),
-            ],
-          ]
+        ? tr === "max"
+          ? [
+              [
+                "Frame Generation",
+                "On",
+                "—",
+                t(
+                  "Your card is at its limit here, so this is what gets you to " + frameCap() + " even in the rain. It adds a little input lag, which you barely feel in a racing game.",
+                  "Tu tarjeta está al límite aquí, así que esto es lo que te lleva a " + frameCap() + " hasta con lluvia. Añade un poquito de input lag, que en un juego de carreras casi no se siente."
+                ),
+              ],
+              ...(/RTX 50/.test(g)
+                ? [["DLSS Multi Frame Generation", "2x", "—", t("2x is enough to reach the cap.", "Con 2x sobra para llegar al tope.")]]
+                : []),
+            ]
+          : [
+              [
+                "Frame Generation",
+                "Off",
+                "—",
+                t(
+                  "You don't need it: your card reaches the target without it.",
+                  "No te hace falta: tu tarjeta llega a la meta sin eso."
+                ),
+              ],
+            ]
         : []),
       ["Dynamic Resolution", "Off", "—", t("Makes the image go blurry and sharp.", "Hace que la imagen se ponga borrosa y nítida.")],
       [
