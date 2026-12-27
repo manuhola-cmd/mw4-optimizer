@@ -610,6 +610,10 @@ function renderPc() {
           "Nuevo juego en Beta: Arena Breakout: Infinite. Escógelo en Juego y mándame tus FPS reales.",
         ],
         [
+          "27 dic",
+          "Añadí más de 40 tarjetas y CPUs que faltaban: RX 6950 XT, 6900 XT, 6800, 6750 XT, 7900 GRE, 7600 XT, 9060 XT 8GB, RX 580/570, Vega, RTX 4080, 4070 Ti, 5050, 3050, serie RTX 20, GTX 10/900, Arc A750/B570, más laptops y gráficos integrados (780M, 890M).",
+        ],
+        [
           "26 dic",
           "Nuevo juego en Beta: F1 25 (también con el Season Pack 2026). Escógelo en Juego y dime tus FPS reales con el benchmark del juego.",
         ],
@@ -1242,7 +1246,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.27.1";
+const VERSION = "2026.12.27.2";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
@@ -1316,6 +1320,10 @@ function newsHtml() {
         [
           "Dec 27",
           "New Beta game: Arena Breakout: Infinite. Pick it in Game and send me your real FPS.",
+        ],
+        [
+          "Dec 27",
+          "Added 40+ missing cards and CPUs: RX 6950 XT, 6900 XT, 6800, 6750 XT, 7900 GRE, 7600 XT, 9060 XT 8GB, RX 580/570, Vega, RTX 4080, 4070 Ti, 5050, 3050, RTX 20 series, GTX 10/900, Arc A750/B570, plus more laptops and integrated graphics (780M, 890M).",
         ],
         [
           "Dec 26",
