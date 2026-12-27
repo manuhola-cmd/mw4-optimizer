@@ -606,6 +606,10 @@ function renderPc() {
           : state.pctab === "advanced" && state.advOk && !isLaptop()
             ? [
         [
+          "27 dic",
+          "Nuevo juego en Beta: Arena Breakout: Infinite. Escógelo en Juego y mándame tus FPS reales.",
+        ],
+        [
           "26 dic",
           "Nuevo juego en Beta: F1 25 (también con el Season Pack 2026). Escógelo en Juego y dime tus FPS reales con el benchmark del juego.",
         ],
@@ -1238,7 +1242,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.26.1";
+const VERSION = "2026.12.27.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
@@ -1309,6 +1313,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 27",
+          "New Beta game: Arena Breakout: Infinite. Pick it in Game and send me your real FPS.",
+        ],
         [
           "Dec 26",
           "New Beta game: F1 25 (works with the 2026 Season Pack too). Pick it in Game and send me your real FPS from the in-game benchmark.",
