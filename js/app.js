@@ -298,6 +298,14 @@ $("pcTabs").addEventListener("click", (e) => {
 });
 $("shareBtn").addEventListener("click", copyShare);
 $("shareImg").addEventListener("click", shareImage);
+// Help link: copy the specs so the person only has to paste them in #spicy-tweaks
+document.querySelectorAll(".labLink").forEach((a) =>
+  a.addEventListener("click", () => {
+    try {
+      if (specsDone()) navigator.clipboard.writeText(shareText());
+    } catch (e) {}
+  })
+);
 // Check off a row; the tab count goes up
 ["tbody", "pcBody"].forEach((id) =>
   $(id).addEventListener("change", (e) => {

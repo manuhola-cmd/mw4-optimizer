@@ -1387,3 +1387,7 @@ td.val .tag {
 .stutBanner small { display: block; color: var(--muted); font-size: 13px; }
 .stutBanner em { flex: none; font-style: normal; font-weight: 700; color: var(--accent); font-size: 14px; }
 @media (max-width: 600px) { .stutBanner { flex-wrap: wrap; } .stutBanner svg { display: none; } .stutBanner em { width: 100%; } }
+.helpLink { margin: 14px 0 0; font-size: 14px; }
+.helpLink a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.helpLink a:hover { text-decoration: underline; }
+.helpLink small { display: block; color: var(--faint); font-size: 12.5px; margin-top: 2px; }
