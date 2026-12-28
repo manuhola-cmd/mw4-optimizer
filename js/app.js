@@ -841,7 +841,7 @@ function shareText() {
     row("Upscaling", r.stats.up),
     "▸ " + t("My real FPS", "Mis FPS reales") + ": " + (realFps() || "___"),
     line,
-    t("Dial in yours: ", "Saca el tuyo: ") + "https://dialedinpc.info/",
+    t("Dial in yours: ", "Saca el tuyo: ") + "https://spicytweaks.com/",
   ]
     .filter(Boolean)
     .join("\n");
@@ -960,7 +960,7 @@ async function shareCard() {
   // footer
   hr(H - 150);
   text(t("Dial in yours", "Saca el tuyo"), 32, 500, C.muted, P, H - 72);
-  text("dialedinpc.info", 32, 700, C.accent, W - P, H - 72, "right");
+  text("spicytweaks.com", 32, 700, C.accent, W - P, H - 72, "right");
   return new Promise((done) => c.toBlob(done, "image/png"));
 }
 async function shareImage() {
@@ -1277,7 +1277,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.28.1";
+const VERSION = "2026.12.28.2";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
