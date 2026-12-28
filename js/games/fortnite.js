@@ -69,7 +69,17 @@ GAMES.fortnite = {
         ["Quality Presets", "Custom", "—"],
         ["Anti-Aliasing & Super Resolution", hasDLSS() ? "NVIDIA DLSS" : "TSR", "—"],
         [hasDLSS() ? "NVIDIA DLSS" : "Temporal Super Resolution", upPreset(tr), "—", "", L(tr)],
-        ["3D Resolution", "100%", "—"],
+        hasDLSS()
+          ? [
+              "Dynamic 3D Resolution",
+              "Off",
+              "—",
+              t(
+                "3D Resolution shows up greyed out with DLSS; DLSS controls it.",
+                "3D Resolution sale gris con DLSS; DLSS lo controla."
+              ),
+            ]
+          : ["3D Resolution", "100%", "—"],
         [
           "Nanite Virtualized Geometry",
           P(tr, "On", "Off", "Off", "Off"),
@@ -77,7 +87,7 @@ GAMES.fortnite = {
           t("Heavy; off for FPS.", "Pesado; apágalo para FPS."),
           L(tr),
         ],
-        ["Shadows", P(tr, "Medium", "Low", "Off", "Off"), "—", "", L(tr)],
+        ["Shadows", P(tr, "Medium", "Off", "Off", "Off"), "—", "", L(tr)],
         [
           "Global Illumination",
           P(tr, "Lumen High", "Off", "Off", "Off"),
