@@ -1106,8 +1106,8 @@ const THANKS = [
 const SOCIAL = [
   ["Facebook", "https://www.facebook.com/share/1A33Z5dCBH/"],
   ["Instagram", "https://www.instagram.com/manuhola/"],
-  ["WOLF Pack Discord", "https://discord.gg/NXvGs2F2x5"],
-  ["Sofrito on Discord", "https://discord.com/users/933050924027478107"],
+  ["YouTube: Spicy Tweaks", "https://www.youtube.com/@Spicy.Tweaks"],
+  ["Sofrito Lab Discord", "https://discord.gg/SxsVU6W648"],
 ];
 function aboutHtml() {
   const es = state.lang === "es";
@@ -1145,14 +1145,13 @@ function aboutHtml() {
     t("Something wrong?", "¿Algo está mal?") +
     "</h3><p>" +
     t(
-      "A menu moved, a setting doesn't exist anymore or your FPS don't match? Post it in <b>#help-and-bugs</b>. Want to send me your numbers? Drop them in <b>#share-your-results</b>. Updates go in <b>#dialed-in-updates</b>. It's all in the <b>DIALED IN</b> section of the WOLF Pack Discord.",
-      "¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Ponlo en <b>#help-and-bugs</b>. ¿Me quieres mandar tus números? Déjalos en <b>#share-your-results</b>. Los updates salen en <b>#dialed-in-updates</b>. Todo está en la sección <b>DIALED IN</b> del Discord de WOLF Pack."
+      "A menu moved, a setting doesn't exist anymore or your FPS don't match? Post it in <b>#dialed-in</b>. Want to send your numbers? Drop them in <b>#resultados</b>. Want us to help tune your PC? Ask in <b>#spicy-tweaks</b>. It's all in <b>Sofrito Lab</b>, our Discord.",
+      "¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Ponlo en <b>#dialed-in</b>. ¿Quieres mandar tus números? Déjalos en <b>#resultados</b>. ¿Quieres que te ayudemos con tu PC? Pregunta en <b>#spicy-tweaks</b>. Todo está en <b>Sofrito Lab</b>, nuestro Discord."
     ) +
     "</p>" +
-    '<p><a class="join" href="https://discord.gg/NXvGs2F2x5" target="_blank" rel="noopener">' +
-    t("Join the Discord", "Únete al Discord") +
-    "</a>. " +
-    t("You'll also find people to play with there.", "Ahí también encuentras gente para jugar.") +
+    '<p><a class="join" href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener">' +
+    t("Join Sofrito Lab", "Únete a Sofrito Lab") +
+    "</a>." +
     "</p>" +
     '<div class="social">' +
     SOCIAL.map(

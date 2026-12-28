@@ -1336,8 +1336,8 @@ function biosAlerts() {
   A.push([
     "info",
     t(
-      "Menu names change a little between BIOS versions. If something isn't where it says, send a photo of your BIOS screen in <b>#help-and-bugs</b> on the Discord and I'll tell you where it is.",
-      "Los nombres de los menús cambian un poco entre versiones del BIOS. Si algo no está donde dice, manda una foto de la pantalla del BIOS en <b>#help-and-bugs</b> en el Discord y te digo dónde está."
+      "Menu names change a little between BIOS versions. If something isn't where it says, send a photo of your BIOS screen in <b>#dialed-in</b> on Sofrito Lab, our Discord, and I'll tell you where it is.",
+      "Los nombres de los menús cambian un poco entre versiones del BIOS. Si algo no está donde dice, manda una foto de la pantalla del BIOS en <b>#dialed-in</b> en Sofrito Lab, nuestro Discord, y te digo dónde está."
     ),
   ]);
   return A;
@@ -1483,7 +1483,7 @@ function advancedRows() {
         note:
           (brand === "ASUS" || brand === "MSI"
             ? ""
-            : t("If it isn't exactly there, " + "send a photo of your BIOS screen in <b>#help-and-bugs</b> on the Discord and I'll tell you where it is. ", "Si no está exactamente ahí, " + "manda una foto de la pantalla del BIOS en <b>#help-and-bugs</b> en el Discord y te digo dónde está. ")) +
+            : t("If it isn't exactly there, " + "send a photo of your BIOS screen in <b>#dialed-in</b> on Sofrito Lab, our Discord, and I'll tell you where it is. ", "Si no está exactamente ahí, " + "manda una foto de la pantalla del BIOS en <b>#dialed-in</b> en Sofrito Lab, nuestro Discord, y te digo dónde está. ")) +
           t(
             "Start at 10. Only negative, never positive. Leave every other PBO option on Auto.",
             "Empieza en 10. Solo negativo, nunca positivo. Deja todo lo demás de PBO en Auto."
