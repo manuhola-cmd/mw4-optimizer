@@ -1396,3 +1396,10 @@ td.val .tag {
 .soc-pill{display:inline-flex;align-items:center;gap:8px}
 .soc-pill svg{color:var(--sc)}
 .soc-pill:hover{border-color:var(--sc)}
+
+.apick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 0 8px}
+.apick span{color:var(--muted);font-size:13px;margin:0 2px 0 8px}
+.apick span:first-child{margin-left:0}
+.aopt{background:transparent;border:1px solid var(--line2,#34343a);color:inherit;border-radius:999px;padding:7px 14px;font:600 13.5px Inter,sans-serif;cursor:pointer}
+.aopt.on{border-color:var(--accent,#ff7a1a);color:var(--accent,#ff7a1a)}
+.apick .ahs{width:auto;min-width:150px;height:auto;background:var(--s1,#151518);color:inherit;border:1px solid var(--line2,#34343a);border-radius:999px;padding:7px 12px;font:600 13.5px Inter,sans-serif}

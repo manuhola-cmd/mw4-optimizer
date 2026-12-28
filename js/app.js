@@ -20,6 +20,9 @@ let state = {
   game: "cod",
   view: "pc",
   pctab: "windows",
+  aout: "head",
+  aconn: "wired",
+  ahs: "",
   conn: "",
   isp: "",
   router: "",
@@ -613,26 +616,6 @@ function renderPc() {
           ? biosAlerts()
           : state.pctab === "advanced" && state.advOk && !isLaptop()
             ? [
-        [
-          "27 dic",
-          "Nuevo juego en Beta: Arena Breakout: Infinite. Escógelo en Juego y mándame tus FPS reales.",
-        ],
-        [
-          "27 dic",
-          "Añadí más de 40 tarjetas y CPUs que faltaban: RX 6950 XT, 6900 XT, 6800, 6750 XT, 7900 GRE, 7600 XT, 9060 XT 8GB, RX 580/570, Vega, RTX 4080, 4070 Ti, 5050, 3050, serie RTX 20, GTX 10/900, Arc A750/B570, más laptops y gráficos integrados (780M, 890M).",
-        ],
-        [
-          "26 dic",
-          "Nuevo juego en Beta: F1 25 (también con el Season Pack 2026). Escógelo en Juego y dime tus FPS reales con el benchmark del juego.",
-        ],
-        [
-          "22 dic",
-          "Nuevo: ¿Se te traba el juego? Arriba está el botón. Graba un minuto con PresentMon o CapFrameX y te dice cuántos tirones tuviste y a qué apuntan, o corre un comando y te dice qué programas de fondo (RGB, overlays, sincronización) los pueden estar causando. Todo corre en tu navegador.",
-        ],
-        [
-          "22 dic",
-          "La GPU y el CPU ahora tienen buscador: escribe un pedazo del nombre (4060, 5700, 7800x3d) y te aparece. Añadí la RX 5700 XT, 5700, 5600 XT y 5500 XT, y separé la RTX 4060 Ti en 8GB y 16GB.",
-        ],
                 [
                   "bad",
                   t(
@@ -647,6 +630,7 @@ function renderPc() {
   const pcRows = {
     windows: windowsRows,
     drivers: driverRows,
+    audio: audioRows,
     bios: biosRows,
     internet: internetRows,
     check: checkRows,
@@ -686,12 +670,28 @@ function renderPc() {
         ? windowsRows()
         : state.pctab === "drivers"
           ? driverRows()
+          : state.pctab === "audio"
+            ? audioRows()
           : state.pctab === "internet"
             ? internetRows()
             : state.pctab === "bios"
               ? biosRows()
               : checkRows();
-  $("pcBody").innerHTML = rowsHtml(rows, true, "pc:" + state.pctab);
+  $("pcBody").innerHTML =
+    (state.pctab === "audio" ? '<tr><td colspan="4">' + audioPickHtml() + "</td></tr>" : "") +
+    rowsHtml(rows, true, "pc:" + state.pctab);
+  if (state.pctab === "audio" && $("ahs"))
+    $("ahs").addEventListener("change", (e) => {
+      state.ahs = e.target.value;
+      run();
+    });
+  if (state.pctab === "audio")
+    document.querySelectorAll(".aopt").forEach((b) =>
+      b.addEventListener("click", () => {
+        state[b.dataset.k] = b.dataset.v;
+        run();
+      })
+    );
   $("pcFoot").textContent =
     state.pctab === "windows"
       ? (state.win
@@ -725,6 +725,11 @@ function renderPc() {
                 "Router menus change with firmware updates; if something isn't where it says, search your model with that setting's name.",
                 "Los menús de los routers cambian con las actualizaciones; si algo no está donde dice, busca tu modelo con el nombre de ese setting."
               )
+            : state.pctab === "audio"
+              ? t(
+                  "Audio doesn't change your FPS: it helps you hear where footsteps come from. Windows menu names are from Windows 11.",
+                  "El audio no cambia tus FPS: te ayuda a escuchar de dónde vienen los pasos. Los menús de Windows son de Windows 11."
+                )
             : state.pctab === "drivers"
               ? t(
                   "If an option doesn't appear with that name, it may be in another menu depending on your driver version.",
@@ -1260,11 +1265,35 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.27.2";
+const VERSION = "2026.12.28.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "28 dic",
+          "Nuevo: pestaña de Audio en Tu PC. Escoge si usas audífonos o bocinas, cómo están conectados y la marca, y te dice qué cambiar en Windows, Discord, el app de tu headset y el audio de Warzone y Fortnite para escuchar mejor los pasos.",
+        ],
+        [
+          "27 dic",
+          "Nuevo juego en Beta: Arena Breakout: Infinite. Escógelo en Juego y mándame tus FPS reales.",
+        ],
+        [
+          "27 dic",
+          "Añadí más de 40 tarjetas y CPUs que faltaban: RX 6950 XT, 6900 XT, 6800, 6750 XT, 7900 GRE, 7600 XT, 9060 XT 8GB, RX 580/570, Vega, RTX 4080, 4070 Ti, 5050, 3050, serie RTX 20, GTX 10/900, Arc A750/B570, más laptops y gráficos integrados (780M, 890M).",
+        ],
+        [
+          "26 dic",
+          "Nuevo juego en Beta: F1 25 (también con el Season Pack 2026). Escógelo en Juego y dime tus FPS reales con el benchmark del juego.",
+        ],
+        [
+          "22 dic",
+          "Nuevo: ¿Se te traba el juego? Arriba está el botón. Graba un minuto con PresentMon o CapFrameX y te dice cuántos tirones tuviste y a qué apuntan, o corre un comando y te dice qué programas de fondo (RGB, overlays, sincronización) los pueden estar causando. Todo corre en tu navegador.",
+        ],
+        [
+          "22 dic",
+          "La GPU y el CPU ahora tienen buscador: escribe un pedazo del nombre (4060, 5700, 7800x3d) y te aparece. Añadí la RX 5700 XT, 5700, 5600 XT y 5500 XT, y separé la RTX 4060 Ti en 8GB y 16GB.",
+        ],
         [
           "7 dic",
           "Pa los monitores 5K2K y 4K: si tu PC no llega a la meta, COD ahora te dice cuántos FPS sacarías a la mitad de la resolución (2560×1080 o 1920×1080), que se ve limpia y muchos monitores la corren a más Hz. Y ajusté el cálculo de 5120×2160 con la primera prueba real: una RTX 5080 con un 9950X3D aguantó ~110 en Warzone.",
@@ -1331,6 +1360,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 28",
+          "New: an Audio tab in Your PC. Pick headphones or speakers, how they connect and the brand, and it tells you what to change in Windows, Discord, your headset's app and Warzone and Fortnite audio to hear footsteps better.",
+        ],
         [
           "Dec 27",
           "New Beta game: Arena Breakout: Infinite. Pick it in Game and send me your real FPS.",

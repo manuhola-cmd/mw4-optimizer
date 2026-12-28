@@ -3,6 +3,7 @@
 const PC_TABS = [
   ["windows", "Windows", "Windows"],
   ["drivers", "Drivers", "Drivers"],
+  ["audio", "Audio", "Audio"],
   ["bios", "BIOS", "BIOS"],
   ["internet", "Internet", "Internet"],
   ["check", "Before you play", "Antes de jugar"],
@@ -521,6 +522,295 @@ function driverRows() {
 }
 
 // "Before you play" checklist (the app can't see these, so the person checks them)
+// Audio: hear footsteps better. Doesn't change FPS.
+const HEADSETS = {
+  logitech: ["Logitech", "Logitech G HUB", "DTS Headphone:X 2.0"],
+  steelseries: ["SteelSeries", "SteelSeries GG (Sonar)", "Spatial Audio"],
+  hyperx: ["HyperX", "HyperX NGENUITY", "Virtual 7.1 / Spatial Audio"],
+  razer: ["Razer", "Razer Synapse", "THX Spatial Audio"],
+  corsair: ["Corsair", "Corsair iCUE", "Surround (Dolby / Nahimic)"],
+  turtle: ["Turtle Beach", "Turtle Beach Swarm II", "Surround / Spatial"],
+  skullcandy: ["Skullcandy", "Skullcandy Gaming", ""],
+  other: ["", "", ""],
+};
+const EQ_STEPS = "32 Hz −4 · 64 −3 · 125 −2 · 250 −1 · 500 0 · 1k 0 · 2k +2 · 4k +3 · 8k +1 · 16k 0";
+function audioPickHtml() {
+  const o = state.aout || "head",
+    c = state.aconn || "wired",
+    h = state.ahs || "";
+  const b = (k, v, cur, en, es) =>
+    '<button type="button" class="aopt' + (cur === v ? " on" : "") + '" data-k="' + k + '" data-v="' + v + '">' + t(en, es) + "</button>";
+  return (
+    '<div class="apick"><span>' + t("You play with", "Juegas con") + "</span>" +
+    b("aout", "head", o, "Headphones", "Audífonos") +
+    b("aout", "spk", o, "Speakers", "Bocinas") +
+    (o === "head"
+      ? "<span>" + t("Connected by", "Conectados por") + "</span>" +
+        b("aconn", "wired", c, "Cable", "Cable") +
+        b("aconn", "usb", c, "USB", "USB") +
+        b("aconn", "wireless", c, "Wireless", "Inalámbrico") +
+        "<span>" + t("Brand", "Marca") + "</span>" +
+        '<select class="ahs" id="ahs"><option value="">' + t("Pick…", "Escoge…") + "</option>" +
+        Object.entries(HEADSETS)
+          .map(([k, v]) => '<option value="' + k + '"' + (h === k ? " selected" : "") + ">" + (v[0] || t("Other / no app", "Otra / sin app")) + "</option>")
+          .join("") +
+        "</select>"
+      : "") +
+    "</div>"
+  );
+}
+// The game's own audio menu, with the real option names
+function gameAudioRows(head) {
+  const g = state.game;
+  if (g === "cod")
+    return [
+      { h: "Call of Duty → Settings → Audio" },
+      {
+        where: "Audio → Audio Mix",
+        what: "Audio Mix",
+        set: head ? "Headphones" : "Home Theater",
+        tag: "warn",
+        note: head
+          ? t(
+              "The most important audio setting in the game: it brings quiet sounds like footsteps, reloads and plates closer to the loud ones. Boost High is the other good one; try both.",
+              "El setting de audio más importante del juego: acerca los sonidos bajitos (pasos, recargas, placas) a los fuertes. Boost High es la otra buena; prueba las dos."
+            )
+          : t("Made for speakers.", "Hecho para bocinas."),
+      },
+      { where: "Audio → Volumes", what: "Gameplay Music Volume", set: "0", note: t("Music covers footsteps.", "La música tapa los pasos.") },
+      { where: "Audio → Volumes", what: "Effects Volume", set: "100", note: t("Footsteps are part of the effects.", "Los pasos van dentro de los efectos.") },
+      { where: "Audio → Volumes", what: "Cinematic Music Volume", set: "0" },
+      {
+        where: "Audio → Volumes",
+        what: "Dialogue Volume",
+        set: "30–50",
+        note: t("Low enough not to cover footsteps, high enough to hear killstreak callouts.", "Bajo para que no tape los pasos, pero que escuches los avisos de rachas."),
+      },
+      { where: "Audio → Audio Device", what: "Mono Audio", set: "Off", note: t("Mono kills left and right.", "En mono no sabes si viene de la izquierda o la derecha.") },
+    ];
+  if (g === "fortnite")
+    return [
+      { h: "Fortnite → Settings → Audio" },
+      { where: "Audio → Volume", what: "Music", set: "0–25%", note: t("Music covers footsteps.", "La música tapa los pasos.") },
+      { where: "Audio → Volume", what: "Sound Effects", set: "100%" },
+      { where: "Audio → Volume", what: "Dialogue / Cinematics", set: "0–25%" },
+      { where: "Audio → Sound", what: "Sound Quality", set: "High" },
+      ...(head
+        ? [
+            {
+              where: "Audio → Sound",
+              what: "3D Headphones",
+              set: "On",
+              tag: "warn",
+              note: t(
+                "Fortnite's own 3D: you hear above, below and behind you. Turn off any surround in Windows or your headset app so it isn't processed twice.",
+                "El 3D propio de Fortnite: escuchas arriba, abajo y detrás. Apaga el surround de Windows y del app del headset para que no se procese dos veces."
+              ),
+            },
+            {
+              where: "Audio → Sound",
+              what: "Visualize Sound Effects",
+              set: "Off",
+              note: t(
+                "It doesn't work together with 3D Headphones: turning it on switches the 3D off. Use it only if you'd rather see the sounds than hear them in 3D.",
+                "No funciona junto con 3D Headphones: si lo prendes, se apaga el 3D. Úsalo solo si prefieres ver los sonidos en vez de oírlos en 3D."
+              ),
+            },
+          ]
+        : [
+            {
+              where: "Audio → Sound",
+              what: "Visualize Sound Effects",
+              set: "On",
+              note: t("With speakers it's the best way to know where sounds come from.", "Con bocinas es la mejor forma de saber de dónde vienen los sonidos."),
+            },
+          ]),
+    ];
+  return [
+    { h: t("In the game", "En el juego") },
+    {
+      where: t("The game's Audio settings", "Los settings de Audio del juego"),
+      what: t("Music and effects", "Música y efectos"),
+      set: t("Music 0–25%, effects 100%", "Música 0–25%, efectos 100%"),
+      note: t(
+        "Use the game's headphone mode if it has one. The exact audio settings for this game are coming; Warzone and Fortnite already have them.",
+        "Usa el modo de audífonos del juego si tiene. Los settings exactos de audio de este juego vienen pronto; Warzone y Fortnite ya los tienen."
+      ),
+    },
+  ];
+}
+function audioRows() {
+  const head = (state.aout || "head") === "head",
+    conn = state.aconn || "wired",
+    hs = HEADSETS[state.ahs] || null,
+    app = hs && hs[1] ? hs[1] : t("Your headset's app", "El app de tu headset"),
+    noApp = state.ahs === "other";
+  const dev = head ? t("Your headphones", "Tus audífonos") : t("Your speakers", "Tus bocinas");
+  return [
+    ...gameAudioRows(head),
+    { h: "Windows" },
+    {
+      where: "Settings → System → Sound → Output",
+      what: t("Output device", "Dispositivo de salida"),
+      set: dev,
+      tag: "warn",
+      note: t(
+        "Not your monitor. Monitors show up as NVIDIA or AMD High Definition Audio and sometimes grab the sound after a driver update.",
+        "No el monitor. Los monitores salen como NVIDIA o AMD High Definition Audio y a veces se quedan con el sonido después de actualizar el driver."
+      ),
+    },
+    {
+      where: "Settings → System → Sound → " + t("(your monitor)", "(tu monitor)"),
+      what: "Audio",
+      set: "Don't allow",
+      note: t(
+        "If you don't use your monitor's speakers, turn it off so Windows can't switch to it.",
+        "Si no usas las bocinas del monitor, apágalo para que Windows no se cambie solo."
+      ),
+    },
+    {
+      where: "Settings → System → Sound → " + dev + " → Format",
+      what: t("Format", "Formato"),
+      set: "24 bit, 48000 Hz",
+      note: t("Games play at 48 kHz. Higher doesn't help in games.", "Los juegos suenan a 48 kHz. Más alto no ayuda en los juegos."),
+    },
+    {
+      where: "Settings → System → Sound → " + dev,
+      what: "Audio enhancements",
+      set: "Off",
+      note: t("Bass boost and loudness effects bury footsteps.", "Los efectos de bajos y loudness tapan los pasos."),
+    },
+    {
+      where: "Settings → System → Sound → " + dev,
+      what: "Spatial sound",
+      set: "Off",
+      note: t(
+        "Warzone, Fortnite and most shooters do their own 3D. Windows Sonic or Dolby Atmos on top makes footsteps sound like they come from the wrong place.",
+        "Warzone, Fortnite y casi todos los shooters hacen su propio 3D. Windows Sonic o Dolby Atmos encima hacen que los pasos suenen de donde no son."
+      ),
+    },
+    {
+      where: "Settings → System → Sound → More sound settings → Communications",
+      what: t("When Windows detects calls", "Cuando Windows detecta llamadas"),
+      set: "Do nothing",
+      note: t(
+        "Otherwise Windows lowers your game every time Discord picks up your mic.",
+        "Si no, Windows le baja el volumen al juego cada vez que Discord agarra tu micrófono."
+      ),
+    },
+    { h: "Discord" },
+    {
+      where: "User Settings → Voice & Video",
+      what: "Attenuation",
+      set: "0%",
+      note: t("So the game doesn't get quieter when someone talks.", "Para que el juego no baje cuando alguien habla."),
+    },
+    {
+      where: "User Settings → Voice & Video",
+      what: "Noise Suppression",
+      set: "Krisp",
+      note: t("Cleans up your keyboard and background noise for your team.", "Le limpia a tu equipo el ruido del teclado y de fondo."),
+    },
+    ...(head
+      ? [
+          { h: hs && hs[0] ? hs[0] : t("Your headset", "Tu headset") },
+          ...(noApp
+            ? [
+                {
+                  where: "equalizerapo.com + Peace",
+                  what: t("Free EQ for any headset", "EQ gratis para cualquier headset"),
+                  set: t("Install both", "Instala los dos"),
+                  note: t(
+                    "Equalizer APO does the work, Peace is the easy screen to use it. When installing, tick your headphones in the device list.",
+                    "Equalizer APO hace el trabajo y Peace es la pantalla fácil para usarlo. Al instalar, marca tus audífonos en la lista de dispositivos."
+                  ),
+                },
+              ]
+            : state.ahs === "skullcandy"
+            ? [
+                {
+                  where: "Skullcandy Gaming",
+                  what: "Enhanced Sound Perception (E.S.P.)",
+                  set: "On",
+                  note: t(
+                    "It tunes the sound to your hearing after a quick test. It isn't a 3D effect, so it doesn't clash with the game's 3D. There's no virtual surround to turn off in this app.",
+                    "Ajusta el sonido a tu oído después de una prueba rápida. No es un efecto 3D, así que no choca con el 3D del juego. Este app no tiene surround virtual que apagar."
+                  ),
+                },
+              ]
+            : [
+                {
+                  where: app,
+                  what: hs && hs[2] ? hs[2] : t("Virtual surround / 7.1", "Surround virtual / 7.1"),
+                  set: "Off",
+                  tag: "warn",
+                  note: t(
+                    "The game already does the 3D. Two 3D effects stacked make footsteps sound like they come from the wrong place.",
+                    "El juego ya hace el 3D. Dos efectos 3D encima hacen que los pasos suenen de donde no son."
+                  ),
+                },
+              ]),
+          {
+            where: noApp ? "Peace → " + t("10 bands", "10 bandas") : app + (state.ahs === "skullcandy" ? " → Equalizer → Custom" : " → EQ"),
+            what: t("Footsteps EQ (starting point)", "EQ para pasos (punto de partida)"),
+            set: t("See the values", "Mira los valores"),
+            note:
+              EQ_STEPS +
+              t(
+                ". Less bass so explosions don't cover the rest, a bit more where footsteps sound. If it distorts, lower the preamp 3–4 dB. Adjust by ear.",
+                ". Menos bajos para que las explosiones no tapen lo demás y un poco más donde suenan los pasos. Si se distorsiona, baja el preamp 3–4 dB. Ajústalo a tu oído."
+              ),
+          },
+          ...(state.ahs === "turtle"
+            ? [
+                {
+                  where: "Turtle Beach Swarm II → Presets",
+                  what: "Superhuman Hearing",
+                  set: t("Try it", "Pruébalo"),
+                  note: t("Turtle Beach's own footstep preset. Use it instead of the EQ above, not on top.", "El preset de pasos de Turtle Beach. Úsalo en vez del EQ de arriba, no encima."),
+                },
+              ]
+            : []),
+          ...(conn === "wireless"
+            ? [
+                {
+                  where: t("Your headset", "Tu headset"),
+                  what: t("Connection", "Conexión"),
+                  set: t("USB dongle, not Bluetooth", "El dongle USB, no Bluetooth"),
+                  tag: "warn",
+                  note: t(
+                    "Bluetooth adds delay, and the sound gets much worse when the mic is on.",
+                    "Bluetooth añade retraso, y el sonido se pone mucho peor cuando el micrófono está prendido."
+                  ),
+                },
+              ]
+            : []),
+          ...(conn === "wired"
+            ? [
+                {
+                  where: t("Back of the PC", "Detrás de la PC"),
+                  what: t("Where it's plugged in", "Dónde está conectado"),
+                  set: t("Back panel, not the case's front jack", "Atrás, no al frente del case"),
+                  note: t("The front jacks often pick up buzzing and noise.", "Los conectores del frente muchas veces cogen zumbido y ruido."),
+                },
+              ]
+            : []),
+        ]
+      : [
+          { h: t("Speakers", "Bocinas") },
+          {
+            where: t("Your setup", "Tu setup"),
+            what: t("For shooters", "Para shooters"),
+            set: t("Headphones if you can", "Audífonos si puedes"),
+            note: t(
+              "Speakers can't tell you if a footstep is behind or in front of you. Any decent pair of headphones beats them for that.",
+              "Las bocinas no te dicen si un paso viene de atrás o de alante. Cualquier par de audífonos decente les gana en eso."
+            ),
+          },
+        ]),
+  ];
+}
+
 function checkRows() {
   const nv = (state.gpu || "").startsWith("NVIDIA"),
     gpu = state.gpu || t("your graphics card", "tu tarjeta de video");
