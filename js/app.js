@@ -1113,7 +1113,7 @@ const SOCIAL = [
   ["YouTube", "https://www.youtube.com/@spicy.tweaks", "youtube", "#ff0000"],
   ["Instagram", "https://www.instagram.com/spicytweaks", "instagram", "#dd2a7b"],
   ["Facebook", "https://www.facebook.com/share/1MeZ4Wmqcp/", "facebook", "#1877f2"],
-  ["Sofrito Lab", "https://discord.gg/SxsVU6W648", "discord", "#5865f2"],
+  ["Discord", "https://discord.gg/SxsVU6W648", "discord", "#5865f2"],
 ];
 function aboutHtml() {
   const es = state.lang === "es";
@@ -1151,12 +1151,12 @@ function aboutHtml() {
     t("Something wrong?", "¿Algo está mal?") +
     "</h3><p>" +
     t(
-      "A menu moved, a setting doesn't exist anymore or your FPS don't match? Post it in <b>#dialed-in</b>. Want to send your numbers? Drop them in <b>#resultados</b>. Want us to help tune your PC? Ask in <b>#spicy-tweaks</b>. It's all in <b>Sofrito Lab</b>, our Discord.",
-      "¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Ponlo en <b>#dialed-in</b>. ¿Quieres mandar tus números? Déjalos en <b>#resultados</b>. ¿Quieres que te ayudemos con tu PC? Pregunta en <b>#spicy-tweaks</b>. Todo está en <b>Sofrito Lab</b>, nuestro Discord."
+      "A menu moved, a setting doesn't exist anymore or your FPS don't match? Post it in <b>#dialed-in</b>. Want to send your numbers? Drop them in <b>#resultados</b>. Want us to help tune your PC? Ask in <b>#spicy-tweaks</b>. It's all in the <b>Spicy Tweaks Discord</b>.",
+      "¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Ponlo en <b>#dialed-in</b>. ¿Quieres mandar tus números? Déjalos en <b>#resultados</b>. ¿Quieres que te ayudemos con tu PC? Pregunta en <b>#spicy-tweaks</b>. Todo está en el <b>Discord de Spicy Tweaks</b>."
     ) +
     "</p>" +
     '<p><a class="join" href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener">' +
-    t("Join Sofrito Lab", "Únete a Sofrito Lab") +
+    t("Join the Discord", "Únete al Discord") +
     "</a>." +
     "</p>" +
     '<div class="social">' +

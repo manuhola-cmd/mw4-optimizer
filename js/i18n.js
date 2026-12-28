@@ -110,7 +110,7 @@ const STATIC_ES = {
   o_cable: "Cable (Ethernet)",
   isp: "Proveedor",
   stut: "¿Se traba?",
-  help_lab: "¿Necesitas ayuda con tu PC? Escríbeme en Sofrito Lab →",
+  help_lab: "¿Necesitas ayuda con tu PC? Escríbeme en el Discord de Spicy Tweaks →",
   help_lab_s: 'Tus specs se copian solas: solo pégalas allá. Si me tengo que conectar a tu PC, primero aceptas <a href="https://tally.so/r/9NlLPp" target="_blank" rel="noopener">estos términos</a>.',
   stb_t: "¿Se te traba aunque los FPS estén bien?",
   stb_s: "Averigua qué lo causa: graba una partida o revisa qué está corriendo de fondo.",
