@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="google-site-verification" content="Wufv5kBTgYVcuczqXkAZwH19f4ANB0pjowp8ANMhDy4" />
-    <title>Dialed In · Get more FPS from your gaming PC</title>
+    <title>Spicy Tweaks · More FPS from your gaming PC</title>
     <link rel="canonical" href="https://dialedinpc.info/" />
-    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/spicy-favicon.png" type="image/png" />
     <meta
       name="description"
-      content="Put in your graphics card, CPU and monitor and get the exact settings to change in Windows, your drivers, BIOS and your games to reach your monitor's Hz. Call of Duty MW4 and Warzone, Battlefield 6, Fortnite, Arc Raiders, Forza Horizon 6 and Gears of War: E-Day. Free. English / Español."
+      content="Spicy Tweaks tunes your gaming PC: the exact settings to change in Windows, your drivers, BIOS and your games to reach your monitor's Hz, with Dialed In, our free optimizer app. Call of Duty MW4 and Warzone, Battlefield 6, Fortnite, Arc Raiders, Forza Horizon 6 and Gears of War: E-Day. Free. English / Español."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dialedinpc.info/" />
-    <meta property="og:site_name" content="Dialed In" />
-    <meta property="og:title" content="Dialed In · Optimize your gaming PC" />
+    <meta property="og:site_name" content="Spicy Tweaks" />
+    <meta property="og:title" content="Spicy Tweaks · Tune your gaming PC" />
     <meta
       property="og:description"
       content="Put in your specs and it tells you exactly what to change to reach your monitor's Hz: Windows, drivers, BIOS and game settings."
@@ -34,7 +34,7 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Dialed In",
+        "name": "Dialed In by Spicy Tweaks",
         "url": "https://dialedinpc.info/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows",
@@ -54,7 +54,9 @@
         --text: #ededee;
         --muted: #8c8c94;
         --faint: #5d5d66;
-        --accent: #ff7a1a;
+        --accent: #ff1f2d;
+        --accent2: #ff5900;
+        --leaf: #82c800;
         --good: #7bd88f;
       }
       * {
@@ -475,7 +477,7 @@
 
       }
       .stut { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
-      .newtag { display: inline-block; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #111; background: var(--accent); border-radius: 5px; padding: 3px 8px; }
+      .newtag { display: inline-block; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--accent); border-radius: 5px; padding: 3px 8px; }
       .stut h2 { margin-top: 12px; }
       .stut .cta { margin-top: 8px; }
       .stut-demo { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
@@ -488,27 +490,57 @@
       .sd-find b { display: block; }
       .sd-find span { color: var(--muted); }
       @media (max-width: 760px) { .stut { grid-template-columns: 1fr; gap: 20px; } }
+      .hero-logo { width: 100%; max-width: 520px; display: block; margin: 0 0 18px -6px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .cta2 { display: inline-block; border: 2px solid var(--accent); color: var(--text); font-weight: 800; font-size: 17px; text-decoration: none; padding: 13px 24px; border-radius: 11px; }
+      .cta2:hover { background: rgba(255,31,45,.1); }
+      .cta { color: #fff; }
+      h1.tagline { font-size: 46px; line-height: 1.08; letter-spacing: -1.5px; margin: 0 0 16px; }
+      h1.tagline span { background: linear-gradient(90deg, var(--accent2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .way { background: var(--s1); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; }
+      .way.di { border-color: #4a2a10; }
+      .way .wk { font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+      .way h3 { display: flex; align-items: center; gap: 10px; font-size: 24px; margin: 8px 0 6px; }
+      .way h3 img { width: 34px; height: 34px; }
+      .way h3 .o { color: #ff7a1a; }
+      .way p { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+      .way ul { margin: 0 0 18px; padding-left: 18px; color: var(--text); font-size: 14.5px; }
+      .way ul li { margin: 3px 0; }
+      .way .go { margin-top: auto; }
+      .way.di .cta { background: #ff7a1a; color: #111; }
+      .free { display: inline-block; font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #111; background: var(--leaf); border-radius: 5px; padding: 3px 8px; margin-left: 6px; vertical-align: middle; }
+      .pow { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--faint); font-size: 13.5px; }
+      .pow img { width: 20px; height: 20px; }
+      .pow b { color: var(--muted); }
+      header .hlogo { height: 40px; }
+      .way h3 img[src*="spicy"] { width: auto; height: 30px; }
+      @media (max-width: 820px) { .ways { grid-template-columns: 1fr; } h1.tagline { font-size: 34px; } .hero-logo { max-width: 360px; } }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
+        <img class="hlogo" src="assets/spicy-icon.png" alt="Spicy Tweaks" />
         <div class="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
       </header>
 
       <div class="hero">
         <div>
-          <h1 class="mark"><img src="assets/logo.svg" alt="" /><b>Dialed <span>In</span></b><small data-es="por Sofrito">by Sofrito</small></h1>
-          <p class="tag" data-es="Saca todos los FPS que tu PC puede dar.">Get every FPS your PC can give.</p>
+          <img class="hero-logo" src="assets/spicy-tweaks.svg" alt="Spicy Tweaks" />
+          <h1 class="tagline" data-es-html="Más FPS. Menos tirones. <span>Tu PC, a otro nivel.</span>">More FPS. Less stutter. <span>Your PC, turned up.</span></h1>
           <p
             class="sub"
-            data-es="Pon tu tarjeta, tu CPU y tu monitor. Dialed In te dice exactamente qué cambiar en Windows, los drivers, el BIOS y tus juegos para llegar a los Hz de tu monitor."
+            data-es="En Spicy Tweaks ponemos tu PC de gaming a correr como debe: los settings correctos en Windows, los drivers, el BIOS y cada juego, para llegar a los Hz de tu monitor."
           >
-            Put in your graphics card, CPU and monitor. Dialed In tells you exactly what to change in Windows, your drivers,
-            BIOS and your games to reach your monitor's Hz.
+            Spicy Tweaks gets your gaming PC running the way it should: the right settings in Windows, your drivers, BIOS
+            and every game, so you reach your monitor's Hz.
           </p>
-          <a class="cta" href="app/" data-es="Empezar">Get started</a>
-          <span class="ctanote" data-es="Gratis, en el navegador, como 5 minutos.">Free, in your browser, about 5 minutes.</span>
+          <div class="ctas">
+            <a class="cta" href="app/" data-es="Hazlo tú con Dialed In">Do it yourself with Dialed In</a>
+            <a class="cta2" href="#ways" data-es="Que lo hagamos nosotros">Let us do it</a>
+          </div>
+          <div class="pow"><img src="assets/logo.svg" alt="" /><span data-es-html="Con <b>Dialed In</b>, nuestra app de optimización.">Powered by <b>Dialed In</b>, our in-house optimizer app.</span></div>
         </div>
         <div class="demo" aria-hidden="true">
           <div class="specs">RTX 5060 Ti 16GB<i>·</i>Ryzen 7 7800X3D<i>·</i>1080p 144 Hz<i>·</i>Warzone</div>
@@ -526,8 +558,37 @@
         </div>
       </div>
 
+      <section id="ways">
+        <h2 data-es="Dos formas de dejar tu PC lista">Two ways to get your PC tuned</h2>
+        <p class="h2sub" data-es="Las dos usan Dialed In, la app que hicimos para optimizar PCs con pruebas reales.">Both use Dialed In, the app we built to tune PCs with real tests.</p>
+        <div class="ways">
+          <div class="way di">
+            <div class="wk" data-es="Hazlo tú">Do it yourself</div>
+            <h3><img src="assets/logo.svg" alt="" /><span>Dialed <span class="o">In</span></span><span class="free" data-es="Gratis">Free</span></h3>
+            <p data-es="Pon tu tarjeta, tu CPU y tu monitor, y te dice exactamente qué cambiar, paso por paso.">Put in your graphics card, CPU and monitor and it tells you exactly what to change, step by step.</p>
+            <ul>
+              <li data-es="Settings para tu juego y tu PC exacta">Settings for your game and your exact PC</li>
+              <li data-es="Windows, drivers y BIOS">Windows, drivers and BIOS</li>
+              <li data-es="Como 5 minutos, en el navegador">About 5 minutes, in your browser</li>
+            </ul>
+            <div class="go"><a class="cta" href="app/" data-es="Abrir Dialed In">Open Dialed In</a></div>
+          </div>
+          <div class="way">
+            <div class="wk" data-es="Lo hacemos nosotros">We do it for you</div>
+            <h3><img src="assets/spicy-icon.png" alt="" /><span>Spicy Tweaks</span><span class="free" data-es="Gratis por ahora">Free for now</span></h3>
+            <p data-es="Nos escribes en Sofrito Lab, nuestro Discord, y te ayudamos a dejar tu PC lista, contigo ahí.">Message us in Sofrito Lab, our Discord, and we help you get your PC tuned, with you right there.</p>
+            <ul>
+              <li data-es="Revisamos tu PC completa">We go through your whole PC</li>
+              <li data-es="Te explicamos cada cambio">We explain every change</li>
+              <li data-es="Aceptas los términos antes de empezar">You accept the terms before we start</li>
+            </ul>
+            <div class="go"><a class="cta" href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener" data-es="Escríbenos en Sofrito Lab">Message us in Sofrito Lab</a></div>
+          </div>
+        </div>
+      </section>
+
       <section>
-        <h2 data-es="Cómo funciona">How it works</h2>
+        <h2 data-es="Cómo funciona Dialed In">How Dialed In works</h2>
         <p class="h2sub" data-es="Nada que bajar ni instalar. Lo abres, pones tu PC y sigues los pasos.">
           Nothing to download or install. Open it, put in your PC and follow the steps.
         </p>
@@ -560,10 +621,10 @@
         <h2 data-es="Por qué no es una lista más">Why it's not just another list</h2>
         <p
           class="h2sub"
-          data-es="Las guías de YouTube son para la PC del que hace el video. En PCs reales, cosas pequeñas cambiaron la respuesta, y el app revisa todas por ti:"
+          data-es="Las guías de YouTube son para la PC del que hace el video. En PCs reales, cosas pequeñas cambiaron la respuesta, y Dialed In revisa todas:"
         >
           YouTube guides are made for the PC of the person in the video. On real PCs, small differences changed the answer,
-          and the app checks all of them for you:
+          and Dialed In checks all of them:
         </p>
         <div class="checks">
           <div class="check">
@@ -605,7 +666,7 @@
 
       <section>
         <h2 data-es="Resultados reales">Real results</h2>
-        <p class="h2sub" data-es="El app se calibra con los FPS reales que manda la gente.">The app is calibrated with real FPS people send in.</p>
+        <p class="h2sub" data-es="Dialed In se calibra con los FPS reales que manda la gente.">Dialed In is calibrated with real FPS people send in.</p>
         <div class="results">
           <div class="res">
             <div class="who">Sofrito</div>
@@ -646,30 +707,30 @@
       <section class="faq">
         <h2 data-es="Preguntas">Questions</h2>
         <h3 data-es="¿Cuesta algo?">Does it cost anything?</h3>
-        <p data-es="No. Es gratis y no tiene anuncios.">No. It's free and has no ads.</p>
+        <p data-es="Dialed In es gratis y no tiene anuncios. La ayuda de Spicy Tweaks en Discord también es gratis por ahora.">Dialed In is free and has no ads. Spicy Tweaks help on Discord is also free for now.</p>
         <h3 data-es="¿Hay que instalar algo?">Do I have to install anything?</h3>
         <p data-es="No. Funciona en el navegador. No toca tu PC: te dice qué cambiar y tú lo cambias.">No. It runs in your browser. It doesn't touch your PC: it tells you what to change and you change it.</p>
         <h3 data-es="¿Funciona con laptops?">Does it work on laptops?</h3>
         <p data-es="Sí. Tiene las tarjetas y CPUs de laptop, con pasos propios para ellas.">Yes. It has laptop graphics cards and CPUs, with steps made for them.</p>
-        <h3 data-es="¿Quién lo hizo?">Who made it?</h3>
-        <p data-es="Sofrito, un gamer con más de 20 años en IT. Lo hice porque mi PC estaba sacando muchos menos FPS de lo que debía y ninguna guía me lo explicaba todo junto.">
-          Sofrito, a gamer with 20+ years in IT. I made it because my PC was getting way fewer FPS than it should, and no guide explained everything together.
+        <h3 data-es="¿Quién está detrás?">Who's behind it?</h3>
+        <p data-es="Spicy Tweaks es de Sofrito Lab. Lo empezó Sofrito, un gamer con más de 20 años en IT, porque su PC sacaba muchos menos FPS de lo que debía y ninguna guía lo explicaba todo junto.">
+          Spicy Tweaks is by Sofrito Lab. It was started by Sofrito, a gamer with 20+ years in IT, because his PC was getting way fewer FPS than it should and no guide explained everything together.
         </p>
       </section>
 
       <section class="end">
-        <h2 data-es="Deja tu PC dialed in">Get your PC dialed in</h2>
+        <h2 data-es="Ponle picante a tu PC">Spice up your PC</h2>
         <p class="sub" data-es="Como 5 minutos y sabes exactamente qué cambiar.">About 5 minutes and you know exactly what to change.</p>
-        <a class="cta" href="app/" data-es="Empezar">Get started</a>
+        <div class="ctas" style="justify-content:center"><a class="cta" href="app/" data-es="Abrir Dialed In">Open Dialed In</a><a class="cta2" href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener" data-es="Escríbenos">Message us</a></div>
       </section>
 
       <section class="community">
         <h2 data-es="Updates y ayuda">Updates and help</h2>
         <p
           class="h2sub"
-          data-es="Los updates del app, los juegos nuevos y la ayuda con tu PC están en Sofrito Lab, mi server de Discord."
+          data-es="Los updates de Dialed In, los juegos nuevos y la ayuda de Spicy Tweaks están en Sofrito Lab, nuestro server de Discord."
         >
-          App updates, new games and help with your PC are in Sofrito Lab, my Discord server.
+          Dialed In updates, new games and Spicy Tweaks help are in Sofrito Lab, our Discord server.
         </p>
         <div class="dlinks">
           <a class="dbtn main" href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener" data-es="Únete a Sofrito Lab">Join Sofrito Lab</a>
@@ -677,7 +738,7 @@
       </section>
 
       <footer>
-        <span>© 2026 Sofrito</span>
+        <span>© 2026 Spicy Tweaks · Sofrito Lab</span>
         <a href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener">Sofrito Lab</a>
         <a href="legal/" data-es="Privacidad y términos">Privacy and terms</a>
       </footer>

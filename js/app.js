@@ -876,7 +876,7 @@ async function shareCard() {
   } catch (e) {}
   let w = text("Dialed ", 50, 800, C.text, P + 94, 126);
   w += text("In", 50, 800, C.accent, P + 94 + w, 126);
-  text(t("by Sofrito", "por Sofrito"), 26, 500, C.muted, P + 94 + w + 18, 126);
+  text(t("by Spicy Tweaks", "por Spicy Tweaks"), 26, 500, C.muted, P + 94 + w + 18, 126);
   // spec chips, like the bar above the results
   const short = (v) => (v || "").replace(/^(NVIDIA|AMD|Intel) /, "").replace(/^Core /, ""),
     res = { 1080: "1080p", 2560: "2560x1080", 1440: "1440p", 3440: "3440x1440", 2160: "4K", 5120: "5120x2160" }[state.res],
@@ -1415,7 +1415,7 @@ function newsHtml() {
     '<div style="float:right" class="newslang"><button class="news-btn" data-v="en" type="button">EN</button><button class="news-btn" data-v="es" type="button">ES</button></div><h2>' +
     t("What's new", "Qué hay de nuevo") +
     '</h2><div class="ver">' +
-    t("by Sofrito", "por Sofrito") +
+    t("by Spicy Tweaks", "por Spicy Tweaks") +
     "</div><ul>" +
     items.map((i) => "<li>" + i + "</li>").join("") +
     '</ul><button class="close" id="newsClose" type="button">' +

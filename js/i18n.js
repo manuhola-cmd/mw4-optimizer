@@ -104,7 +104,7 @@ const STATIC_ES = {
   v_pc_s: "Windows, drivers y revisiones. Ayuda en todos los juegos.",
   v_game: "Settings del juego",
   th_where: "Dónde",
-  by: "por Sofrito",
+  by: "por Spicy Tweaks",
   yournet: "Tu internet",
   conn: "PC conectada por",
   o_cable: "Cable (Ethernet)",
