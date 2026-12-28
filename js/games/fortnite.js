@@ -88,7 +88,7 @@ GAMES.fortnite = {
         ["Reflections", P(tr, "Lumen High", "Off", "Off", "Off"), "—", "", L(tr)],
         [
           "View Distance",
-          P(tr, "Epic", "Epic", "High", "Medium"),
+          P(tr, "Epic", "Epic", "Far", "Medium"),
           "—",
           t("Helps you see players far away.", "Te ayuda a ver jugadores de lejos."),
           L(tr),
