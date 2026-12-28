@@ -1392,3 +1392,7 @@ td.val .tag {
 .helpLink a:hover { text-decoration: underline; }
 .helpLink small { display: block; color: var(--faint); font-size: 12.5px; margin-top: 2px; }
 .helpLink small a { color: var(--muted); text-decoration: underline; font-weight: 400; }
+
+.soc-pill{display:inline-flex;align-items:center;gap:8px}
+.soc-pill svg{color:var(--sc)}
+.soc-pill:hover{border-color:var(--sc)}
