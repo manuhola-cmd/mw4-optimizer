@@ -1391,3 +1391,4 @@ td.val .tag {
 .helpLink a { color: var(--accent); text-decoration: none; font-weight: 600; }
 .helpLink a:hover { text-decoration: underline; }
 .helpLink small { display: block; color: var(--faint); font-size: 12.5px; margin-top: 2px; }
+.helpLink small a { color: var(--muted); text-decoration: underline; font-weight: 400; }

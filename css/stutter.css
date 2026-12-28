@@ -60,3 +60,5 @@ main.st { max-width: 760px; padding: 0 20px 40px; }
 .st-card h2:not(:first-child) { border-top: 0; padding-top: 0; margin-top: 0; }
 .help a { color: var(--accent); text-decoration: none; }
 .help a:hover { text-decoration: underline; }
+.st-help { margin-top: 26px; text-align: center; }
+.st-help a { color: var(--accent); text-decoration: none; }
