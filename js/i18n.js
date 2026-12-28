@@ -101,6 +101,7 @@ const STATIC_ES = {
   yourgame: "Tu juego",
   game: "Juego",
   v_pc: "Tu PC",
+  v_audio: "Audio",
   v_pc_s: "Windows, drivers y revisiones. Ayuda en todos los juegos.",
   v_game: "Settings del juego",
   th_where: "Dónde",

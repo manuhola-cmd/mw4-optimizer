@@ -1403,3 +1403,5 @@ td.val .tag {
 .aopt{background:transparent;border:1px solid var(--line2,#34343a);color:inherit;border-radius:999px;padding:7px 14px;font:600 13.5px Inter,sans-serif;cursor:pointer}
 .aopt.on{border-color:var(--accent,#ff7a1a);color:var(--accent,#ff7a1a)}
 .apick .ahs{width:auto;min-width:150px;height:auto;background:var(--s1,#151518);color:inherit;border:1px solid var(--line2,#34343a);border-radius:999px;padding:7px 12px;font:600 13.5px Inter,sans-serif}
+.settings.noside{grid-template-columns:1fr;max-width:860px;margin-left:auto;margin-right:auto}
+.lead-a{color:var(--muted);margin:-6px 0 10px;font-size:14px}

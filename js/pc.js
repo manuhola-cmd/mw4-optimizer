@@ -3,7 +3,6 @@
 const PC_TABS = [
   ["windows", "Windows", "Windows"],
   ["drivers", "Drivers", "Drivers"],
-  ["audio", "Audio", "Audio"],
   ["bios", "BIOS", "BIOS"],
   ["internet", "Internet", "Internet"],
   ["check", "Before you play", "Antes de jugar"],

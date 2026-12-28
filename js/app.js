@@ -266,7 +266,7 @@ $("view").addEventListener("click", (e) => {
   }
 });
 // Buttons at the end of each section that jump to the other one
-["goGame", "goPc"].forEach((id) =>
+["goGame", "goPc", "goGame2"].forEach((id) =>
   $(id).addEventListener("click", () => {
     state.view = $(id).dataset.go;
     run();
@@ -568,6 +568,38 @@ function renderBoard() {
     "</span>";
 }
 
+function renderAudio() {
+  const g = GAMES[state.game];
+  $("audioTitle").textContent = "Audio";
+  $("audioLead").textContent = t(
+    "Hear footsteps and where shots come from. It doesn't change your FPS. Game: ",
+    "Escucha los pasos y de dónde vienen los tiros. No cambia tus FPS. Juego: "
+  ) + (g ? g.name : "");
+  $("audioBody").innerHTML =
+    '<tr><td colspan="4">' + audioPickHtml() + "</td></tr>" + rowsHtml(audioRows(), true, "pc:audio");
+  if ($("ahs"))
+    $("ahs").addEventListener("change", (e) => {
+      state.ahs = e.target.value;
+      run();
+    });
+  document.querySelectorAll(".aopt").forEach((b) =>
+    b.addEventListener("click", () => {
+      state[b.dataset.k] = b.dataset.v;
+      run();
+    })
+  );
+  $("audioFoot").textContent = t(
+    "Windows menu names are from Windows 11. Change the game in Game settings and this list changes with it.",
+    "Los menús de Windows son de Windows 11. Si cambias el juego en Settings del juego, esta lista cambia con él."
+  );
+  $("goGame2").innerHTML =
+    "<span>" +
+    t("Go to Game settings", "Ir a Settings del juego") +
+    "<small>" +
+    t("The in-game settings for your PC and monitor", "Los settings dentro del juego para tu PC y monitor") +
+    '</small></span><span class="arr">→</span>';
+}
+
 function renderPc() {
   if (!PC_TABS.some((x) => x[0] === state.pctab)) state.pctab = "windows";
   // Don't recommend anything until we know the basics of this PC
@@ -630,7 +662,6 @@ function renderPc() {
   const pcRows = {
     windows: windowsRows,
     drivers: driverRows,
-    audio: audioRows,
     bios: biosRows,
     internet: internetRows,
     check: checkRows,
@@ -670,28 +701,12 @@ function renderPc() {
         ? windowsRows()
         : state.pctab === "drivers"
           ? driverRows()
-          : state.pctab === "audio"
-            ? audioRows()
           : state.pctab === "internet"
             ? internetRows()
             : state.pctab === "bios"
               ? biosRows()
               : checkRows();
-  $("pcBody").innerHTML =
-    (state.pctab === "audio" ? '<tr><td colspan="4">' + audioPickHtml() + "</td></tr>" : "") +
-    rowsHtml(rows, true, "pc:" + state.pctab);
-  if (state.pctab === "audio" && $("ahs"))
-    $("ahs").addEventListener("change", (e) => {
-      state.ahs = e.target.value;
-      run();
-    });
-  if (state.pctab === "audio")
-    document.querySelectorAll(".aopt").forEach((b) =>
-      b.addEventListener("click", () => {
-        state[b.dataset.k] = b.dataset.v;
-        run();
-      })
-    );
+  $("pcBody").innerHTML = rowsHtml(rows, true, "pc:" + state.pctab);
   $("pcFoot").textContent =
     state.pctab === "windows"
       ? (state.win
@@ -725,11 +740,6 @@ function renderPc() {
                 "Router menus change with firmware updates; if something isn't where it says, search your model with that setting's name.",
                 "Los menús de los routers cambian con las actualizaciones; si algo no está donde dice, busca tu modelo con el nombre de ese setting."
               )
-            : state.pctab === "audio"
-              ? t(
-                  "Audio doesn't change your FPS: it helps you hear where footsteps come from. Windows menu names are from Windows 11.",
-                  "El audio no cambia tus FPS: te ayuda a escuchar de dónde vienen los pasos. Los menús de Windows son de Windows 11."
-                )
             : state.pctab === "drivers"
               ? t(
                   "If an option doesn't appear with that name, it may be in another menu depending on your driver version.",
@@ -1079,7 +1089,9 @@ function run() {
   [...$("view").children].forEach((b) => b.classList.toggle("on", !editing && b.dataset.v === state.view));
   $("pcView").style.display = state.view === "pc" ? "" : "none";
   $("gameView").style.display = state.view === "game" ? "" : "none";
+  $("audioView").style.display = state.view === "audio" ? "" : "none";
   renderPc();
+  renderAudio();
   renderGame();
   $("about").innerHTML = aboutHtml();
   $("newsBtn").textContent = t("What's new", "Novedades");
@@ -1272,7 +1284,7 @@ function newsHtml() {
     ? [
         [
           "28 dic",
-          "Nuevo: pestaña de Audio en Tu PC. Escoge si usas audífonos o bocinas, cómo están conectados y la marca, y te dice qué cambiar en Windows, Discord, el app de tu headset y el audio de Warzone y Fortnite para escuchar mejor los pasos.",
+          "Nuevo: Audio, arriba al lado de Tu PC. Escoge si usas audífonos o bocinas, cómo están conectados y la marca, y te dice qué cambiar en Windows, Discord, el app de tu headset y el audio de Warzone y Fortnite para escuchar mejor los pasos.",
         ],
         [
           "27 dic",
@@ -1362,7 +1374,7 @@ function newsHtml() {
     : [
         [
           "Dec 28",
-          "New: an Audio tab in Your PC. Pick headphones or speakers, how they connect and the brand, and it tells you what to change in Windows, Discord, your headset's app and Warzone and Fortnite audio to hear footsteps better.",
+          "New: Audio, at the top next to Your PC. Pick headphones or speakers, how they connect and the brand, and it tells you what to change in Windows, Discord, your headset's app and Warzone and Fortnite audio to hear footsteps better.",
         ],
         [
           "Dec 27",
