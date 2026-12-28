@@ -4,7 +4,10 @@ GAMES.fortnite = {
   name: "Fortnite (Beta)",
   exe: "Fortnite",
   needs: [],
-  weight: 1.3, // with Lumen/Nanite off, much lighter than COD
+  // Sofrito real test (Dec 27): 5060 Ti 16GB + 7800X3D, 1080p 144 Hz, Competitive tier, DLSS Balanced:
+  // 136-138 FPS (Reflex cap) in a 96-player lobby, GPU only 1.8 ms of a 7.2 ms frame, CPU (Game) 6.6 ms.
+  // The GPU was barely working, so 1.3 was too careful. 1.7 moves that PC to Balanced (DLSS Quality).
+  weight: 1.7,
   ready: betaReady,
   missing: betaMissing,
   tabs() {
