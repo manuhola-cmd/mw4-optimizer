@@ -1104,9 +1104,9 @@ const THANKS = [
 ];
 // Where to find me
 const SOCIAL = [
-  ["Facebook", "https://www.facebook.com/share/1A33Z5dCBH/"],
-  ["Instagram", "https://www.instagram.com/manuhola/"],
-  ["YouTube: Spicy Tweaks", "https://www.youtube.com/@Spicy.Tweaks"],
+  ["YouTube", "https://www.youtube.com/@spicy.tweaks"],
+  ["Instagram", "https://www.instagram.com/spicytweaks"],
+  ["Facebook", "https://www.facebook.com/share/1MeZ4Wmqcp/"],
   ["Sofrito Lab Discord", "https://discord.gg/SxsVU6W648"],
 ];
 function aboutHtml() {
