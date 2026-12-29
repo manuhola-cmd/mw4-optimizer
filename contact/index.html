@@ -83,6 +83,16 @@
       </div>
     </div>
     <script>
+      window.CONTACT_SEND = async function (d) {
+        const r = await fetch("https://ikfdnsnsbwcvbbbojkqv.supabase.co/functions/v1/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: "sb_publishable_md19U7-zTdQcb_8xsV9Jtg_EUeKuuBI" },
+          body: JSON.stringify(d),
+        });
+        if (!r.ok) throw new Error("send " + r.status);
+      };
+    </script>
+    <script>
       (function(){
         const q=new URLSearchParams(location.search).get('topic');if(q)document.getElementById('ct').value=q;
         const f=document.getElementById('cform'),m=document.getElementById('cmsg'),b=document.getElementById('cs');
