@@ -149,10 +149,12 @@ function estimate() {
     base = g[2] * CAL * RES_F[state.res] * fovGpu(); // Warzone isn't heavier on the GPU (Chimi's test)
   // Warzone is heavier on the CPU than Multiplayer. Real Warzone tests (Miguel: i7-9700F ~90,
 // Chimi: i5-14400F 117–125) came in ~15% over the old numbers, so WZ is 1.15 and MP stays 1.3.
-  const cpuCap = c[1] * (state.mode === "mp" ? 1.3 : 1.15) * ramFactor() * fovCpu();
+  let cpuCap = c[1] * (state.mode === "mp" ? 1.3 : 1.15) * ramFactor() * fovCpu();
   const hz = Math.max(30, state.hz || 60);
   // Visuals first: settle for ~70% of the monitor, never under 60 (or the monitor if it's slower)
   const target = state.prio === "look" ? Math.min(hz, Math.max(60, Math.round(hz * 0.7))) : hz;
+  // Within ~5% of the goal is close enough: our CPU numbers are estimates, so don't blame the CPU for 2-3 fps
+  if (cpuCap < target && cpuCap >= target * 0.95) cpuCap = target;
   const cpuLimited = cpuCap < target;
   const want = cpuLimited ? Math.floor(cpuCap) : target;
   setCosts();

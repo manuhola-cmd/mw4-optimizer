@@ -53,7 +53,7 @@ function bf6Pick() {
   for (const tr of TIERS) {
     const e = bf6Estimate(tr);
     if (!e) return { tr: betaTier(GAMES.bf6.weight), e: null, target };
-    if (e.fps >= target) return { tr, e, target, ok: true };
+    if (e.fps >= target * 0.95) return { tr, e, target, ok: true };
   }
   return { tr: "max", e: bf6Estimate("max"), target, ok: false };
 }
