@@ -1277,11 +1277,12 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.29.2";
+const VERSION = "2026.12.29.3";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        ["29 dic", "Juego nuevo (Beta): Cyberpunk 2077."],
         [
           "29 dic",
           "Juegos nuevos (Beta): WARDOGS, Rob Run, Borderlands 4, EA SPORTS FC 27, NBA 2K27 y WoW Forever. Escógelos arriba en el juego y te dice los settings para tu PC.",
@@ -1376,6 +1377,7 @@ function newsHtml() {
         ],
       ]
     : [
+        ["Dec 29", "New game (Beta): Cyberpunk 2077."],
         [
           "Dec 29",
           "New games (Beta): WARDOGS, Rob Run, Borderlands 4, EA SPORTS FC 27, NBA 2K27 and WoW Forever. Pick them up top in the game list and it gives you the settings for your PC.",
