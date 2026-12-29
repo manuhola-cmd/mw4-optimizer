@@ -1405,3 +1405,16 @@ td.val .tag {
 .apick .ahs{width:auto;min-width:150px;height:auto;background:var(--s1,#151518);color:inherit;border:1px solid var(--line2,#34343a);border-radius:999px;padding:7px 12px;font:600 13.5px Inter,sans-serif}
 .settings.noside{grid-template-columns:1fr;max-width:860px;margin-left:auto;margin-right:auto}
 .lead-a{color:var(--muted);margin:-6px 0 10px;font-size:14px}
+/* account */
+header { position: relative; }
+.acct-btn { margin-left: 10px !important; border: 1px solid var(--line2, #34343a) !important; border-radius: 8px !important; padding: 5px 11px !important; font-weight: 600 !important; }
+.acct-btn.on { border-color: var(--accent) !important; color: var(--text) !important; }
+.acct-menu { position: absolute; right: 16px; top: 100%; z-index: 60; width: 290px; background: #161619; border: 1px solid #34343a; border-radius: 14px; padding: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.acct-menu[hidden] { display: none; }
+.acct-menu .am-t { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.acct-menu .am-b { width: 100%; border: 0; border-radius: 9px; padding: 10px 12px; font: 700 14px Inter, sans-serif; cursor: pointer; background: var(--accent); color: #fff; }
+.acct-menu .am-b.dc { background: #5865f2; }
+.acct-menu .am-b:disabled { opacity: .6; }
+.acct-menu .am-or { text-align: center; color: var(--faint, #5d5d66); font-size: 12px; margin: 12px 0 8px; }
+.acct-menu .am-f input { width: 100%; box-sizing: border-box; background: #0f0f12; border: 1px solid #34343a; border-radius: 9px; color: var(--text); font: 14px Inter, sans-serif; padding: 9px 11px; margin-bottom: 8px; }
+.acct-menu .am-msg { margin: 10px 0 0; font-size: 13px; color: var(--text); }
