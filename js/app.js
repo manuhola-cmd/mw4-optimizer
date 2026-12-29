@@ -1145,6 +1145,7 @@ const THANKS = [
   ["ElCompay", "RTX 5060 Ti · Warzone"],
   ["chem_z", "RTX 4060 Ti · Warzone · NVIDIA settings idea", "RTX 4060 Ti · Warzone · idea de los settings de NVIDIA"],
   ["Cabo", "RTX 5080 · Warzone and Arc Raiders · first 5K2K test", "RTX 5080 · Warzone y Arc Raiders · primera prueba en 5K2K"],
+  ["ajsanti", "RTX 5070 Ti · Ultra 9 285K · Warzone · Core Ultra calibration", "RTX 5070 Ti · Ultra 9 285K · Warzone · calibración de los Core Ultra"],
 ];
 // Where to find me
 const SOC_ICON = {
@@ -1298,11 +1299,12 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.29.10";
+const VERSION = "2026.12.29.11";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        ["29 dic", "Los Intel Core Ultra 200S (285K, 265K, 245K...) ahora están calibrados con pruebas reales en Warzone. Gracias a ajsanti. Y en la computadora, Share image copia la imagen para pegarla en Discord con Ctrl+V."],
         ["29 dic", "Juego nuevo (Beta): Cyberpunk 2077."],
         [
           "29 dic",
@@ -1398,6 +1400,7 @@ function newsHtml() {
         ],
       ]
     : [
+        ["Dec 29", "Intel Core Ultra 200S CPUs (285K, 265K, 245K...) are now calibrated with real Warzone tests. Thanks to ajsanti. And on a computer, Share image copies the image so you can paste it in Discord with Ctrl+V."],
         ["Dec 29", "New game (Beta): Cyberpunk 2077."],
         [
           "Dec 29",

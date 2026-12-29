@@ -186,6 +186,7 @@ const CPUS = [
   ["AMD Ryzen 5 1600 AF", 62, "AMD Ryzen 1000/2000"],
   ["AMD Ryzen 7 1700", 56, "AMD Ryzen 1000/2000"],
   ["AMD Ryzen 5 1600", 54, "AMD Ryzen 1000/2000"],
+  // Core Ultra 200S calibrated with ajsanti's 285K + 5070 Ti Warzone tests (~170 avg on the ground)
   ["Intel Core Ultra 9 285K", 151, "Intel Core Ultra 200S"],
   ["Intel Core Ultra 9 285", 146, "Intel Core Ultra 200S"],
   ["Intel Core Ultra 7 265K / 265KF", 146, "Intel Core Ultra 200S"],
