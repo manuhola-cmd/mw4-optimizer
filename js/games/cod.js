@@ -484,6 +484,8 @@ GAMES.cod = {
     const lookName =
       e.look <= 15 ? t("High", "Alto") : e.look <= 45 ? t("Balanced", "Equilibrado") : t("Competitive", "Competitivo");
     const calibrated = CALIBRATED.includes(state.gpu);
+    // A CPU that already does 144+ isn't a problem: no CPU warning, just set the frame limit there
+    const strongCpu = e.cpuLimited && e.cpuCap >= 144;
     const stats = {
       // card 1: the goal
       cap: e.cpuLimited
@@ -493,7 +495,9 @@ GAMES.cod = {
           : state.prio === "look"
             ? e.target
             : b.cap,
-      capSub: e.cpuLimited
+      capSub: strongCpu
+        ? t("Smooth frame limit for your PC", "Límite de FPS estable para tu PC")
+        : e.cpuLimited
         ? t(
             "Your CPU tops out around here, under your " + e.hz + " Hz",
             "Tu CPU llega hasta aquí, por debajo de tus " + e.hz + " Hz"
@@ -525,7 +529,8 @@ GAMES.cod = {
           : t("everything maxed", "todo al máximo")),
       // card 3: the estimate, kept small
       fps: "~" + e.fps,
-      fpsOk: !e.maxed && !e.cpuLimited,
+      fpsOk: !e.maxed && (!e.cpuLimited || strongCpu),
+      okMsg: strongCpu ? t("Your PC runs this smoothly.", "Tu PC lo corre suave.") : "",
       fpsSub: calibrated
         ? t("Tested on a real PC with this card", "Probado en una PC real con esta tarjeta")
         : isLaptop()
@@ -541,7 +546,7 @@ GAMES.cod = {
           "<b>8 GB de RAM es muy poco para MW4.</b> Vas a tener stutters aunque bajes todo; lo ideal son 16 GB o más."
         ),
       ]);
-    if (e.cpuLimited)
+    if (e.cpuLimited && !strongCpu)
       A.push([
         "warn",
         t(

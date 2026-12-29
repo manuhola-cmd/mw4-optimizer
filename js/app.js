@@ -791,7 +791,9 @@ function renderGame() {
   $("verdict").textContent = beta
     ? ""
     : r.stats.fpsOk
-      ? state.prio === "look"
+      ? r.stats.okMsg
+        ? r.stats.okMsg
+        : state.prio === "look"
         ? t("Your PC reaches the goal.", "Tu PC llega a la meta.")
         : t("Your PC reaches your monitor.", "Tu PC llega a tu monitor.")
       : t("Your PC doesn't reach the goal here.", "Tu PC no llega a la meta aquí.");
@@ -950,7 +952,7 @@ async function shareCard() {
   if (!beta) {
     y += 76;
     text(
-      ok ? t("Your PC reaches the goal.", "Tu PC llega a la meta.") : t("Your PC doesn't reach the goal here.", "Tu PC no llega a la meta aquí."),
+      ok ? (r.stats.okMsg || t("Your PC reaches the goal.", "Tu PC llega a la meta.")) : t("Your PC doesn't reach the goal here.", "Tu PC no llega a la meta aquí."),
       34,
       600,
       ok ? C.good : C.warn,
@@ -1286,7 +1288,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.29.6";
+const VERSION = "2026.12.29.7";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
