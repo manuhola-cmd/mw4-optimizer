@@ -1277,11 +1277,15 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.28.2";
+const VERSION = "2026.12.29.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        [
+          "29 dic",
+          "Juegos nuevos (Beta): WARDOGS, Rob Run, Borderlands 4, EA SPORTS FC 27, NBA 2K27 y WoW Forever. Escógelos arriba en el juego y te dice los settings para tu PC.",
+        ],
         [
           "28 dic",
           "Nuevo: Audio, arriba al lado de Tu PC. Escoge si usas audífonos o bocinas, cómo están conectados y la marca, y te dice qué cambiar en Windows, Discord, el app de tu headset y el audio de Warzone y Fortnite para escuchar mejor los pasos.",
@@ -1372,6 +1376,10 @@ function newsHtml() {
         ],
       ]
     : [
+        [
+          "Dec 29",
+          "New games (Beta): WARDOGS, Rob Run, Borderlands 4, EA SPORTS FC 27, NBA 2K27 and WoW Forever. Pick them up top in the game list and it gives you the settings for your PC.",
+        ],
         [
           "Dec 28",
           "New: Audio, at the top next to Your PC. Pick headphones or speakers, how they connect and the brand, and it tells you what to change in Windows, Discord, your headset's app and Warzone and Fortnite audio to hear footsteps better.",
