@@ -1286,7 +1286,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.29.8";
+const VERSION = "2026.12.29.9";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
