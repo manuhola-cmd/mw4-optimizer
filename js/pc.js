@@ -571,8 +571,8 @@ function gameAudioRows(head) {
         tag: "warn",
         note: head
           ? t(
-              "The most important audio setting in the game: it brings quiet sounds like footsteps, reloads and plates closer to the loud ones. Boost High is the other good one; try both.",
-              "El setting de audio más importante del juego: acerca los sonidos bajitos (pasos, recargas, placas) a los fuertes. Boost High es la otra buena; prueba las dos."
+              "The most important audio setting in the game: it brings quiet sounds like footsteps, reloads and plates closer to the loud ones. The options are Headphones, Home Theater and Studio Reference. Using an external EQ like Equalizer APO? Pick Studio Reference: it's the cleanest sound, with the least processing from the game.",
+              "El setting de audio más importante del juego: acerca los sonidos bajitos (pasos, recargas, placas) a los fuertes. Las opciones son Headphones, Home Theater y Studio Reference. ¿Usas un EQ externo como Equalizer APO? Escoge Studio Reference: es el sonido más limpio, con lo menos procesado por el juego."
             )
           : t("Made for speakers.", "Hecho para bocinas."),
       },
