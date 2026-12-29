@@ -166,3 +166,5 @@ h2 span{color:var(--accent2)}
 .nav .signin{color:var(--text);text-decoration:none;font-weight:700;font-size:14px;padding:8px 13px;border:1px solid var(--line2);border-radius:9px;white-space:nowrap}
 .nav .signin:hover{border-color:var(--accent2)}
 @media (max-width:900px){.nav .signin{padding:6px 10px;font-size:13px}}
+.gcard.has-img .gban{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.85)),var(--img) var(--pos,center 30%)/cover no-repeat}
+.gcard.has-img .gban::before{display:none}
