@@ -985,7 +985,19 @@ async function shareImage() {
   try {
     const blob = await shareCard(),
       file = new File([blob], "dialed-in-result.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    const mobile = matchMedia("(pointer: coarse)").matches;
+    let copied = false;
+    // On a computer, copy the image so it can be pasted straight into Discord (Ctrl+V)
+    if (!mobile && navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        copied = true;
+        b.textContent = t("Copied! Paste it with Ctrl+V", "¡Copiada! Pégala con Ctrl+V");
+        setTimeout(() => (b.textContent = old), 3000);
+      } catch (e) {}
+    }
+    if (copied) {
+    } else if (mobile && navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ files: [file], text: shareText() });
       } catch (e) {}
@@ -1286,7 +1298,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.29.9";
+const VERSION = "2026.12.29.10";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
