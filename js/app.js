@@ -1151,13 +1151,13 @@ function aboutHtml() {
   const es = state.lang === "es";
   const story = es
     ? [
-        "Tengo un Ryzen 7 7800X3D con una RTX 5060 Ti y un monitor de 144Hz. Con esa PC estaba jugando MW4 a 95–105 FPS, y eso no tenía sentido.",
+        "Tengo un Ryzen 7 7800X3D con una RTX 5060 Ti y un monitor de 144Hz. Con esa PC estaba jugando MW4 a unos 90 FPS, y eso no tenía sentido.",
         "Me puse a buscar y encontré varias cosas: <b>Discord estaba grabando clips en el fondo</b> (en el Task Manager, Video Encode estaba en 13%), <b>la memoria de la tarjeta estaba llena</b>, <b>la RAM estaba corriendo a 4800</b> en vez de su velocidad, y el <b>DLSS estaba en Quality</b>.",
         "Apagué los clips, bajé el VRAM Scale a 70, prendí EXPO en el BIOS y puse el DLSS en Performance con el modelo Transformer. <b>Ahora estoy en 140–142.</b>",
         "Ninguna guía me dijo todo eso junto, así que hice esta. Los números de COD están calibrados con mi PC y con pruebas reales de Warzone que me mandaron. Los otros juegos todavía no, por eso dicen Beta.",
       ]
     : [
-        "I've got a Ryzen 7 7800X3D, an RTX 5060 Ti and a 144Hz monitor. With that PC I was playing MW4 at 95–105 FPS, and that made no sense.",
+        "I've got a Ryzen 7 7800X3D, an RTX 5060 Ti and a 144Hz monitor. With that PC I was playing MW4 at around 90 FPS, and that made no sense.",
         "I started digging and found a few things: <b>Discord was recording clips in the background</b> (Task Manager showed Video Encode at 13%), <b>the card's memory was full</b>, <b>my RAM was running at 4800</b> instead of its rated speed, and <b>DLSS was on Quality</b>.",
         "I turned off clips, dropped VRAM Scale to 70, turned on EXPO in the BIOS and set DLSS to Performance with the Transformer model. <b>Now I'm at 140–142.</b>",
         "No guide told me all of that together, so I made this one. The COD numbers are calibrated on my PC and on real Warzone tests people sent me. The other games aren't yet, that's why they say Beta.",
