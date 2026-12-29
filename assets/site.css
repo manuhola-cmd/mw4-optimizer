@@ -122,3 +122,44 @@ h2{font-size:32px;letter-spacing:-.8px;margin:0 0 8px;line-height:1.15}
 .stutcard .newtag{align-self:flex-start}
 .allg{display:inline-block;margin-top:16px;color:var(--text);font-weight:700;font-size:14.5px;text-decoration:none;border-bottom:1px solid var(--accent2)}
 .allg:hover{color:var(--accent2)}
+/* ===== v5 look: cleaner sections, glass menu, reveal on scroll ===== */
+.nav{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(11,11,13,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.nav.openm::before{background:rgba(9,9,11,.96)}
+.nav .links{gap:4px}
+.nav .links a{padding:7px 12px;border-radius:999px;transition:background .15s,color .15s}
+.nav .links a:hover{background:rgba(255,255,255,.06)}
+.nav .open{border-radius:999px;box-shadow:0 0 24px rgba(255,31,45,.35)}
+.nav .mopen{display:none}
+.nav .burger{width:40px;height:38px;padding:0;position:relative;border-radius:10px;font-size:0}
+.nav .burger span{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:var(--text);transition:transform .25s,opacity .2s,top .25s}
+.nav .burger span:nth-child(1){top:12px}.nav .burger span:nth-child(2){top:18px}.nav .burger span:nth-child(3){top:24px}
+.nav.openm .burger span:nth-child(1){top:18px;transform:rotate(45deg)}
+.nav.openm .burger span:nth-child(2){opacity:0}
+.nav.openm .burger span:nth-child(3){top:18px;transform:rotate(-45deg)}
+@media (max-width:900px){
+  .nav .links{display:flex;position:fixed;top:var(--navh,62px);left:0;right:0;bottom:0;flex-direction:column;gap:10px;margin:0;padding:22px 18px 40px;background:radial-gradient(70% 45% at 50% 100%,rgba(255,89,0,.22),transparent 70%),rgba(9,9,11,.82);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;overflow-y:auto}
+  .nav.openm .links{opacity:1;visibility:visible}
+  .nav .links a{display:block;text-align:center;padding:15px 18px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.04);color:var(--text);font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transform:translateY(10px);opacity:0;transition:transform .3s,opacity .3s,background .15s,border-color .15s}
+  .nav .links a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,89,0,.5)}
+  .nav.openm .links a{transform:none;opacity:1}
+  .nav.openm .links a:nth-child(2){transition-delay:.03s}.nav.openm .links a:nth-child(3){transition-delay:.06s}.nav.openm .links a:nth-child(4){transition-delay:.09s}.nav.openm .links a:nth-child(5){transition-delay:.12s}.nav.openm .links a:nth-child(6){transition-delay:.15s}.nav.openm .links a:nth-child(7){transition-delay:.18s}
+  .nav .links a.mopen{display:block;margin-top:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 0 30px rgba(255,59,20,.45)}
+  .nav .links a{border-top:1px solid rgba(255,255,255,.1)}
+  body.menu-open{overflow:hidden}
+}
+section{border-bottom:0;padding:84px 0}
+h2{font-size:40px;font-weight:900;letter-spacing:-.5px;text-transform:uppercase;line-height:1.05}
+h2 span{color:var(--accent2)}
+.kicker{display:inline-block;padding:5px 12px;border:1px solid rgba(255,89,0,.35);border-radius:999px;background:rgba(255,89,0,.08);margin-bottom:14px}
+.cta,.cta2{border-radius:999px;transition:transform .15s,filter .15s,box-shadow .15s,background .15s}
+.cta{box-shadow:0 8px 30px rgba(255,31,45,.3)}
+.cta:hover,.cta2:hover{transform:translateY(-2px)}
+.bench,.acard,.step,.letus,.stutcard,.pteaser,.card{border-color:rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--s1);border-radius:20px}
+.acard:hover,.step:hover{box-shadow:0 0 0 1px rgba(255,89,0,.35),0 18px 50px -20px rgba(255,89,0,.45)}
+.stutcard{border-left:4px solid var(--accent)}
+.faq details{border-color:rgba(255,255,255,.07)}
+@media (max-width:820px){section{padding:60px 0}h2{font-size:30px}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
