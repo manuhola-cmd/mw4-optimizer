@@ -58,12 +58,10 @@
     const { data, error } = await sb.from("user_specs").select("data, updated_at").eq("user_id", user.id).maybeSingle();
     if (error) return;
     const local = get(MT);
-    if (data && data.data && (!local || data.updated_at > local)) {
-      const lang = state.lang;
-      Object.keys(state).forEach((k) => {
-        if (k !== "lang") delete state[k];
-      });
-      Object.assign(state, data.data, { lang });
+    // Cloud wins when it has specs and is newer, unless you're in the middle of filling the form
+    if (data && data.data && data.data.gpu && !state.editing && (!local || data.updated_at > local)) {
+      const keep = { lang: state.lang, step: state.step, editing: state.editing };
+      Object.assign(state, data.data, keep);
       origSave();
       set(MT, data.updated_at);
       set(CT, data.updated_at);

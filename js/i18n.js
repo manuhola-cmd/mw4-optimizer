@@ -18,7 +18,7 @@ const STATIC_ES = {
   q_game: "¿Qué juegas más?",
   q_game_s: "Puedes cambiar de juego cuando quieras sin llenar esto otra vez.",
   back: "Atrás",
-  priv: "Nada de lo que pones aquí se guarda ni se envía a ningún lado.",
+  priv: "Sin cuenta, nada de lo que pones sale de tu equipo.",
   k_up: "Upscaling",
   k_lim: "Límite de FPS",
   del_specs: "Borrar specs",

@@ -1149,7 +1149,7 @@ table.show-keep tr.keep-row {
 }
 #about .story {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 64px;
 }
 #about p {
@@ -1427,3 +1427,6 @@ header { position: relative; }
 .acct-menu .am-s small { display: block; font: 600 11px Inter, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
 .acct-menu .am-b + .am-b { margin-top: 8px; }
 .acct-menu .am-b.ghost { background: none; border: 1px solid #34343a; color: var(--text); }
+#about .links-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+#about .links-row .social { margin: 0; }
+.cta-sm { margin-top: 14px; background: var(--accent); color: #111; border: 0; border-radius: 9px; padding: 9px 16px; font: 700 14px Inter, sans-serif; cursor: pointer; }

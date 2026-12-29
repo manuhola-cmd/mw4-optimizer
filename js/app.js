@@ -758,7 +758,22 @@ function renderGame() {
   $("empty").style.display = ready ? "none" : "";
   $("results").style.display = ready ? "" : "none";
   if (!ready) {
-    $("emptyMsg").textContent = g.missing();
+    // Say exactly what's missing and give a button to fix it
+    const miss = [];
+    if (!state.gpu) miss.push(t("graphics card", "tarjeta de video"));
+    if (!state.cpu) miss.push("CPU");
+    if (!state.ramGb || !state.ramType || !(state.ramSpeed >= 1600)) miss.push("RAM");
+    if (!state.res) miss.push(t("resolution", "resolución"));
+    if (!(state.hz >= 30)) miss.push("Hz");
+    if ((g.needs || []).includes("fov") && !(state.fov >= 60 && state.fov <= 120)) miss.push("FOV");
+    if (!state.win) miss.push("Windows");
+    $("emptyMsg").innerHTML =
+      (miss.length
+        ? t("Missing: <b>", "Falta: <b>") + miss.join(", ") + "</b>. "
+        : "") +
+      t("Add it and you'll see the settings for this game.", "Ponlo y te salen los settings de este juego.") +
+      '<br><button type="button" class="cta-sm" id="fixSpecs">' + t("Finish my specs", "Terminar mis specs") + "</button>";
+    $("fixSpecs").onclick = () => $("editSpecs").click();
     return;
   }
   const tabs = g.tabs();
@@ -1154,39 +1169,33 @@ function aboutHtml() {
         "Nadie todavía. Mándame tus FPS reales y tu nombre va aquí."
       );
   return (
-    '<div class="story"><div><h2>' +
-    t("Why I made this", "Por qué hice esto") +
-    "</h2>" +
-    story.map((p) => "<p>" + p + "</p>").join("") +
-    '<p class="note" style="font-size:13.5px">Sofrito</p></div><div>' +
+    '<div class="story"><div>' +
     '<h3 class="first">' +
     t("Thanks to", "Gracias a") +
     "</h3><p>" +
     thanks +
-    "</p>" +
-    "<h3>" +
+    "</p></div><div>" +
+    '<h3 class="first">' +
     t("Something wrong?", "¿Algo está mal?") +
     "</h3><p>" +
     t(
       "A menu moved, a setting doesn't exist anymore or your FPS don't match? Post it in <b>#dialed-in</b>. Want to send your numbers? Drop them in <b>#resultados</b>. Want us to help tune your PC? Ask in <b>#spicy-tweaks</b>. It's all in the <b>Spicy Tweaks Discord</b>.",
       "¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Ponlo en <b>#dialed-in</b>. ¿Quieres mandar tus números? Déjalos en <b>#resultados</b>. ¿Quieres que te ayudemos con tu PC? Pregunta en <b>#spicy-tweaks</b>. Todo está en el <b>Discord de Spicy Tweaks</b>."
     ) +
-    "</p>" +
-    '<p><a class="join" href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener">' +
+    "</p></div></div>" +
+    '<div class="links-row"><a class="join" href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener">' +
     t("Join the Discord", "Únete al Discord") +
-    "</a>." +
-    "</p>" +
+    "</a>" +
     '<div class="social">' +
     SOCIAL.map(
       ([n, u, ic, col]) =>
         '<a class="pill soc-pill" style="--sc:' + col + '" href="' + u + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="' + SOC_ICON[ic] + '"/></svg>' + n + "</a>"
     ).join("") +
-    "</div>" +
     "</div></div>" +
     '<p class="note priv2">' +
     t(
-      "Nothing you enter here is saved or sent anywhere. Everything stays on your own device.",
-      "Nada de lo que pones aquí se guarda ni se envía a ningún lado. Todo se queda en tu propio equipo."
+      "Without an account, nothing you enter leaves your device. With an account, your specs are saved to it so you see them anywhere.",
+      "Sin cuenta, nada de lo que pones sale de tu equipo. Con cuenta, tus specs se guardan en ella para que te salgan en cualquier lado."
     ) +
     "</p>"
   );
@@ -1277,7 +1286,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.29.3";
+const VERSION = "2026.12.29.4";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
