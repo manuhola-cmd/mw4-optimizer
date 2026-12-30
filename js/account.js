@@ -62,6 +62,7 @@
     if (data && data.data && data.data.gpu && !state.editing && (!local || data.updated_at > local)) {
       const keep = { lang: state.lang, step: state.step, editing: state.editing };
       Object.assign(state, data.data, keep);
+      if (typeof GPU_RENAMED !== "undefined" && GPU_RENAMED[state.gpu]) state.gpu = GPU_RENAMED[state.gpu];
       origSave();
       set(MT, data.updated_at);
       set(CT, data.updated_at);

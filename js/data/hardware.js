@@ -29,7 +29,9 @@ const GPUS = [
   ["NVIDIA RTX 3070 Ti", 8, 81],
   ["NVIDIA RTX 3070", 8, 76],
   ["NVIDIA RTX 3060 Ti", 8, 68],
-  ["NVIDIA RTX 3060", 12, 52],
+  ["NVIDIA RTX 3060 12GB", 12, 52],
+  // 128-bit bus instead of 192-bit: about 15-20% slower than the 12GB card
+  ["NVIDIA RTX 3060 8GB", 8, 43],
   ["NVIDIA RTX 3050 8GB", 8, 34],
   ["NVIDIA RTX 3050 6GB", 6, 27],
   ["NVIDIA RTX 2080 Ti", 11, 78],
@@ -44,7 +46,9 @@ const GPUS = [
   ["NVIDIA GTX 1660 Ti", 6, 32],
   ["NVIDIA GTX 1660", 6, 28],
   ["NVIDIA GTX 1650 Super", 4, 24],
-  ["NVIDIA GTX 1650", 4, 18],
+  // GDDR6 version has faster memory: roughly 10% ahead of the original GDDR5 one
+  ["NVIDIA GTX 1650 GDDR6", 4, 20],
+  ["NVIDIA GTX 1650 GDDR5", 4, 18],
   ["NVIDIA GTX 1630", 4, 10],
   ["NVIDIA GTX 1080 Ti", 11, 50],
   ["NVIDIA GTX 1080", 8, 37],
@@ -73,12 +77,15 @@ const GPUS = [
   ["AMD RX 6800 XT", 16, 100],
   ["AMD RX 6800", 16, 86],
   ["AMD RX 6750 XT", 12, 76],
+  ["AMD RX 6750 GRE 12GB", 12, 72],
+  ["AMD RX 6750 GRE 10GB", 10, 65],
   ["AMD RX 6700 XT", 12, 72],
   ["AMD RX 6700", 10, 64],
   ["AMD RX 6650 XT", 8, 56],
   ["AMD RX 6600 XT", 8, 54],
   ["AMD RX 6600", 8, 48],
-  ["AMD RX 6500 XT", 4, 20],
+  ["AMD RX 6500 XT 8GB", 8, 21],
+  ["AMD RX 6500 XT 4GB", 4, 20],
   ["AMD RX 6400", 4, 14],
   ["AMD RX 5700 XT", 8, 52],
   ["AMD RX 5700", 8, 46],
@@ -94,7 +101,8 @@ const GPUS = [
   ["AMD RX 570", 4, 19],
   ["Intel Arc B580", 12, 70],
   ["Intel Arc B570", 10, 60],
-  ["Intel Arc A770", 16, 58],
+  ["Intel Arc A770 16GB", 16, 58],
+  ["Intel Arc A770 8GB", 8, 56],
   ["Intel Arc A750", 8, 52],
   ["Intel Arc A580", 8, 45],
   ["Intel Arc A380", 6, 18],
@@ -130,6 +138,13 @@ const GPUS = [
   ["AMD Radeon 780M Laptop (integrated)", 4, 12],
   ["Intel Arc 140V Laptop (integrated)", 4, 13],
 ];
+// Old names saved in people's specs, mapped to the new split models
+const GPU_RENAMED = {
+  "NVIDIA RTX 3060": "NVIDIA RTX 3060 12GB",
+  "NVIDIA GTX 1650": "NVIDIA GTX 1650 GDDR5",
+  "AMD RX 6500 XT": "AMD RX 6500 XT 4GB",
+  "Intel Arc A770": "Intel Arc A770 16GB",
+};
 const CPUS = [
   ["AMD Ryzen 7 9850X3D", 180, "AMD Ryzen 9000"],
   ["AMD Ryzen 7 9800X3D", 175, "AMD Ryzen 9000"],

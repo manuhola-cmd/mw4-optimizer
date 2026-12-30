@@ -35,6 +35,7 @@ try {
   const saved = JSON.parse(localStorage.getItem("mw4opt") || "null");
   if (saved) state = Object.assign(state, saved);
 } catch (e) {}
+if (typeof GPU_RENAMED !== "undefined" && GPU_RENAMED[state.gpu]) state.gpu = GPU_RENAMED[state.gpu];
 function save() {
   try {
     localStorage.setItem("mw4opt", JSON.stringify(state));
@@ -1299,7 +1300,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.29.11";
+const VERSION = "2026.12.30.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
