@@ -169,3 +169,10 @@ h2 span{color:var(--accent2)}
 .gcard.has-img .gban{background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.85)),var(--img) var(--pos,center 30%)/cover no-repeat}
 .gcard.has-img .gban::before{display:none}
 @media(max-width:600px){.nav .logo img{height:40px;margin:-2px 0}}
+
+.press{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0 34px;padding:16px 22px;border:1px solid var(--line2,#2a2a2e);border-radius:14px;background:rgba(255,106,26,.06);color:var(--text,#eee);text-decoration:none}
+.press:hover{border-color:var(--accent,#ff6a1a)}
+.press-k{font-size:13px;color:var(--muted,#999);text-transform:uppercase;letter-spacing:.08em}
+.press b{font-size:18px}
+.press-q{flex:1 1 360px;font-style:italic;color:#cfcfcf}
+.press-go{color:var(--accent,#ff6a1a);font-weight:700;white-space:nowrap}
