@@ -63,6 +63,8 @@ const GPUS = [
   ["NVIDIA GTX 970", 4, 19],
   ["AMD RX 9070 XT", 16, 133],
   ["AMD RX 9070", 16, 122],
+  // 12GB, 192-bit: a step under the RX 9070, around RX 7900 GRE level
+  ["AMD RX 9070 GRE", 12, 110],
   ["AMD RX 7900 XTX", 24, 150],
   ["AMD RX 7900 XT", 20, 132],
   ["AMD RX 7900 GRE", 16, 116],
