@@ -1193,8 +1193,8 @@ function aboutHtml() {
     t("Something wrong?", "¿Algo está mal?") +
     "</h3><p>" +
     t(
-      "A menu moved, a setting doesn't exist anymore or your FPS don't match? Post it in <b>#dialed-in</b>. Want to send your numbers? Drop them in <b>#resultados</b>. Want us to help tune your PC? Ask in <b>#spicy-tweaks</b>. It's all in the <b>Spicy Tweaks Discord</b>.",
-      "¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Ponlo en <b>#dialed-in</b>. ¿Quieres mandar tus números? Déjalos en <b>#resultados</b>. ¿Quieres que te ayudemos con tu PC? Pregunta en <b>#spicy-tweaks</b>. Todo está en el <b>Discord de Spicy Tweaks</b>."
+      "A menu moved, a setting doesn't exist anymore or your FPS don't match? Open a ticket in <b>#support</b>. Want to send your numbers? Drop them in <b>#results</b>. Want us to help tune your PC? Open a ticket in <b>#support</b> too. It's all in the <b>Spicy Tweaks Discord</b>.",
+      "¿Un menú cambió de lugar, un setting ya no existe o tus FPS no cuadran? Abre un ticket en <b>#support</b>. ¿Quieres mandar tus números? Déjalos en <b>#results</b>. ¿Quieres que te ayudemos con tu PC? Abre un ticket en <b>#support</b> también. Todo está en el <b>Discord de Spicy Tweaks</b>."
     ) +
     "</p></div></div>" +
     '<div class="links-row"><a class="join" href="https://discord.gg/SxsVU6W648" target="_blank" rel="noopener">' +
@@ -1300,7 +1300,7 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.30.2";
+const VERSION = "2026.12.31.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es

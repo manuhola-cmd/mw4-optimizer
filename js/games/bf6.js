@@ -229,8 +229,8 @@ GAMES.bf6 = {
       [
         "warn",
         t(
-          "<b>Beta.</b> The settings come from current guides (EA, Corsair, PCGamesN, allthings.how) and the FPS estimate from review benchmarks (TechSpot, PC Gamer), not from real tests on PCs like yours yet. Play a Conquest match and post your FPS in #resultados on the Spicy Tweaks Discord.",
-          "<b>Beta.</b> Los settings salen de guías actuales (EA, Corsair, PCGamesN, allthings.how) y el FPS estimado de benchmarks de reviews (TechSpot, PC Gamer), todavía no de pruebas reales en PCs como la tuya. Juega una partida de Conquest y pon tus FPS en #resultados en el Discord de Spicy Tweaks."
+          "<b>Beta.</b> The settings come from current guides (EA, Corsair, PCGamesN, allthings.how) and the FPS estimate from review benchmarks (TechSpot, PC Gamer), not from real tests on PCs like yours yet. Play a Conquest match and post your FPS in #results on the Spicy Tweaks Discord.",
+          "<b>Beta.</b> Los settings salen de guías actuales (EA, Corsair, PCGamesN, allthings.how) y el FPS estimado de benchmarks de reviews (TechSpot, PC Gamer), todavía no de pruebas reales en PCs como la tuya. Juega una partida de Conquest y pon tus FPS en #results en el Discord de Spicy Tweaks."
         ),
       ],
       tierAlert(tr),
