@@ -1300,11 +1300,12 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.30.1";
+const VERSION = "2026.12.30.2";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        ["30 dic", "Juego nuevo (Beta): GTA V / GTA Online (versión Enhanced)."],
         ["29 dic", "Los Intel Core Ultra 200S (285K, 265K, 245K...) ahora están calibrados con pruebas reales en Warzone. Gracias a ajsanti. Y en la computadora, Share image copia la imagen para pegarla en Discord con Ctrl+V."],
         ["29 dic", "Juego nuevo (Beta): Cyberpunk 2077."],
         [
@@ -1401,6 +1402,7 @@ function newsHtml() {
         ],
       ]
     : [
+        ["Dec 30", "New game (Beta): GTA V / GTA Online (Enhanced edition)."],
         ["Dec 29", "Intel Core Ultra 200S CPUs (285K, 265K, 245K...) are now calibrated with real Warzone tests. Thanks to ajsanti. And on a computer, Share image copies the image so you can paste it in Discord with Ctrl+V."],
         ["Dec 29", "New game (Beta): Cyberpunk 2077."],
         [
