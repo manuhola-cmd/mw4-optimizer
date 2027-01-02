@@ -302,6 +302,46 @@ $("pcTabs").addEventListener("click", (e) => {
 });
 $("shareBtn").addEventListener("click", copyShare);
 $("shareImg").addEventListener("click", shareImage);
+// Spanish Windows/driver menu names. In Spanish mode the path shows in Spanish, with the English path under it
+// for people whose Windows is in English. Unknown parts stay in English.
+const MENU_ES = {
+  "Settings": "Configuración", "System": "Sistema", "Display": "Pantalla", "Graphics": "Gráficos",
+  "Graphics settings": "Configuración de gráficos",
+  "Advanced graphics settings": "Cambiar la configuración de gráficos predeterminada",
+  "Hardware-accelerated GPU scheduling": "Programación de GPU acelerada por hardware",
+  "Optimizations for windowed games": "Optimizaciones para juegos en ventana",
+  "Options": "Opciones", "Advanced display": "Pantalla avanzada",
+  "Advanced display settings": "Configuración de pantalla avanzada",
+  "Choose a refresh rate": "Elegir una frecuencia de actualización", "Refresh rate": "Frecuencia de actualización",
+  "Gaming": "Juegos", "Game Mode": "Modo de juego", "Captures": "Capturas",
+  "Power & battery": "Energía y batería", "Power mode": "Modo de energía", "Power Options": "Opciones de energía",
+  "Storage": "Almacenamiento", "Bluetooth & devices": "Bluetooth y dispositivos", "Mouse": "Mouse",
+  "Additional mouse settings": "Configuración adicional del mouse", "Pointer Options": "Opciones de puntero",
+  "Enhance pointer precision": "Mejorar la precisión del puntero", "Sound": "Sonido", "Volume": "Volumen",
+  "Control Panel": "Panel de control", "Task Manager": "Administrador de tareas",
+  "Task Manager (Ctrl+Shift+Esc)": "Administrador de tareas (Ctrl+Shift+Esc)",
+  "Startup apps": "Aplicaciones de arranque", "Performance": "Rendimiento", "Memory": "Memoria",
+  "Slots used": "Ranuras usadas", "Event Viewer": "Visor de eventos", "Windows Logs": "Registros de Windows",
+  "Command Prompt": "Símbolo del sistema", "NVIDIA Control Panel": "Panel de control de NVIDIA",
+  "3D Settings": "Configuración 3D", "Communications": "Comunicaciones", "Output": "Salida",
+};
+function menuPath(w) {
+  if (state.lang !== "es" || typeof w !== "string" || w.indexOf(" → ") < 0) return w;
+  let changed = false;
+  const es = w
+    .split(" → ")
+    .map((p) => {
+      const k = p.trim();
+      if (MENU_ES[k]) {
+        changed = true;
+        return MENU_ES[k];
+      }
+      return p;
+    })
+    .join(" → ");
+  return changed ? es + '<span class="where-en">En inglés: ' + w + "</span>" : w;
+}
+
 // Help link: copy the specs so the person only has to paste them in #spicy-tweaks
 document.querySelectorAll(".labLink").forEach((a) =>
   a.addEventListener("click", () => {
@@ -462,7 +502,7 @@ function rowsHtml(rows, only, ns) {
         '<tr class="act' + (isDone(k) ? " done" : "") + '"' + (isDone(k) ? ' data-done="1"' : "") + '><td class="n">' +
         ckHtml(k) +
         '</td><td><div class="where">' +
-        r.where +
+        menuPath(r.where) +
         "</div>" +
         (r.what ? '<div class="what">' + r.what + "</div>" : "") +
         (r.note ? '<div class="note">' + r.note + "</div>" : "") +
@@ -718,7 +758,7 @@ function renderPc() {
             )) +
         t(
           "Menu names are in English. If your Windows is in another language, the names change a little.",
-          "Los nombres de los menús están en inglés. Si tu Windows está en español, cambian un poco."
+          "Los menús de Windows salen en español. Si tu Windows está en inglés, debajo de cada paso tienes el nombre en inglés."
         )
       : state.pctab === "advanced"
         ? t(
@@ -830,7 +870,111 @@ function renderGame() {
   $("tabTitle").textContent = t(ct[1], ct[2]);
   $("tbody").innerHTML = rowsHtml(r.rows[state.tab] || [], only, ns + state.tab);
   $("footNote").textContent = g.foot(state.tab);
+  $("nextBox").innerHTML = nextBoxHtml(g, r, beta);
 }
+
+// "Already had all this?" box: which profile to try next and the tips that aren't game settings
+function nextBoxHtml(g, r, beta) {
+  const num = (s) => parseInt(String(s).replace(/\D/g, ""), 10) || 0;
+  // FPS with another profile, only for calibrated games
+  const fpsWith = (p) => {
+    if (beta) return 0;
+    const old = state.prio;
+    state.prio = p;
+    let f = 0;
+    try { f = num(g.compute().stats.fps); } catch (e) {}
+    state.prio = old;
+    return f;
+  };
+  const btn = (p, label) => '<button type="button" class="nb-go" data-prio="' + p + '">' + label + "</button>";
+  const now = num(r.stats.fps);
+  let prof = "";
+  if (state.prio === "bal") {
+    const f = fpsWith("perf"), gain = f - now;
+    prof =
+      t("<b>Want more FPS?</b> Switch to Performance. ", "<b>¿Quieres más FPS?</b> Cambia a Performance. ") +
+      (gain > 2
+        ? t("On your PC that's about <b>+" + gain + " FPS</b>", "En tu PC son como <b>+" + gain + " FPS</b>") + " (" + now + " → " + f + "). "
+        : "") +
+      t("The game looks plainer, but it runs smoother.", "El juego se ve más sencillo, pero corre más suave.") +
+      btn("perf", t("Use Performance", "Usar Performance"));
+  } else if (state.prio === "perf") {
+    // Settings that change the look a lot and cost little, if the card has VRAM to spare
+    const cheap = [];
+    Object.values(r.rows || {}).forEach((rows) =>
+      (Array.isArray(rows) ? rows : []).forEach((x) => {
+        if (Array.isArray(x) && !String(x[0]).startsWith("#") && /textur|anisotrop/i.test(x[0]) && !/streaming|sampler|resolution/i.test(x[0]) && !cheap.includes(x[0])) cheap.push(x[0]);
+      })
+    );
+    const v = vramOf();
+    prof =
+      t("<b>Looks too plain?</b> ", "<b>¿Se ve muy feo?</b> ") +
+      (cheap.length && v >= 8
+        ? t(
+            "Raise <b>" + cheap.slice(0, 3).join("</b>, <b>") + "</b>. With your " + v + " GB they barely cost FPS and the game looks much better. ",
+            "Sube <b>" + cheap.slice(0, 3).join("</b>, <b>") + "</b>. Con tus " + v + " GB casi no cuestan FPS y el juego se ve mucho mejor. "
+          )
+        : "") +
+      t("Or switch to Balanced: it still aims for your monitor's Hz.", "O cambia a Balanced: sigue buscando los Hz de tu monitor.") +
+      btn("bal", t("Use Balanced", "Usar Balanced"));
+  } else {
+    prof =
+      t("<b>Doesn't feel smooth?</b> Switch to Balanced: it aims for your monitor's Hz instead of looks.", "<b>¿No se siente suave?</b> Cambia a Balanced: busca los Hz de tu monitor en vez de que se vea bonito.") +
+      btn("bal", t("Use Balanced", "Usar Balanced"));
+  }
+  const gpu = state.gpu || "",
+    nv = gpu.startsWith("NVIDIA"),
+    amd = gpu.startsWith("AMD"),
+    cap = frameCap();
+  const tip = (h, p) => "<li><b>" + h + "</b> " + p + "</li>";
+  const tips = [
+    tip(
+      t("Frame cap.", "Límite de FPS."),
+      t(
+        "Yours is " + cap + " FPS, a bit under your " + state.hz + " Hz. With G-Sync/FreeSync that feels smoother than uncapped FPS, and the card isn't pinned at 100%, which adds input lag.",
+        "El tuyo es " + cap + " FPS, un poco debajo de tus " + state.hz + " Hz. Con G-Sync/FreeSync se siente más parejo que con los FPS sueltos, y la tarjeta no se queda al 100%, que añade input lag."
+      )
+    ),
+    nv
+      ? tip("NVIDIA Reflex.", t("If the game has it, use On + Boost. It lowers input lag without costing FPS.", "Si el juego lo tiene, ponlo en On + Boost. Baja el input lag sin costar FPS."))
+      : amd
+        ? tip("AMD Anti-Lag.", t("If the game has Anti-Lag 2, turn it on there. If not, use AMD Radeon Anti-Lag in AMD Software → Gaming → Graphics.", "Si el juego tiene Anti-Lag 2, préndelo ahí. Si no, usa AMD Radeon Anti-Lag en AMD Software → Gaming → Graphics."))
+        : "",
+    tip(
+      t("1% lows (stutter with good FPS).", "1% lows (tirones con buenos FPS)."),
+      t(
+        "Check that XMP/EXPO is on (BIOS section of the PC tab), close what runs in the background, and keep the game on an SSD. ",
+        "Revisa que el XMP/EXPO esté prendido (sección de BIOS en la pestaña de PC), cierra lo que corre detrás y ten el juego en un SSD. "
+      ) + '<a href="../stutter/">' + t("Check stutter →", "Revisar tirones →") + "</a>"
+    ),
+    tip(
+      t("Temperatures.", "Temperaturas."),
+      t(
+        "Open HWiNFO (Sensors) and play 15 minutes. If the CPU hits 90–95 °C or the card goes past about 85 °C, it slows itself down: clean the dust and check the fans.",
+        "Abre HWiNFO (Sensors) y juega 15 minutos. Si el CPU pega en 90–95 °C o la tarjeta pasa de unos 85 °C, baja la velocidad sola: límpiale el polvo y revisa los fans."
+      )
+    ),
+    tip(
+      t("Undervolt (optional, advanced).", "Undervolt (opcional, avanzado)."),
+      t(
+        "Same FPS with less heat and noise. " + (nv ? "On NVIDIA it's done with the curve in MSI Afterburner. " : amd ? "On AMD it's in AMD Software → Performance → Tuning. " : "") + "Go in small steps, and if the game crashes, go back one.",
+        "Mismos FPS con menos calor y ruido. " + (nv ? "En NVIDIA se hace con la curva de MSI Afterburner. " : amd ? "En AMD está en AMD Software → Performance → Tuning. " : "") + "Ve poco a poco, y si el juego se cierra, vuelve un paso atrás."
+      )
+    ),
+  ].join("");
+  return (
+    '<h4>' + t("Already had all this?", "¿Ya tenías todo esto?") + "</h4>" +
+    "<p>" + t("Then your PC is already set up right. Here's what's left to get more out of it:", "Entonces tu PC ya está bien configurada. Esto es lo que te queda para sacarle más:") + "</p>" +
+    '<div class="nb-prof">' + prof + "</div>" +
+    '<details class="nb-tips"><summary>' + t("Advanced tips", "Tips avanzados") + "</summary><ul>" + tips + "</ul></details>"
+  );
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".nb-go");
+  if (!b) return;
+  const el = document.querySelector('#prio [data-v="' + b.dataset.prio + '"]');
+  if (el) el.click();
+});
 
 // Plain-text result people can paste in a group; the link travels with it
 function shareText() {
@@ -1300,11 +1444,14 @@ $("lang").addEventListener("click", () => setTimeout(partCheck, 0));
 $("ramSpeed").addEventListener("input", partCheck);
 
 // What's new popup
-const VERSION = "2026.12.31.2";
+const VERSION = "2027.01.01.1";
 function newsHtml() {
   const es = state.lang === "es";
   const log = es
     ? [
+        ["1 ene", "Juego nuevo (Beta): Apex Legends."],
+        ["1 ene", "Ahora están los Intel Xeon (E5 v2, v3 y v4 de las placas X99/X79, E3 y W)."],
+        ["1 ene", "Con la app en español, los menús de Windows salen en español, con el nombre en inglés debajo."],
         ["30 dic", "Juego nuevo (Beta): GTA V / GTA Online (versión Enhanced)."],
         ["29 dic", "Los Intel Core Ultra 200S (285K, 265K, 245K...) ahora están calibrados con pruebas reales en Warzone. Gracias a ajsanti. Y en la computadora, Share image copia la imagen para pegarla en Discord con Ctrl+V."],
         ["29 dic", "Juego nuevo (Beta): Cyberpunk 2077."],
@@ -1402,6 +1549,8 @@ function newsHtml() {
         ],
       ]
     : [
+        ["Jan 1", "New game (Beta): Apex Legends."],
+        ["Jan 1", "Intel Xeon CPUs are in now (E5 v2, v3 and v4 on X99/X79 boards, E3 and W)."],
         ["Dec 30", "New game (Beta): GTA V / GTA Online (Enhanced edition)."],
         ["Dec 29", "Intel Core Ultra 200S CPUs (285K, 265K, 245K...) are now calibrated with real Warzone tests. Thanks to ajsanti. And on a computer, Share image copies the image so you can paste it in Discord with Ctrl+V."],
         ["Dec 29", "New game (Beta): Cyberpunk 2077."],
